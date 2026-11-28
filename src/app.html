@@ -303,6 +303,7 @@ html.light .gatedeep{background:#fffaf0;border-color:#c9952e66;color:#1f1a14}
 .shootstar{position:fixed;top:12%;left:-10%;width:120px;height:3px;border-radius:3px;z-index:300;pointer-events:none;background:linear-gradient(90deg,transparent,#fff6c8,#fff);box-shadow:0 0 12px #fff6c8;transform:rotate(18deg);animation:shoot 2.1s ease-in forwards}@keyframes shoot{to{left:110%;top:48%;opacity:0}}
 body.moon #board{background:radial-gradient(circle at 70% 20%,#3a4a8a,#0e1638 70%);border-radius:18px;filter:brightness(.92) saturate(.85)}
 .beyondSw{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;padding:10px 12px;border:1px solid rgba(154,184,224,.7);border-radius:14px;background:rgba(235,243,255,.55);cursor:pointer}.beyondSw input{width:22px;height:22px;margin-top:2px;flex-shrink:0}.beyondSw small{display:block;opacity:.75;font-size:.82rem;margin-top:2px}
+.cmftabs{display:flex;gap:6px;margin:0 0 10px}.cmftabs button{flex:1;padding:8px 6px;border-radius:12px;border:1.5px solid #d8cce8;background:#fffdf8;font:inherit;font-size:.95rem;font-weight:700;color:#6a5a8a;cursor:pointer}.cmftabs button.on{background:#f1eafc;border-color:#a888d0}
 .cmfopts{display:flex;flex-direction:column;gap:6px}.cmfo{text-align:left;padding:9px 12px;border-radius:12px;border:1.5px solid #d8cce8;background:#fffdf8;font:inherit;font-size:1rem;color:#3a2a10;cursor:pointer}.cmfo.on{border-color:#a888d0;background:#f1eafc;box-shadow:0 0 0 2px rgba(168,136,208,.25)}.cmfo.on::before{content:"✓ ";color:#8a6ad0;font-weight:700}
 .rhint{margin:6px auto;max-width:420px;text-align:left;border:1px solid rgba(168,120,42,.35);border-radius:12px;padding:8px 12px;background:rgba(255,250,235,.6)}.rhint summary{cursor:pointer;font-weight:700;color:#8a6ad0}.rhint p{margin:6px 0 0;font-size:1.05rem}
 body.music-on .modal{padding-bottom:52px}
@@ -384,7 +385,7 @@ body.music-on .wrap{padding-bottom:48px}
       <button class="btn ghost" id="resumeBtn" style="display:none">Continue saved journey</button>
     </div>
   </div>
-  <div class="panel" style="text-align:center"><h3 style="font-size:1.4rem">🤍 For someone who is grieving</h3><p class="hint" style="margin:6px 0 10px">Not sure what to say or do when someone goes through loss? Choose a few gentle words and send them as a comfort card.</p><button class="btn gold" onclick="comfortCard()">🤍 Send a comfort card</button></div>
+  <div class="panel" style="text-align:center"><h3 style="font-size:1.4rem">🤍 For someone who needs comfort</h3><p class="hint" style="margin:6px 0 10px">Not sure what to say or do when someone is grieving or not feeling well? Choose a few gentle words and send them as a comfort card.</p><button class="btn gold" onclick="comfortCard()">🤍 Send a comfort card</button></div>
   <div class="panel"><h3 style="font-size:1.5rem;margin-bottom:8px">The ten archetypes</h3><div class="lib" id="archLib" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))"></div></div>
   <details class="panel more" id="welcomePanel"><summary>✦ Welcome, traveler – the story of the game</summary>
     <div style="text-align:center"><div class="lyrics" id="welcomeText" style="font-size:1.12rem;margin:8px 0"></div>
@@ -928,7 +929,10 @@ const BUILTIN=[{id:"builtin-1",name:"Life is a game… Play with Love ♥",src:"
  {id:"builtin-7",name:"Let Your Child Breathe",src:"music/let-your-child-breathe.mp3",builtin:true},
  {id:"builtin-8",name:"Born to Create",src:"music/born-to-create.mp3",builtin:true},
  {id:"builtin-9",name:"Create in Us a Golden Heart",src:"music/create-in-us-a-golden-heart.mp3",builtin:true},
- {id:"builtin-10",name:"The Path Is Already Open",src:"music/the-path-is-already-open.mp3",builtin:true}];
+ {id:"builtin-10",name:"The Path Is Already Open",src:"music/the-path-is-already-open.mp3",builtin:true},
+ {id:"builtin-11",name:"The New World",src:"music/the-new-world.mp3",builtin:true},
+ {id:"builtin-12",name:"Wake Up, Dear Soul",src:"music/wake-up-dear-soul.mp3",builtin:true},
+ {id:"builtin-13",name:"Love Is What You Leave Behind",src:"music/love-is-what-you-leave-behind.mp3",builtin:true}];
 function playRole(r){if(!$("#mMoments").checked)return false;const i=Music.songs.findIndex(x=>x.role===r);if(i<0)return false;if(Music.idx===i&&!Music.audio.paused)return true;musicPlay(i);return true}
 const Music={songs:BUILTIN.slice(),idx:-1,audio:new Audio(),db:null};
 Music.audio.preload="none";
@@ -1662,9 +1666,9 @@ const PEACE={
   "I would like to do something kind for you this week. Let me surprise you.",
   "I would like to write your name on a golden heart and give it to you."]};
 const PEACE_FORM={letter:["✉️","A letter"],card:["💌","A little card"],amends:["🤲","Making amends"]};
-function comfortCard(inGame){const O=D3.comfortOffers||[],T=D3.comfortTips||[];
+function comfortCard(inGame,mode){const well=mode==="well",O=(well?D3.comfortWell:D3.comfortOffers)||[],T=D3.comfortTips||[];
   openCard({sfx:"none",th:{gem:"#c8b8e0"},deck:"Being there",title:"🤍 A comfort card",emb:"",
-    html:`<p class="hint" style="margin:0 0 8px">Tap the words that feel right – you can choose several.</p><div class="cmfopts">${O.map((o,i)=>`<button class="cmfo" onclick="this.classList.toggle('on');comfortCompose()">${esc(o)}</button>`).join("")}</div>
+    html:`<div class="cmftabs"><button class="${well?"":"on"}" onclick="comfortCard(${inGame?1:0},'grief')">🕊 Loss &amp; grief</button><button class="${well?"on":""}" onclick="comfortCard(${inGame?1:0},'well')">🌿 Not feeling well</button></div><p class="hint" style="margin:0 0 8px">${well?"For someone who is not feeling well – in body, heart or soul.":"For someone who is going through loss."} Tap the words that feel right – you can choose several.</p><div class="cmfopts">${O.map((o,i)=>`<button class="cmfo" onclick="this.classList.toggle('on');comfortCompose()">${esc(o)}</button>`).join("")}</div>
       <label class="hint" style="display:block;margin:10px 0 4px">Your card – change the words until they feel like yours:</label><textarea id="cmfText" rows="7" style="width:100%;font-family:var(--serif);font-size:1.1rem;line-height:1.45">Dear …,
 
 
