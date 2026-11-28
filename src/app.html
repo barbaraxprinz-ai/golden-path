@@ -303,6 +303,7 @@ html.light .gatedeep{background:#fffaf0;border-color:#c9952e66;color:#1f1a14}
 .shootstar{position:fixed;top:12%;left:-10%;width:120px;height:3px;border-radius:3px;z-index:300;pointer-events:none;background:linear-gradient(90deg,transparent,#fff6c8,#fff);box-shadow:0 0 12px #fff6c8;transform:rotate(18deg);animation:shoot 2.1s ease-in forwards}@keyframes shoot{to{left:110%;top:48%;opacity:0}}
 body.moon #board{background:radial-gradient(circle at 70% 20%,#3a4a8a,#0e1638 70%);border-radius:18px;filter:brightness(.92) saturate(.85)}
 .beyondSw{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;padding:10px 12px;border:1px solid rgba(154,184,224,.7);border-radius:14px;background:rgba(235,243,255,.55);cursor:pointer}.beyondSw input{width:22px;height:22px;margin-top:2px;flex-shrink:0}.beyondSw small{display:block;opacity:.75;font-size:.82rem;margin-top:2px}
+.albums{list-style:none;margin:6px auto 0;padding:0;max-width:440px;text-align:left;display:grid;gap:6px}.albums li{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-items:center;padding:7px 10px;border-radius:12px;background:rgba(255,248,228,.7);border:1px solid rgba(201,149,46,.3)}.albums .albn{grid-row:span 2;font-family:var(--serif);font-size:1.3rem;color:#a8761e;text-align:center}.albums b{font-size:1rem}.albums small{font-size:.82rem;opacity:.75}
 .cmftabs{display:flex;gap:6px;margin:0 0 10px}.cmftabs button{flex:1;padding:8px 6px;border-radius:12px;border:1.5px solid #d8cce8;background:#fffdf8;font:inherit;font-size:.95rem;font-weight:700;color:#6a5a8a;cursor:pointer}.cmftabs button.on{background:#f1eafc;border-color:#a888d0}
 .cmfopts{display:flex;flex-direction:column;gap:6px}.cmfo{text-align:left;padding:9px 12px;border-radius:12px;border:1.5px solid #d8cce8;background:#fffdf8;font:inherit;font-size:1rem;color:#3a2a10;cursor:pointer}.cmfo.on{border-color:#a888d0;background:#f1eafc;box-shadow:0 0 0 2px rgba(168,136,208,.25)}.cmfo.on::before{content:"✓ ";color:#8a6ad0;font-weight:700}
 .rhint{margin:6px auto;max-width:420px;text-align:left;border:1px solid rgba(168,120,42,.35);border-radius:12px;padding:8px 12px;background:rgba(255,250,235,.6)}.rhint summary{cursor:pointer;font-weight:700;color:#8a6ad0}.rhint p{margin:6px 0 0;font-size:1.05rem}
@@ -385,7 +386,7 @@ body.music-on .wrap{padding-bottom:48px}
       <button class="btn ghost" id="resumeBtn" style="display:none">Continue saved journey</button>
     </div>
   </div>
-  <div class="panel" style="text-align:center"><h3 style="font-size:1.4rem">🤍 For someone who needs comfort</h3><p class="hint" style="margin:6px 0 10px">Not sure what to say or do when someone is grieving or not feeling well? Choose a few gentle words and send them as a comfort card.</p><button class="btn gold" onclick="comfortCard()">🤍 Send a comfort card</button></div>
+  <div class="panel" style="text-align:center"><h3 style="font-size:1.4rem">🤍 Words from the heart</h3><p class="hint" style="margin:6px 0 10px">Not sure what to say when someone is grieving or not feeling well – or when you simply want to say thank you? Choose a few words and send them as a card.</p><button class="btn gold" onclick="comfortCard()">🤍 Send a comfort card</button> <button class="btn ghost" onclick="comfortCard(0,'thanks')">💛 Send a thank-you card</button></div>
   <div class="panel"><h3 style="font-size:1.5rem;margin-bottom:8px">The ten archetypes</h3><div class="lib" id="archLib" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))"></div></div>
   <details class="panel more" id="welcomePanel"><summary>✦ Welcome, traveler – the story of the game</summary>
     <div style="text-align:center"><div class="lyrics" id="welcomeText" style="font-size:1.12rem;margin:8px 0"></div>
@@ -458,7 +459,7 @@ body.music-on .wrap{padding-bottom:48px}
     </div>
     <div class="panel" style="text-align:center">
       <h3 style="font-size:1.4rem">More songs by Barbara</h3>
-      <p class="hint" style="margin:6px 0 10px">Every song in this game was written by Barbara. Discover all her music projects:</p>
+      <p class="hint" style="margin:6px 0 10px">Every song in this game was written by Barbara. They come from <b>The Golden Heart Collection</b> – songs of awakening, love, light and remembrance:</p><ol class="albums"><li><span class="albn">01</span><b>Beginnings & Awakening</b><small>The Beauty of Beginning Again</small></li><li><span class="albn">02</span><b>Ascension</b><small>Remembering Our Greater Nature</small></li><li><span class="albn">03</span><b>Joy & Love</b><small>The Many Expressions of One Heart</small></li><li><span class="albn">04</span><b>Light</b><small>The Radiance Within All Things</small></li><li><span class="albn">05</span><b>Dreams Are Real</b><small>Where Imagination Meets Creation</small></li><li><span class="albn">06</span><b>The Golden Path</b><small>The Sacred Game of Life</small></li><li><span class="albn">07</span><b>Beyond the Veil</b><small>Love Knows No Separation</small></li><li><span class="albn">08</span><b>The Living Heart</b><small>Bringing Love Into Everyday Life</small></li></ol><p class="hint" style="margin:8px 0 10px;font-style:italic">One journey. Eight chapters. Many expressions of love, light and remembrance.</p>
       <a class="btn gold" style="text-decoration:none;display:inline-block" href="https://suno.com/@barb_heart_and_soul_medium" target="_blank" rel="noopener">♪ Listen on Suno</a>
     </div>
     <div class="panel">
@@ -921,7 +922,7 @@ function chime(kind){
   sfx(kind==="gate"?"gate":kind==="heart"?"heart":"pearl");
 }
 const BUILTIN=[{id:"builtin-1",name:"Life is a game… Play with Love ♥",src:"music/life-is-a-game.mp3",builtin:true,theme:true,role:"start"},
- {id:"builtin-2",name:"The Golden Path of Hope, Light and Love",src:"music/golden-path-of-hope-and-love.mp3",builtin:true,role:"heart"},
+ {id:"builtin-2",name:"The Golden Path of Hope and Light",src:"music/golden-path-of-hope-and-light.mp3",builtin:true,role:"heart"},
  {id:"builtin-3",name:"Riddles of Life – Make Dreams Come True",src:"music/riddles-of-life.mp3",builtin:true,role:"chest"},
  {id:"builtin-4",name:"Dare to Dream",src:"music/dare-to-dream.mp3",builtin:true,role:"dream"},
  {id:"builtin-5",name:"A Grateful Heart",src:"music/a-grateful-heart.mp3",builtin:true,role:"gratitude"},
@@ -1666,9 +1667,9 @@ const PEACE={
   "I would like to do something kind for you this week. Let me surprise you.",
   "I would like to write your name on a golden heart and give it to you."]};
 const PEACE_FORM={letter:["✉️","A letter"],card:["💌","A little card"],amends:["🤲","Making amends"]};
-function comfortCard(inGame,mode){const well=mode==="well",O=(well?D3.comfortWell:D3.comfortOffers)||[],T=D3.comfortTips||[];
-  openCard({sfx:"none",th:{gem:"#c8b8e0"},deck:"Being there",title:"🤍 A comfort card",emb:"",
-    html:`<div class="cmftabs"><button class="${well?"":"on"}" onclick="comfortCard(${inGame?1:0},'grief')">🕊 Loss &amp; grief</button><button class="${well?"on":""}" onclick="comfortCard(${inGame?1:0},'well')">🌿 Not feeling well</button></div><p class="hint" style="margin:0 0 8px">${well?"For someone who is not feeling well – in body, heart or soul.":"For someone who is going through loss."} Tap the words that feel right – you can choose several.</p><div class="cmfopts">${O.map((o,i)=>`<button class="cmfo" onclick="this.classList.toggle('on');comfortCompose()">${esc(o)}</button>`).join("")}</div>
+function comfortCard(inGame,mode){const well=mode==="well",thx=mode==="thanks",O=(thx?D3.comfortThanks:well?D3.comfortWell:D3.comfortOffers)||[],T=D3.comfortTips||[];
+  openCard({sfx:"none",th:{gem:"#c8b8e0"},deck:"Being there",title:thx?"💛 A thank-you card":"🤍 A comfort card",emb:"",
+    html:`<div class="cmftabs"><button class="${well||thx?"":"on"}" onclick="comfortCard(${inGame?1:0},'grief')">🕊 Loss</button><button class="${well?"on":""}" onclick="comfortCard(${inGame?1:0},'well')">🌿 Not well</button><button class="${thx?"on":""}" onclick="comfortCard(${inGame?1:0},'thanks')">💛 Thank you</button></div><p class="hint" style="margin:0 0 8px">${thx?"A thank-you card – for someone who brightened your path.":well?"For someone who is not feeling well – in body, heart or soul.":"For someone who is going through loss."} Tap the words that feel right – you can choose several.</p><div class="cmfopts">${O.map((o,i)=>`<button class="cmfo" onclick="this.classList.toggle('on');comfortCompose()">${esc(o)}</button>`).join("")}</div>
       <label class="hint" style="display:block;margin:10px 0 4px">Your card – change the words until they feel like yours:</label><textarea id="cmfText" rows="7" style="width:100%;font-family:var(--serif);font-size:1.1rem;line-height:1.45">Dear …,
 
 
@@ -1947,7 +1948,8 @@ function drawDeck(deck){
     if(deck==="shine"){openCard({...base,sub:"High Vibration",emb:emblem("sym","☀"),text:esc(card.text),html:songLine("gratitude"),prompt:esc(card.prompt),reward:"Gratitude Circle · a pearl may come for everyone",acts:[["We shared our gratitude ✓",done(()=>{maybeAll();chime("heart");log("High Vibration “"+card.title+"” – a circle of gratitude.")})]].concat(swap)});return}
     if(deck==="together"){openCard({...base,sub:"for the whole circle",emb:emblem("sym","∞"),text:esc(card.text),reward:effectText(card.effect),acts:[["Done together ✓",()=>{closeCard();applyEffect(card)}]].concat(swap)});return}
     // insight / pearls
-    openCard({...base,emb:deck==="pearls"?emblem("pearl"):emblem("sym","✧"),text:esc(card.text),prompt:card.prompt?esc(card.prompt):"",reward:"◯ a pearl may come",
+    if(deck==="gratitude")window._cmfDone=done(()=>{maybePearl(p);log(p.name+" sends a thank-you card.")});
+    openCard({...base,emb:deck==="pearls"?emblem("pearl"):emblem("sym","✧"),text:esc(card.text),prompt:card.prompt?esc(card.prompt):"",reward:"◯ a pearl may come",html:deck==="gratitude"?`<button class="btn ghost small" onclick="comfortCard(1,'thanks')">💛 Send a thank-you card</button>`:"",
       acts:[["Shared ✓",done(()=>{maybePearl(p);chime("pearl");log(p.name+" shares: “"+card.title+"”.")})]].concat(swap)});
   };
   show(draw(deck));
