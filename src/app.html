@@ -1662,7 +1662,7 @@ const PEACE={
   "I would like to do something kind for you this week. Let me surprise you.",
   "I would like to write your name on a golden heart and give it to you."]};
 const PEACE_FORM={letter:["✉️","A letter"],card:["💌","A little card"],amends:["🤲","Making amends"]};
-function comfortCard(){const O=D3.comfortOffers||[],T=D3.comfortTips||[];
+function comfortCard(inGame){const O=D3.comfortOffers||[],T=D3.comfortTips||[];
   openCard({sfx:"none",th:{gem:"#c8b8e0"},deck:"Being there",title:"🤍 A comfort card",emb:"",
     html:`<p class="hint" style="margin:0 0 8px">Tap the words that feel right – you can choose several.</p><div class="cmfopts">${O.map((o,i)=>`<button class="cmfo" onclick="this.classList.toggle('on');comfortCompose()">${esc(o)}</button>`).join("")}</div>
       <label class="hint" style="display:block;margin:10px 0 4px">Your card – change the words until they feel like yours:</label><textarea id="cmfText" rows="7" style="width:100%;font-family:var(--serif);font-size:1.1rem;line-height:1.45">Dear …,
@@ -1671,7 +1671,7 @@ function comfortCard(){const O=D3.comfortOffers||[],T=D3.comfortTips||[];
 With love,
 </textarea>
       <details class="rhint"><summary>🌿 Gentle ways to be there</summary><ul style="margin:6px 0 0;padding-left:18px;text-align:left">${T.map(t=>`<li style="margin:4px 0">${esc(t)}</li>`).join("")}</ul></details>`,
-    acts:[["📤 Send or copy it",()=>{const t=$("#cmfText").value;if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("📋 Copied – paste it into a message."))},"gold"],["Close",()=>closeCard(),"ghost"]]})}
+    acts:[["📤 Send or copy it",()=>{const t=$("#cmfText").value;if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("📋 Copied – paste it into a message."))},"gold"],[inGame?"Back to the game ✦":"Close",()=>{closeCard();if(inGame&&window._cmfDone){const f=window._cmfDone;window._cmfDone=null;f()}},"ghost"]]})}
 function comfortCompose(){const ta=$("#cmfText");if(!ta)return;const sel=[...document.querySelectorAll(".cmfo.on")].map(b=>b.textContent);const m=ta.value.match(/^(Dear[^\n]*)/),head=m?m[1]:"Dear …,",tail=(ta.value.match(/With love,[\s\S]*$/)||["With love,\n"])[0];ta.value=head+"\n\n"+sel.join("\n\n")+"\n\n"+tail}
 function peaceEvent(p){chime("heart");sfx("sign");
   openCard({th:{gem:"#7ab8d8"},deck:"A rare moment",title:"🕊 A Message of Peace",emb:emblem("sym","🕊"),
@@ -1917,9 +1917,9 @@ function drawDeck(deck){
       acts:[["I radiate my light ☼",done(()=>{maybeAll();energy(p,1);p.shine=(p.shine||0)+1;chime("heart");log(p.name+" radiates "+card.quality+" – everyone receives light.")})]].concat(swap)});return}
     if(deck==="numwis"){openCard({...base,th:"numwis",title:esc(card.n+" · "+card.planet),sub:esc(card.keywords),emb:numSVG(card.n,card.planet),text:esc(card.text),prompt:esc(card.prompt),reward:moveText(card.effect),
       acts:[["I understand the number "+card.n+" ✦",()=>{closeCard();log(p.name+" learns the wisdom of "+card.n+" – "+card.planet+".");applyMove(card.effect)}]].concat(swap)});return}
-    if(deck==="beyond"){const song=Music.songs.findIndex(x=>x.name==="Connected Beyond");
+    if(deck==="beyond"){window._cmfDone=done(()=>{energy(p,1);maybePearl(p);log(p.name+" writes a comfort card: “"+card.title+"”.")});const song=Music.songs.findIndex(x=>x.name==="Connected Beyond");
       openCard({...base,th:{gem:"#9ab8e0"},deck:"Transiti-ON · Connected Beyond",title:card.icon+" "+esc(card.title),emb:emblem("sym","🕊"),text:`<span class="lyrics" style="font-size:1.2rem;line-height:1.5">${esc(card.text)}</span>`,prompt:esc(card.prompt),timer:card.timer||0,timerLabel:"A quiet moment of connection",
-        html:(card.comfort?`<button class="btn ghost small" onclick="comfortCard()">🤍 Write a comfort card</button> `:"")+(song>=0?`<button class="btn ghost small" onclick="musicPlay(${song})">♪ Play “Connected Beyond”</button>`:"")+`<p class="hint" style="margin-top:8px;font-size:.85rem">Grief needs space and time. If this feels heavy, take a breath, pass gently – and talk to someone you trust.</p>`,
+        html:(card.comfort?`<button class="btn ghost small" onclick="comfortCard(1)">🤍 Write a comfort card</button> `:"")+(song>=0?`<button class="btn ghost small" onclick="musicPlay(${song})">♪ Play “Connected Beyond”</button>`:"")+`<p class="hint" style="margin-top:8px;font-size:.85rem">Grief needs space and time. If this feels heavy, take a breath, pass gently – and talk to someone you trust.</p>`,
         reward:"Love connects · +1 "+HSUN,
         acts:[["Shared with love 🕊",done(()=>{energy(p,1);maybePearl(p);log(p.name+" shares a moment of connection: “"+card.title+"”.")})],["Pass gently ♡",done(()=>{log(p.name+" passes gently.")}),"ghost"]]});return}
     if(deck==="riddles"){const rid=card.kind==="riddle";const det=(l,t)=>`<details class="rhint"><summary>${l}</summary><p>${esc(t)}</p></details>`;
