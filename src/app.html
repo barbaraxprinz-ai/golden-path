@@ -302,6 +302,7 @@ html.light .gatedeep{background:#fffaf0;border-color:#c9952e66;color:#1f1a14}
 .beamfx{position:fixed;inset:0;pointer-events:none;z-index:300;background:radial-gradient(circle at 50% 50%,rgba(255,246,200,.95),rgba(242,207,107,.5) 30%,transparent 70%);animation:beamfx 1.6s ease-out forwards}@keyframes beamfx{0%{opacity:0;transform:scaleY(.2)}25%{opacity:1;transform:scaleY(1)}100%{opacity:0}}
 .shootstar{position:fixed;top:12%;left:-10%;width:120px;height:3px;border-radius:3px;z-index:300;pointer-events:none;background:linear-gradient(90deg,transparent,#fff6c8,#fff);box-shadow:0 0 12px #fff6c8;transform:rotate(18deg);animation:shoot 2.1s ease-in forwards}@keyframes shoot{to{left:110%;top:48%;opacity:0}}
 body.moon #board{background:radial-gradient(circle at 70% 20%,#3a4a8a,#0e1638 70%);border-radius:18px;filter:brightness(.92) saturate(.85)}
+.beyondSw{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;padding:10px 12px;border:1px solid rgba(154,184,224,.7);border-radius:14px;background:rgba(235,243,255,.55);cursor:pointer}.beyondSw input{width:22px;height:22px;margin-top:2px;flex-shrink:0}.beyondSw small{display:block;opacity:.75;font-size:.82rem;margin-top:2px}
 .rhint{margin:6px auto;max-width:420px;text-align:left;border:1px solid rgba(168,120,42,.35);border-radius:12px;padding:8px 12px;background:rgba(255,250,235,.6)}.rhint summary{cursor:pointer;font-weight:700;color:#8a6ad0}.rhint p{margin:6px 0 0;font-size:1.05rem}
 body.music-on .modal{padding-bottom:52px}
 body.music-on .wrap{padding-bottom:48px}
@@ -375,6 +376,7 @@ body.music-on .wrap{padding-bottom:48px}
     <div id="prows"></div>
     <details class="opts"><summary>More options · path length &amp; dice</summary><label class="l">The path</label><select id="pathSel"><option value="40">40 fields</option><option value="80">40 fields + 40 baby steps in between (80 steps)</option></select>
     <label class="l">The dice</label><select id="dieSel"></select></details>
+    <label class="beyondSw"><input type="checkbox" id="beyondChk"> <span>🕊 Include cards about loved ones beyond <small>(Transiti-ON · gentle cards about loss, signs and love that never ends – for those who wish)</small></span></label>
     <div class="actions">
       <button class="btn ghost small" id="addP">+ Add traveller</button>
       <button class="btn gold" id="startBtn">Begin the journey</button>
@@ -560,6 +562,8 @@ body.music-on .wrap{padding-bottom:48px}
     <h3>Chances, flow and fog</h3>
     <p><b>🚪 Opportuniti-ON:</b> sometimes an unexpected chance appears. Take it and roll: 4–6 opens the door wide, 1–3 brings a lesson in courage. <b>🌊 Flow-ON:</b> roll 5 or 6 twice in a row and you are in the flow – you may roll again. <b>🔀 Crossroads:</b> choose the safe path or the adventure. <b>🌫 Fog:</b> now and then fog drifts over the path – lift it together by sending light into it before it drifts on.</p>
     <p><b>Pearls are treasures.</b> Just as in life, not every step brings a pearl – but every step lets the shared light grow.</p>
+    <h3>Transiti-ON · Connected Beyond</h3>
+    <p>If you switch on <b>🕊 cards about loved ones beyond</b> at the start, gentle cards now and then invite you to remember those who have passed, to notice signs and to feel that love never ends. Tears are allowed. Grief needs space and time, and baby steps are okay. You may always pass gently.</p>
     <h3>Special Occasi-ONs</h3>
     <p>Now and then the path surprises the whole circle: a celebration with a song, a meeting of two paths, a shooting star, a full moon night – and perhaps a golden moment at 11:11, 2:22 or 22:22.</p>
     <h3>Big Flap of Wings</h3>
@@ -655,7 +659,7 @@ if(D3.held)DK.held={name:"Held & Guided · Words of Light",color:"#f6e3a8",cards
 if(D3.communication)DK.comm={name:"Clear Communication",color:"#7fc8f0",cards:D3.communication};
 if(D3.radiate)DK.radiate={name:"Radiate Your Light",color:"#fff1b0",cards:D3.radiate};
 if(D3.numbers2)DK.numwis={name:"Number Wisdom",color:"#e6c463",cards:D3.numbers2};
-if(D3.recharge)DK.recharge={name:"Recharge Station",color:"#7ad08a",cards:D3.recharge};if(D3.lightEnergy)DK.lightenergy={name:"Light & Energy",color:"#f2c94c",cards:D3.lightEnergy};if(D3.riddles)DK.riddles={name:"Riddles of the Path",color:"#8a6ad0",cards:D3.riddles};
+if(D3.recharge)DK.recharge={name:"Recharge Station",color:"#7ad08a",cards:D3.recharge};if(D3.lightEnergy)DK.lightenergy={name:"Light & Energy",color:"#f2c94c",cards:D3.lightEnergy};if(D3.beyond)DK.beyond={name:"Connected Beyond",color:"#9ab8e0",cards:D3.beyond};if(D3.riddles)DK.riddles={name:"Riddles of the Path",color:"#8a6ad0",cards:D3.riddles};
 if(D3.moments)DK.moments={name:"Moments of Life · Ups & Downs",color:"#c86a8a",cards:D3.moments};
 if(D3.breath)DK.breath={name:"Ruach · Breath of Wind",color:"#a8d4e8",cards:D3.breath};
 if(D3.chalice)DK.chalice={name:"The Chalice",color:"#4aa0c8",cards:D3.chalice};
@@ -1461,7 +1465,7 @@ const PGLYPH={Sun:"☉",Moon:"☽",Earth:"♁",Mercury:"☿",Venus:"♀",Mars:"�
 const AEMOJI={Eagle:"🦅",Owl:"🦉",Wolf:"🐺",Bear:"🐻",Dolphin:"🐬",Butterfly:"🦋",Deer:"🦌",Turtle:"🐢",Fox:"🦊",Hummingbird:"🐦",Lion:"🦁",Horse:"🐴",Raven:"🐦‍⬛",Swan:"🦢",Bee:"🐝",Dragonfly:"🪽",Elephant:"🐘","Koi Fish":"🐟",Ladybug:"🐞",Penguin:"🐧",Panda:"🐼",Peacock:"🦚",Frog:"🐸",Snake:"🐍",Chameleon:"🦎",Seal:"🦭",Tiger:"🐯",Badger:"🦡",Bat:"🦇",Beaver:"🦫",Buffalo:"🦬",Coyote:"🐾",Elk:"🫎",Falcon:"🦅",Hare:"🐇",Hawk:"🦅",Mole:"🐾",Otter:"🦦",Spider:"🕷",Squirrel:"🐿"};
 const STAIRS=`<svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 20h5v-5h5v-5h5V5h3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 3h6v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const CHALICE_SVG=`<svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 4h14c0 5-3 8-7 8S5 9 5 4z" fill="currentColor"/><path d="M12 12v6M8 20h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
-const DECKSYM_X={riddles:"🔐",teacher:"📖",planets:"🔭",animals:"🐾",recharge:"🔋",treasures:"💎",shine:"✨",elevator:STAIRS,chalice:CHALICE_SVG,core:"🗝",held:"🤲",magic:"🪄",obstacles:"🪨",chambers:"🚪",journeys:"🧭",signs:"🪶"};
+const DECKSYM_X={beyond:"🕊",riddles:"🔐",teacher:"📖",planets:"🔭",animals:"🐾",recharge:"🔋",treasures:"💎",shine:"✨",elevator:STAIRS,chalice:CHALICE_SVG,core:"🗝",held:"🤲",magic:"🪄",obstacles:"🪨",chambers:"🚪",journeys:"🧭",signs:"🪶"};
 const PEMOJI={Earth:"🌍"};
 function planetIcon(n){return PEMOJI[n]||emblem("planet",n).replace('class="emb" viewBox="0 0 120 120"','viewBox="27 27 66 66" width="30" height="30"')}
 function deckSym(d){if(DECKSYM_X[d])return DECKSYM_X[d];for(const v of Object.values(T))if(v&&v.deck===d)return v.sym;return "✦"}
@@ -1519,13 +1523,13 @@ function renderHome(){
   $("#addP").disabled=setup.players.length>=7;
   $("#dieSel").innerHTML=[["classic","Classic dice: 1–6"],["wisdom","Wisdom dice: ✕ pause · −1 step back · 1 · 2 · 3 · 4"]].map(([v,t])=>`<option value="${v}" ${setup.die===v?"selected":""}>${t}</option>`).join("");
   $("#dieSel").onchange=e=>setup.die=e.target.value;
-  $("#pathSel").value=setup.baby?"80":"40";$("#pathSel").onchange=e=>setup.baby=e.target.value==="80";
+  $("#beyondChk").checked=!!setup.beyond;$("#beyondChk").onchange=e=>setup.beyond=e.target.checked;$("#pathSel").value=setup.baby?"80":"40";$("#pathSel").onchange=e=>setup.baby=e.target.value==="80";
   $("#archLib").innerHTML=D.archetypes.map(a=>`<div class="mcard arch"><div class="in" style="${LIGHT?`background:radial-gradient(circle at 50% 30%,${((ARCH_LOOK[a.id]||{}).bg||FIG[a.id].glow)} 0,#fffdf6 55%,#f8f0dc 100%);--tx:#1b1712;--ac:#a8782a`:`background:radial-gradient(circle at 50% 30%,${((ARCH_LOOK[a.id]||{}).bg||FIG[a.id].glow)||"#3a3a7a"} 0,#16255a 45%,#0b1433 75%,#070c22 100%);--tx:#fbf3dc;--ac:#f2cf6b`}"><div class="corner" aria-hidden="true">A</div><div class="k">Archetype</div><h4>${esc(a.name)}</h4>${archSVG(a.id,160)}<div class="t"><i>${esc(a.essence)}</i></div>${(D3.archMantra||{})[a.id]?`<div class="t" style="font-family:var(--serif);font-size:1.1rem;margin:4px 0"><b>“${esc(D3.archMantra[a.id])}”</b></div>`:""}<div class="p" style="font-size:.85rem">${esc(a.ability)}</div></div></div>`).join("");
   const sv=loadS();$("#resumeBtn").style.display=sv&&sv.players&&!sv.over?"inline-block":"none";
 }
 $("#addP").onclick=()=>{const used=setup.players.map(p=>p.color);setup.players.push({name:"",color:PCOLS.find(c=>!used.includes(c))||PCOLS[0],arch:D.archetypes[setup.players.length%D.archetypes.length].id,el:["air","fire","earth","water"][setup.players.length%4]});renderHome()};
 $("#startBtn").onclick=()=>{
-  S={setId:setup.setId,die:setup.die,baby:!!setup.baby,turn:0,bonus:0,piles:{},log:[],over:false,busy:false,rolled:0,helpedThisTurn:{},
+  S={setId:setup.setId,die:setup.die,baby:!!setup.baby,beyond:!!setup.beyond,turn:0,bonus:0,piles:{},log:[],over:false,busy:false,rolled:0,helpedThisTurn:{},
      players:setup.players.map((p,i)=>({name:p.name.trim()||["Seeker of Light","Morning Star","Silver Moon","River Song","Golden Leaf","Quiet Flame","Bright Feather"][i],color:p.color,arch:p.arch,el:p.el||"air",sign:p.sign||"",
        pos:0,energy:3,pearls:0,gems:[],keys:[],animals:[],tokens:0,choices:[],insight:"",rerolls:p.arch==="creator"?3:0,standLeft:p.arch==="guardian"?3:0,magicLeft:p.arch==="magician"?3:0,skip:false,done:false}))};
   S.seed=1+(Math.random()*2147483000|0);S.map=buildMap(setObj(),S.seed);
@@ -1812,6 +1816,7 @@ function giveKey(p){
     acts:[["I embrace "+esc(card.key)+" ✦",done(()=>log(p.name+" reaches the value of "+card.key+"."))]]});
 }
 function drawDeck(deck){
+  if(S&&S.beyond&&deck!=="beyond"&&DK.beyond&&["signs","love","insight","pearls","gratitude","held","herenow"].includes(deck)&&Math.random()<(window.BEYOND_P||.3))deck="beyond";
   const p=cur();let swapped=false;
   const show=idx=>{const card=DK[deck].cards[idx];if(DECKVAL[deck])addVal(p,DECKVAL[deck]);const swap=p.arch==="seeker"&&!swapped&&!p.swapUsed?[["Seeker: draw another card (once per game)",()=>{swapped=true;p.swapUsed=true;show(draw(deck))},"ghost"]]:[];
     const base={th:deck==="colors"?{col:card.hex}:deck,deck:DK[deck].name,title:esc(card.title),corner:deckSym(deck)};
@@ -1899,6 +1904,11 @@ function drawDeck(deck){
       acts:[["I radiate my light ☼",done(()=>{maybeAll();energy(p,1);p.shine=(p.shine||0)+1;chime("heart");log(p.name+" radiates "+card.quality+" – everyone receives light.")})]].concat(swap)});return}
     if(deck==="numwis"){openCard({...base,th:"numwis",title:esc(card.n+" · "+card.planet),sub:esc(card.keywords),emb:numSVG(card.n,card.planet),text:esc(card.text),prompt:esc(card.prompt),reward:moveText(card.effect),
       acts:[["I understand the number "+card.n+" ✦",()=>{closeCard();log(p.name+" learns the wisdom of "+card.n+" – "+card.planet+".");applyMove(card.effect)}]].concat(swap)});return}
+    if(deck==="beyond"){const song=Music.songs.findIndex(x=>x.name==="Connected Beyond");
+      openCard({...base,th:{gem:"#9ab8e0"},deck:"Transiti-ON · Connected Beyond",title:card.icon+" "+esc(card.title),emb:emblem("sym","🕊"),text:`<span class="lyrics" style="font-size:1.2rem;line-height:1.5">${esc(card.text)}</span>`,prompt:esc(card.prompt),timer:card.timer||0,timerLabel:"A quiet moment of connection",
+        html:(song>=0?`<button class="btn ghost small" onclick="musicPlay(${song})">♪ Play “Connected Beyond”</button>`:"")+`<p class="hint" style="margin-top:8px;font-size:.85rem">Grief needs space and time. If this feels heavy, take a breath, pass gently – and talk to someone you trust.</p>`,
+        reward:"Love connects · +1 "+HSUN,
+        acts:[["Shared with love 🕊",done(()=>{energy(p,1);maybePearl(p);log(p.name+" shares a moment of connection: “"+card.title+"”.")})],["Pass gently ♡",done(()=>{log(p.name+" passes gently.")}),"ghost"]]});return}
     if(deck==="riddles"){const rid=card.kind==="riddle";const det=(l,t)=>`<details class="rhint"><summary>${l}</summary><p>${esc(t)}</p></details>`;
       openCard({...base,th:{gem:"#8a6ad0"},sub:rid?"A locked door · solve it together":"A team challenge · open the door together",title:card.icon+" "+esc(card.title),emb:emblem("sym","🔐"),text:`<span style="font-family:var(--serif);font-size:1.3rem">${esc(card.text)}</span>`,
         html:rid?det("💡 Hint 1",card.hint1)+det("💡 Hint 2",card.hint2)+det("🗝 Show the answer",card.answer):det("💡 A little tip",card.hint1),timer:rid?120:0,timerLabel:"Two minutes to open the door",
@@ -2232,7 +2242,7 @@ function mini(k,title,t,p,emb,th,cn){const tm=theme(th);const ds=(typeof libSel!
 function renderCards(){
   const chips=[["onwords"],["living"],["rise"],["laws"],["sun"],["wheel"],["wings2"],["balance"],["crystals"],["magic"],["walk"],["emotions"],["love"],["herenow"],["possibilities"],["canvas"],["breath"],["chalice"],["guides"],["teacher"],["again"],["dots","40 Questions"],["funny"],["journeys"],["obstacles"],["chambers"],["gates","13 Gates"],["core","Core Keys"],["shine"],["gratitude"],["planets"],["wings"],["signs"],["elevator"],["film"],["helping"],["held"],["comm"],["radiate"],["numwis"],["recharge"],["lightenergy"],["riddles"],["moments"],["chests"],["bridge"],["treasures"],["choice"],["insight"],["pearls"],["animals"],["colors"],["prayers"],["together"],["steps"],["loops"]];
   const chipsOk=chips.filter(([k])=>k==="gates"||k==="core"||(k==="dots"?D2.dots:DK[k]));
-  const GROUPS=[["✦ The Path",["onwords","living","rise","laws","balance","sun","magic","walk","emotions","herenow","possibilities","canvas","breath","chalice","again","gates","core","dots","choice","insight","pearls","steps","loops","stones"]],["♡ Heart & Soul",["prayers","held","radiate","bridge","numwis","colors","animals","shine","gratitude","recharge","lightenergy"]],["∞ Together",["riddles","love","guides","teacher","together","comm","helping","film","moments"]],["✧ Surprises & Riddles",["wheel","wings2","crystals","funny","obstacles","chambers","journeys","chests","wings","signs","elevator","planets","treasures"]]];
+  const GROUPS=[["✦ The Path",["onwords","living","rise","laws","balance","sun","magic","walk","emotions","herenow","possibilities","canvas","breath","chalice","again","gates","core","dots","choice","insight","pearls","steps","loops","stones"]],["♡ Heart & Soul",["prayers","held","radiate","bridge","numwis","colors","animals","shine","gratitude","recharge","lightenergy"]],["∞ Together",["beyond","riddles","love","guides","teacher","together","comm","helping","film","moments"]],["✧ Surprises & Riddles",["wheel","wings2","crystals","funny","obstacles","chambers","journeys","chests","wings","signs","elevator","planets","treasures"]]];
   const okSet=new Set(chipsOk.map(c=>c[0])),nm=Object.fromEntries(chipsOk.map(([k,n])=>[k,n]));
   const btn=k=>`<button class="${k===libSel?"on":""}" data-k="${k}">${nm[k]||(DK[k]?DK[k].name:k)} ${k!=="gates"&&k!=="core"&&k!=="dots"?"<span style='opacity:.6'>"+DK[k].cards.length+"</span>":""}</button>`;
   const placed=new Set();
@@ -2278,6 +2288,7 @@ function renderCards(){
     if(libSel==="guides")return mini(d.name+" · "+esc(c.kind),esc(c.title),esc(c.text),esc(c.prompt),emblem("sym","🕊"),{gem:"#9a7ac8"});
     if(libSel==="teacher")return mini(d.name,esc(c.title),esc(c.text),esc(c.prompt),emblem("sym","✎"),{gem:"#c88a3a"});
     if(libSel==="again")return mini(d.name,esc(c.title),esc(c.text),esc(c.prompt),emblem("sym","↻"),{gem:"#5a9a6a"});
+    if(libSel==="beyond")return mini(d.name,c.icon+" "+esc(c.title),esc(c.text),esc(c.prompt),emblem("sym","🕊"),{gem:"#9ab8e0"});
     if(libSel==="riddles")return mini(d.name,c.icon+" "+esc(c.title),esc(c.text),c.kind==="riddle"?"Answer · "+esc(c.answer):"Team challenge",emblem("sym",c.icon),{gem:"#8a6ad0"});
     if(libSel==="lightenergy")return mini(d.name,c.icon+" "+esc(c.title),esc(c.text),"",emblem("sym","⚡"),{gem:"#e0a82e"});
     if(libSel==="herenow")return mini(d.name,esc(c.title),esc(c.text),esc(c.prompt),emblem("sym","◉"),{gem:"#5a9ac8"});
