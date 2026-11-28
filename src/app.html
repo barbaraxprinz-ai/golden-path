@@ -557,6 +557,9 @@ body.music-on .wrap{padding-bottom:48px}
     <p>Around the labyrinth lie places to recharge: an island, a silver lake, a crystal cave, a mountain, a green hill, a waterfall, a castle, a temple and a golden pyramid. Once per journey, before you roll, you may tap <b>✨ Beam-ON</b> and choose a place consciously. Sometimes a beam of light also carries you there unexpectedly. Every place gives you <b>+3 energy</b> – and, only if you wish, a question of higher wisdom (<b>Ascensi-ON</b>). One very secret place opens only on rare occasions …</p>
     <h3>Hidden passages · Transformati-ON</h3>
     <p>Beneath some fields run hidden passages (a dark opening with a number). Land there, and you may walk through to the field shown – or stay where you are.</p>
+    <h3>Chances, flow and fog</h3>
+    <p><b>🚪 Opportuniti-ON:</b> sometimes an unexpected chance appears. Take it and roll: 4–6 opens the door wide, 1–3 brings a lesson in courage. <b>🌊 Flow-ON:</b> roll 5 or 6 twice in a row and you are in the flow – you may roll again. <b>🔀 Crossroads:</b> choose the safe path or the adventure. <b>🌫 Fog:</b> now and then fog drifts over the path – lift it together by sending light into it before it drifts on.</p>
+    <p><b>Pearls are treasures.</b> Just as in life, not every step brings a pearl – but every step lets the shared light grow.</p>
     <h3>Special Occasi-ONs</h3>
     <p>Now and then the path surprises the whole circle: a celebration with a song, a meeting of two paths, a shooting star, a full moon night – and perhaps a golden moment at 11:11, 2:22 or 22:22.</p>
     <h3>Big Flap of Wings</h3>
@@ -1357,6 +1360,8 @@ function boardFields(X){let h="";const C=LB.center,m=curMap();
   return h}
 function tokenXY(p){const C=LB.center,E=LB.entrance;if(p.pos<=0&&!p.half)return E;if(p.pos>N)return {x:C.x,y:C.y};if(p.half)return babyPoints()[p.pos]||E;return LB.fields[p.pos-1]}
 function boardTokens(X){let h="";const C=LB.center,E=LB.entrance;
+  if(S&&S.fog)for(let f=S.fog.from;f<=S.fog.to;f++){const P=LB.fields[f-1];if(P)h+=`<circle cx="${P.x}" cy="${P.y}" r="34" fill="#dfe6ec" opacity=".8" style="pointer-events:none;filter:blur(7px)"/>`};if(S&&S.fog){const P=LB.fields[Math.min(S.fog.from+2,N)-1];if(P)h+=`<text x="${P.x}" y="${P.y+8}" font-size="26" text-anchor="middle" style="pointer-events:none">🌫</text>`}
+  if(S&&S.cross)S.cross.forEach(f=>{const P=LB.fields[f-1];if(P)h+=`<g style="pointer-events:none"><circle cx="${P.x+16}" cy="${P.y+16}" r="9" fill="#fffbe8" stroke="#5a8a5a" stroke-width="1.6"/><text x="${P.x+16}" y="${P.y+20}" font-size="10" text-anchor="middle">🔀</text></g>`});
   if(S&&S.tunnels)for(const f in S.tunnels){const P=LB.fields[f-1];if(!P)continue;h+=`<g style="pointer-events:none"><ellipse cx="${P.x-15}" cy="${P.y+16}" rx="9" ry="6" fill="#2a1a0e" stroke="#c9952e" stroke-width="1.4"/><text x="${P.x-15}" y="${P.y+19.5}" font-size="8" text-anchor="middle" fill="#f2cf6b">${S.tunnels[f]}</text></g>`}
   if(S)[["🏝",46,52],["🏰",46,770],["🔺",754,770]].forEach(([ic,x,y])=>{h+=`<g class="ppcorner" onclick="powerMap(cur())" style="cursor:pointer"><circle cx="${x}" cy="${y-8}" r="24" fill="rgba(255,250,235,.75)" stroke="#c9952e" stroke-width="1.6"/><text x="${x}" y="${y}" font-size="24" text-anchor="middle">${ic}</text></g>`});
   if(S&&S.hidden)for(const f in S.hidden){const hh=S.hidden[f];if(!hh.found)continue;const P=LB.fields[f-1];
@@ -1525,7 +1530,7 @@ $("#startBtn").onclick=()=>{
        pos:0,energy:3,pearls:0,gems:[],keys:[],animals:[],tokens:0,choices:[],insight:"",rerolls:p.arch==="creator"?3:0,standLeft:p.arch==="guardian"?3:0,magicLeft:p.arch==="magician"?3:0,skip:false,done:false}))};
   S.seed=1+(Math.random()*2147483000|0);S.map=buildMap(setObj(),S.seed);
   {const cand=[];for(let i=4;i<=38;i++)if(!GATE_POS.includes(i))cand.push(i);S.players.forEach(q=>{const c=cand.slice();q.lessons=[];for(let k=0;k<3;k++)q.lessons.push(c.splice(Math.random()*c.length|0,1)[0]);q.lessons.sort((a,b)=>a-b)})}
-  placeChambers();placeTunnels();document.body.classList.remove("moon");log("The journey begins: “"+setObj().name+"”.");save();go("play");
+  placeChambers();placeTunnels();placeCross();document.body.classList.remove("moon");log("The journey begins: “"+setObj().name+"”.");save();go("play");
   setTimeout(()=>{const first=esc(cur().name);
     openCard({th:"gold",deck:"G.A.M.E 2020 · God Allows More Experiences",title:"Welcome, traveler",emb:emblem("heart"),
       html:`<div class="lyrics" style="font-size:1.15rem">This game was never meant to be won.<br>It was meant to be lived.<br><br>The treasure was always within you.</div>`+(SONG?`<div class="songline" style="margin-top:12px">♪ ${esc(SONG.chorus).replace(/\n/g,"<br>")}</div>`:""),
@@ -1572,6 +1577,7 @@ function renderPlay(){
     if(!S.rolled&&!S.busy){
       const ex=document.createElement("div");ex.className="extras";box.appendChild(ex);const addX=(t,f)=>{const b=document.createElement("button");b.className="btn ghost";b.innerHTML=t;b.disabled=S.busy;b.onclick=f;ex.appendChild(b)};
       if(!S.helpedThisTurn.ask&&(p.heartRest||0)<=0)addX("♡ Heart",askHelp);
+      if(S.fog&&!S.helpedThisTurn.fog&&(p.energy||0)>0)addX("☀ Light into the fog",()=>fogLight(p));
       if(!p.beamUsed)addX("✨ Beam-ON",()=>powerMap(p));
       if(!p.guardianUsed)addX("🛡 Guardian",()=>guardianCard(p));if(D3.bigWings&&S.wingsTurn!==(S.turnNo||0))addX("🪽 Big Flap of Wings",()=>bigWings(p));
       if(travellers.length&&!S.helpedThisTurn.love)addX("❤ Love",()=>loveMenu(travellers));
@@ -1621,6 +1627,10 @@ function land(){const p=cur();S._obst=false;
   {const met=S.players.filter(q=>q!==p&&!q.done&&!q.half&&q.pos===p.pos&&p.pos>0);if(met.length){met.forEach(q=>energy(q,1));energy(p,1);log(p.name+" meets "+met.map(q=>q.name).join(" & ")+" on the path – you walk together for a while.");toast("✦ You meet "+met.map(q=>q.name).join(" & ")+" – you never walk alone. Everyone here +1 energy.")}}
   if(!S.ticket&&(S.turnNo||0)>4&&Math.random()<(window.TICKET_P||.003)){goldenTicket(p);return}
   if(!S.peace&&(S.turnNo||0)>6&&Math.random()<(window.PEACE_P||.03)){peaceEvent(p);return}
+  if(typeof S.rolled==="number"&&S.rolled>0){if(S.rolled>=5&&(p.lastRoll||0)>=5&&!p.half){p.lastRoll=0;S.flowNext=S.turn;sfx("sign");log("🌊 Flow-ON! "+p.name+" is in the flow.");setTimeout(()=>toast("🌊 Flow-ON! Doors open – you are ON your path. Roll again after this field!"),700)}else p.lastRoll=S.rolled}
+  if(S.fog&&!p.half&&p.pos>=S.fog.from&&p.pos<=S.fog.to){energy(p,-1);setTimeout(()=>toast("🌫 In the fog you see only one step ahead · −1 energy"),1100)}
+  if(!p.half&&S.cross&&S.cross.includes(p.pos)){crossroads(p);return}
+  if((S.turnNo||0)>2&&(S.opps||0)<5&&Math.random()<(window.OPP_P||.07)){opportunity(p);return}
   {const mt=S.players.filter(q=>q!==p&&!q.done&&!q.half&&q.pos===p.pos&&p.pos>0);if(mt.length&&(S.connect||0)<2&&Math.random()<.6){connectiOn(p,mt[0]);return}}
   if(!p.half&&S.tunnels&&S.tunnels[p.pos]){tunnelCard(p);return}
   if((S.turnNo||0)>3&&(S.beamsRand||0)<3&&Math.random()<(window.BEAM_P||.03)){S.beamsRand=(S.beamsRand||0)+1;const pool=POWER.filter(x=>!x.secret||secretOpen());beamCard(p,pool[Math.random()*pool.length|0],true,()=>{closeCard();resolve(p.pos)});return}
@@ -1671,6 +1681,40 @@ function peaceDone(p,kind){const toName=($("#peaceTo")||{}).value||"";const q=S.
     text:`<span class="lyrics" style="font-size:1.15rem">Where words once hurt, a bridge now stands.<br>What is healed in one heart brings light to all.</span>`,
     reward:"Everyone +1 pearl",acts:[["We walk on together ✦",()=>{closeCard();resolve(p.pos)},"gold"]]})}
 
+
+/* pearls are treasures – not every step brings one */
+function maybePearl(q){if(Math.random()<(window.PEARL_P||.45)){q.pearls++;chime("pearl");toast("◯ A pearl of wisdom for "+q.name+"!")}else{S.bonus=(S.bonus||0)+1}}
+function maybeAll(){if(Math.random()<(window.PEARL_P||.45)){S.players.forEach(q=>q.pearls++);chime("pearl");toast("◯ A pearl for everyone!")}else{S.bonus=(S.bonus||0)+2;toast("✦ Your shared light grows.")}}
+const OPPS=[
+ {t:"A door you have never noticed stands half open. Warm light shines through the gap.",ok:"You step through – and find a shortcut full of light.",no:"The door closes gently. Not every door is yours – but you dared to try."},
+ {t:"A boatman waves to you from the river: “I can take you a little way – if you trust me.”",ok:"The river carries you swiftly forward.",no:"The current is too strong today. You stay on the shore – and learn patience."},
+ {t:"An old map falls from a book. One path on it glows golden.",ok:"The map is right! You find the hidden way.",no:"The map leads to a dead end – but now you know the land better."},
+ {t:"A stranger asks you for help – and says they know a secret path.",ok:"You help – and the stranger shows you the way. Kindness opens doors.",no:"The secret path was overgrown. But your kindness was not wasted."},
+ {t:"A rope bridge sways over a gorge. On the other side, golden flowers bloom.",ok:"Step by step, you cross the bridge. What courage!",no:"The bridge sways too much today. You turn back – and that, too, takes courage."},
+ {t:"Someone offers you a new task. It feels a little too big – and very exciting.",ok:"You grow into it. Life trusts you with more.",no:"It was not the right moment. Yet you said yes to growth."},
+ {t:"A golden key glints in the grass. Somewhere there must be a lock …",ok:"Click! A secret gate opens just for you.",no:"You search, but find no lock today. Keep the key in your heart."},
+ {t:"A sudden wind lifts a kite high into the sky. Its string drifts right past your hand.",ok:"You catch it – and the wind pulls you forward!",no:"The string slips through your fingers. You laugh – and walk on lighter."}];
+function opportunity(p){S.opps=(S.opps||0)+1;const o=OPPS[Math.random()*OPPS.length|0];chime("gate");
+  openCard({th:{gem:"#e08a2a"},deck:"Opportuniti-ON",title:"🚪 An unexpected chance",emb:`<div class="ppbig">🚪</div>`,text:`<span class="lyrics" style="font-size:1.15rem">${o.t}</span>`,prompt:"Will you take the chance?",
+    html:'<p class="hint">Roll the dice: 4–6 – the door opens wide. 1–3 – a lesson, and you walk on bravely.</p>',
+    acts:[["Take the chance 🎲",()=>{const v=1+(Math.random()*6|0);sfx("dice");closeCard();
+      if(v>=4){log("🚪 "+p.name+" takes a chance and rolls "+v+" – the door opens!");openCard({th:{gem:"#e08a2a"},deck:"Opportuniti-ON · you rolled "+v,title:"The door opens! ✨",emb:`<div class="ppbig">${["","⚀","⚁","⚂","⚃","⚄","⚅"][v]}</div>`,text:`<span class="lyrics" style="font-size:1.15rem">${o.ok}</span>`,reward:"Fly 3 fields · +1 pearl · +1 "+HSUN,acts:[["Onward ✦",()=>{closeCard();p.pearls++;energy(p,1);applyMove("fly3")},"gold"]]})}
+      else{log("🚪 "+p.name+" takes a chance and rolls "+v+" – a lesson in courage.");openCard({th:{gem:"#e08a2a"},deck:"Opportuniti-ON · you rolled "+v,title:"Not this time",emb:`<div class="ppbig">${["","⚀","⚁","⚂","⚃","⚄","⚅"][v]}</div>`,text:`<span class="lyrics" style="font-size:1.15rem">${o.no}</span>`,prompt:"What did you learn by daring?",reward:"+1 Knowledge Token for your courage",acts:[["I walk on bravely ✦",()=>{closeCard();p.tokens++;resolve(p.pos)},"gold"]]})}},"gold"],
+      ["Not now – I trust my own pace",()=>{closeCard();log(p.name+" lets the chance pass and trusts their own pace.");resolve(p.pos)},"ghost"]]})}
+function crossroads(p){const v=1+(Math.random()*3|0);
+  openCard({th:{gem:"#5a8a5a"},deck:"A crossroads",title:"🔀 Two doors",emb:`<div class="ppbig">🔀</div>`,text:`<span class="lyrics" style="font-size:1.15rem">The path divides. One way is calm and safe. The other is wild – nobody knows what waits there.</span>`,prompt:"Which door does your heart choose?",
+    acts:[["🛤 The safe path · walk 1 · +1 "+HSUN,()=>{closeCard();energy(p,1);log("🔀 "+p.name+" chooses the safe path.");moveTo(p,p.pos+1);drawBoard();setTimeout(()=>resolve(p.pos),400)},"opt"],
+      ["🌋 The adventure · ???",()=>{closeCard();log("🔀 "+p.name+" chooses the adventure!");
+        if(v===1){S.busy=false;drawDeck("riddles")}else if(v===2)opportunity(p);else{const pool=POWER.filter(x=>!x.secret||secretOpen());beamCard(p,pool[Math.random()*pool.length|0],true,()=>{closeCard();resolve(p.pos)})}},"opt"]]})}
+function fogCard(){const f=S.fog;openCard({th:{gem:"#6a7a8a"},deck:"A shared challenge",title:"🌫 The fog rolls in",emb:`<div class="ppbig">🌫</div>`,
+    text:`<span class="lyrics" style="font-size:1.15rem">A thick fog drifts over fields ${f.from}–${f.to}. Whoever walks there sees only one step ahead.</span>`,
+    prompt:`Together you can lift it: send ${f.need} rays of light into the fog (☀ on your turn, 1 energy each) – before it has drifted for ${f.left} turns.`,
+    acts:[["We face it together ✦",()=>{closeCard();refresh()},"gold"]]})}
+function fogTick(){const f=S.fog;if(!f)return false;f.left--;if(f.left<=0){S.fog=null;log("🌫 The fog drifts away by itself.");
+  openCard({th:{gem:"#6a7a8a"},deck:"A shared challenge",title:"The fog drifts away",emb:`<div class="ppbig">🌤</div>`,text:`<span class="lyrics" style="font-size:1.15rem">Sometimes we simply wait – and the fog lifts by itself.</span>`,prompt:"What helps you to wait when you cannot see the way?",acts:[["✦",()=>{closeCard();refresh()},"gold"]]});return true}return false}
+function fogLight(p){const f=S.fog;if(!f)return;energy(p,-1);f.need--;S.helpedThisTurn.fog=1;sfx("pearl");log("☀ "+p.name+" sends light into the fog.");
+  if(f.need<=0){S.fog=null;S.players.forEach(q=>{q.pearls++;energy(q,2)});chime("heart");sfx("together");log("🌤 Together the circle lifts the fog!");
+    openCard({th:"gold",deck:"A shared challenge",title:"🌤 The fog lifts!",emb:`<div class="ppbig">🌤</div>`,text:`<span class="lyrics" style="font-size:1.2rem">Ray by ray, you have lifted the fog together. The path shines clearly again.</span>`,reward:"Everyone +1 pearl · +2 "+HSUN,acts:[["Together ✦",()=>{closeCard();refresh()},"gold"]]})}else{toast("☀ "+f.need+" more ray"+(f.need>1?"s":"")+" to lift the fog");refresh()}}
 /* ===================== BEAM-ON · POWER PLACES & SPECIAL OCCASI-ONS ===================== */
 const POWER=[
  {id:"island",icon:"🏝",on:"Vacati-ON",name:"The Island of Stillness",text:"Waves come and go. Breathe in with the wave, breathe out with the wave – and let everything go.",q:"What can you let go of today?",deep:"Who are you when you no longer need to do anything?",col:"#3aa8c8"},
@@ -1706,6 +1750,7 @@ function tunnelCard(p){const to=S.tunnels[p.pos];
     text:`<span class="lyrics" style="font-size:1.15rem">Sometimes the way leads underground before it rises into the light.</span>`,prompt:"What is waiting beneath your surface?",
     html:`<p class="hint">This passage leads to field ${to}${to<p.pos?" – a step back that may bring something new":""}.</p>`,
     acts:[["Go through the passage 🚇",()=>{closeCard();log("🚇 "+p.name+" walks through a hidden passage: field "+p.pos+" → "+to+".");p.pos=to;sfx("sign");drawBoard();setTimeout(()=>resolve(p.pos),500)},"gold"],["Stay on this field",()=>{closeCard();resolve(p.pos)},"ghost"]]})}
+function placeCross(){const bad=new Set([...GATE_POS,...TURN_FIELDS,...Object.keys(S.hidden||{}).map(Number),...Object.keys(S.tunnels||{}).map(Number)]);const c=[];for(let i=4;i<=36;i++)if(!bad.has(i))c.push(i);S.cross=[];for(let k=0;k<3&&c.length;k++)S.cross.push(c.splice(Math.random()*c.length|0,1)[0])}
 function placeTunnels(){const bad=new Set([...GATE_POS,...TURN_FIELDS,...Object.keys(S.hidden||{}).map(Number)]);const c=[];for(let i=5;i<=37;i++)if(!bad.has(i))c.push(i);
   S.tunnels={};for(let k=0;k<2&&c.length>3;k++){const a=c.splice(Math.random()*c.length|0,1)[0];const far=c.filter(x=>Math.abs(x-a)>=6);if(!far.length)break;const b=far[Math.random()*far.length|0];c.splice(c.indexOf(b),1);S.tunnels[a]=b;S.tunnels[b]=a}}
 function connectiOn(p,q){S.connect=(S.connect||0)+1;chime("heart");
@@ -1717,7 +1762,9 @@ function occasion(){if(!S||S.over)return false;const n=S.turnNo||0;
   if((window.SYNC_FORCE||["11:11","02:22","14:22","22:22"].includes(hm))&&S.syncAt!==key){S.syncAt=key;S.secretOpen=true;chime("heart");
     const m=SYNC_MSG[Math.random()*SYNC_MSG.length|0];S.players.forEach(q=>q.pearls++);log("🕰 Synchronizati-ON at "+hm+".");
     openCard({th:"gold",deck:"Special Occasi-ON",title:"🕰 Synchronizati-ON",sub:hm,emb:`<div class="ppbig">🕰</div>`,text:`<span class="lyrics" style="font-size:1.2rem">${m}</span>`,html:'<p class="hint">✨ The Hidden Sanctuary has opened its door …</p>',reward:"Everyone +1 pearl",acts:[["✦",()=>{closeCard();refresh()},"gold"]]});return true}
-  const ML=[80,170,260];S.celebrated=S.celebrated||0;
+  if(!S.fog&&(S.fogs||0)<2&&n>5&&Math.random()<(window.FOG_P||.06)){const act=S.players.filter(q=>!q.done);if(act.length){const mid=act.map(q=>Math.floor(q.pos)).sort((a,b)=>a-b)[act.length>>1];const from=Math.max(2,Math.min(N-7,mid+2));
+    S.fogs=(S.fogs||0)+1;S.fog={from,to:from+5,need:Math.max(3,S.players.length+1),left:S.players.length*2+2};log("🌫 Fog rolls over fields "+from+"–"+(from+5)+".");sfx("silence");fogCard();return true}}
+  const ML=[60,130,200];S.celebrated=S.celebrated||0;
   if(S.celebrated<ML.length&&light()>=ML[S.celebrated]){S.celebrated++;S.players.forEach(q=>energy(q,1));log("🎶 Celebrati-ON – the shared light shines brighter.");
     openCard({th:"gold",deck:"Special Occasi-ON",title:"🎶 Celebrati-ON",emb:`<div class="ppbig">🎉</div>`,text:`<span class="lyrics" style="font-size:1.2rem">Your shared light has grown so bright – it is time to celebrate!</span>`,prompt:"Stand up and dance together – a whole song long, or just a little.",reward:"Everyone +1 energy",
       acts:[["Play a song by Barbara ♪",()=>{const P=playable().filter(i=>Music.songs[i].builtin);if(P.length)musicPlay(P[Math.random()*P.length|0]);closeCard();refresh()},"gold"],["We celebrate in silence ✦",()=>{closeCard();refresh()},"ghost"]]});return true}
@@ -1768,13 +1815,13 @@ function drawDeck(deck){
   const p=cur();let swapped=false;
   const show=idx=>{const card=DK[deck].cards[idx];if(DECKVAL[deck])addVal(p,DECKVAL[deck]);const swap=p.arch==="seeker"&&!swapped&&!p.swapUsed?[["Seeker: draw another card (once per game)",()=>{swapped=true;p.swapUsed=true;show(draw(deck))},"ghost"]]:[];
     const base={th:deck==="colors"?{col:card.hex}:deck,deck:DK[deck].name,title:esc(card.title),corner:deckSym(deck)};
-    if(deck==="choice"){openCard({...base,emb:emblem("sym","⇄"),text:esc(card.text),html:songLine("choice"),reward:"+1 pearl for a decision from the heart",
-      acts:[["A · "+esc(card.a),done(()=>{p.pearls++;p.choices.push(card.title+": "+card.a);log(p.name+" chooses: “"+card.a+"”");chime("pearl")}),"opt"],
-            ["B · "+esc(card.b),done(()=>{p.pearls++;p.choices.push(card.title+": "+card.b);log(p.name+" chooses: “"+card.b+"”");chime("pearl")}),"opt"],
+    if(deck==="choice"){openCard({...base,emb:emblem("sym","⇄"),text:esc(card.text),html:songLine("choice"),reward:"◯ a pearl may come for a decision from the heart",
+      acts:[["A · "+esc(card.a),done(()=>{maybePearl(p);p.choices.push(card.title+": "+card.a);log(p.name+" chooses: “"+card.a+"”");chime("pearl")}),"opt"],
+            ["B · "+esc(card.b),done(()=>{maybePearl(p);p.choices.push(card.title+": "+card.b);log(p.name+" chooses: “"+card.b+"”");chime("pearl")}),"opt"],
             ["↺ I need time – take the loop",()=>{closeCard();takeLoop()},"ghost"]].concat(swap)});return}
-    if(deck==="colors"){openCard({...base,emb:emblem("color",card.hex),text:esc(card.text),prompt:esc(card.prompt),reward:"+1 pearl",acts:[["Shared ✓",done(()=>{p.pearls++;chime("pearl")})]].concat(swap)});return}
-    if(deck==="animals"){openCard({...base,sub:"Power Animal",corner2:AEMOJI[card.title]||"🐾",emb:emblem("sym",AEMOJI[card.title]||card.title[0]),text:esc(card.text),prompt:esc(card.prompt),reward:"The "+esc(card.title)+" walks with you · +1 pearl",
-      acts:[["Welcome, "+esc(card.title),done(()=>{p.pearls++;if(!p.animals.includes(card.title))p.animals.push(card.title);log(p.name+" is joined by the "+card.title+".")})]].concat(swap)});return}
+    if(deck==="colors"){openCard({...base,emb:emblem("color",card.hex),text:esc(card.text),prompt:esc(card.prompt),reward:"◯ a pearl may come",acts:[["Shared ✓",done(()=>{maybePearl(p);chime("pearl")})]].concat(swap)});return}
+    if(deck==="animals"){openCard({...base,sub:"Power Animal",corner2:AEMOJI[card.title]||"🐾",emb:emblem("sym",AEMOJI[card.title]||card.title[0]),text:esc(card.text),prompt:esc(card.prompt),reward:"The "+esc(card.title)+" walks with you · ◯ a pearl may come",
+      acts:[["Welcome, "+esc(card.title),done(()=>{maybePearl(p);if(!p.animals.includes(card.title))p.animals.push(card.title);log(p.name+" is joined by the "+card.title+".")})]].concat(swap)});return}
     if(deck==="prayers"){momentMusic();openCard({...base,emb:emblem("heart"),html:songLine("prayer"),text:`<span style="font-family:var(--serif);font-size:1.3rem;font-style:italic">${esc(card.text)}</span>`,prompt:esc(card.how),reward:"+2 shared light",
       acts:[["Amen · So be it",done(()=>{S.bonus+=2;log("A prayer is spoken: “"+card.title+"”.");chime("heart")})]].concat(swap)});return}
     if(deck==="planets"){openCard({...base,th:"planet",corner2:planetIcon(card.title),sub:esc(card.sub||""),emb:emblem("planet",card.title),text:esc(card.text),reward:planetText(card.effect),acts:[["Bring back the wisdom ✓",()=>{closeCard();applyPlanet(card)}]].concat(swap)});return}
@@ -1800,7 +1847,7 @@ function drawDeck(deck){
     if(deck==="guides"){const ic={"Human":"🤝","Angel":"👼","Spirit Animal":"🦅","Dragonfly":"🪽","Loved Ones":"♡"}[card.kind]||"🕊";openCard({...base,th:{gem:"#9a7ac8"},sub:"Your guide: "+esc(card.kind),emb:emblem("sym",card.kind==="Dragonfly"?"✧":ic),html:card.kind==="Dragonfly"?dragonflySVG():"",text:esc(card.text),prompt:esc(card.prompt),reward:moveText(card.effect),
       acts:[["Thank you, my guide ✦",()=>{closeCard();p.guides=(p.guides||[]);if(!p.guides.includes(card.title))p.guides.push(card.title);log(p.name+" is supported by "+card.title+".");applyMove(card.effect)}]].concat(swap)});return}
     if(deck==="emotions"){const E=D3.emotions;openCard({...base,th:{gem:"#9a60b8"},title:"Alchemy of Feelings",sub:"Transform every emotion",emb:emblem("sym","❂"),text:"Which feeling is here right now? Name it – every emotion carries a gift.",
-      acts:E.map(e=>[esc(e.feel),()=>{closeCard();openCard({th:{gem:"#9a60b8"},deck:"Alchemy of Feelings",title:esc(e.feel)+" → "+esc(e.gift),emb:emblem("sym","❂"),text:esc(e.text),prompt:"Breathe in the feeling, breathe out the gift.",timer:10,reward:"+1 pearl · +1 energy",acts:[["Transformed ✦",done(()=>{p.pearls++;energy(p,1);log(p.name+" transforms "+e.feel.toLowerCase()+" into "+e.gift.toLowerCase()+".")})]]})},"opt"])});return}
+      acts:E.map(e=>[esc(e.feel),()=>{closeCard();openCard({th:{gem:"#9a60b8"},deck:"Alchemy of Feelings",title:esc(e.feel)+" → "+esc(e.gift),emb:emblem("sym","❂"),text:esc(e.text),prompt:"Breathe in the feeling, breathe out the gift.",timer:10,reward:"+1 energy · ◯ a pearl may come",acts:[["Transformed ✦",done(()=>{maybePearl(p);energy(p,1);log(p.name+" transforms "+e.feel.toLowerCase()+" into "+e.gift.toLowerCase()+".")})]]})},"opt"])});return}
     if(deck==="living"){openCard({...base,th:{gem:"#c89030"},sub:"Look honestly – then choose",emb:emblem("sym","⟐"),
       text:`<span style="font-family:var(--serif);font-size:1.3rem;font-style:italic">${esc(card.inv)}</span>`,prompt:"<b>"+esc(card.refl)+"</b><br><br>"+esc(card.act),
       html:`<div class="gd-s" style="text-align:center;margin-top:6px">→ ${esc(card.line)}</div>`,reward:"You move because you live it – not because you drew it.",
@@ -1808,9 +1855,9 @@ function drawDeck(deck){
         ["I’m not ready yet – I stay",()=>{closeCard();log(p.name+" is honest: not ready yet for “"+card.title+"”.");toast("✦ Honesty is also a step. Awareness comes first.");nextTurn()},"ghost"]].concat(swap)});return}
     if(deck==="rise"){openCard({...base,th:{gem:"#e0a020"},title:"Where are you on the path?",sub:"The Golden Path is a living labyrinth",emb:emblem("sym","⟡"),
       text:"Sometimes we are remembering. Sometimes integrating. Sometimes serving. Sometimes expressing and expanding. Which movement is calling you today?",prompt:"I trust the unfolding of my path.",
-      acts:[["R · Remembrance – reconnect with your inner truth",done(()=>{p.pearls++;energy(p,1);log(p.name+" is in Remembrance.")}),"opt"],
+      acts:[["R · Remembrance – reconnect with your inner truth",done(()=>{maybePearl(p);energy(p,1);log(p.name+" is in Remembrance.")}),"opt"],
         ["I · Integration – live the wisdom you have",()=>{closeCard();log(p.name+" is in Integration.");applyMove("insight")},"opt"],
-        ["S · Service – give to others (everyone +1 pearl)",done(()=>{S.players.forEach(q=>q.pearls++);p.tokens++;log(p.name+" is in Service.")}),"opt"],
+        ["S · Service – give to others (a pearl may come for everyone)",done(()=>{maybeAll();p.tokens++;log(p.name+" is in Service.")}),"opt"],
         ["E · Expression – create and expand (walk 2)",()=>{closeCard();log(p.name+" is in Expression.");applyMove("walk2")},"opt"]]});return}
     if(deck==="laws"){openCard({...base,th:{gem:"#8a7a5a"},sub:"A Universal Law",emb:emblem("sym","⚖"),text:`<span style="font-family:var(--serif);font-size:1.3rem;font-style:italic">${esc(card.text)}</span>`,prompt:esc(card.prompt),reward:moveText(card.effect),
       acts:[["I take this in ✦",()=>{closeCard();log(p.name+" draws the "+card.title+".");applyMove(card.effect)}]].concat(swap)});return}
@@ -1822,7 +1869,7 @@ function drawDeck(deck){
       text:"There are many possibilities – and you may choose. Both ways are fine. Best of all: let both energies mingle within you. Talk and listen, act and rest, move and relax.",
       acts:[["🌙 I listen and rest (+2 energy)",done(()=>{energy(p,2);log(p.name+" walks the feminine way: listening and resting.")}),"opt"],
         ["☀ I act and move forward (walk 2)",()=>{closeCard();log(p.name+" walks the masculine way: acting with strength.");applyMove("walk2")},"opt"],
-        ["☯ Both in harmony (+1 pearl for everyone)",done(()=>{S.players.forEach(q=>q.pearls++);addVal(p,"Expression");log(p.name+" lets both energies flow in harmony.")}),"opt"]]});return}
+        ["☯ Both in harmony (a pearl may come for everyone)",done(()=>{maybeAll();addVal(p,"Expression");log(p.name+" lets both energies flow in harmony.")}),"opt"]]});return}
     if(deck==="wheel"||deck==="wings2"){const W=deck==="wheel"?D3.wheel:D3.wings2,n=W.length,a=360/n,WN=deck==="wheel"?"Wheel of Growth":"Spinning Wings";let seg="";W.forEach((w,i)=>{const a0=(i*a-90)*Math.PI/180,a1=((i+1)*a-90)*Math.PI/180,am=((i+.5)*a-90)*Math.PI/180;
         seg+=`<path d="M100 100L${(100+95*Math.cos(a0)).toFixed(1)} ${(100+95*Math.sin(a0)).toFixed(1)}A95 95 0 0 1 ${(100+95*Math.cos(a1)).toFixed(1)} ${(100+95*Math.sin(a1)).toFixed(1)}Z" fill="${w.col}" stroke="#fff" stroke-width="2"/><text x="${(100+60*Math.cos(am)).toFixed(1)}" y="${(100+60*Math.sin(am)+4).toFixed(1)}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(${((i+.5)*a).toFixed(0)} ${(100+60*Math.cos(am)).toFixed(1)} ${(100+60*Math.sin(am)).toFixed(1)})">${esc(w.name)}</text>`});
       const k=Math.random()*n|0,spin=360*5+(360-(k+.5)*a);
@@ -1830,33 +1877,33 @@ function drawDeck(deck){
         text:deck==="wheel"?"Spiritual growth doesn’t happen in one day. It turns like a wheel: quietness, impulses, creating, overcoming – and celebrating.":"The wings spin: straight ahead, right, left, up – or stop and listen. Are you guided straight to your purpose, or on a little detour to learn more?",
         acts:[[deck==="wheel"?"✇ Spin the wheel":"〰 Spin the wings",()=>{const el=$("#wheelSvg");if(!el||el._spun)return;el._spun=1;sfx("dice");el.style.transform=`rotate(${spin}deg)`;
           setTimeout(()=>{closeCard();const w=W[k];openCard({th:{gem:w.col},deck:WN,title:esc(w.name),emb:emblem("color",w.col),text:esc(w.task),reward:moveText(w.effect),acts:[["Done ✦",()=>{closeCard();log(p.name+" spins the "+WN+": "+w.name+".");applyMove(w.effect)}]]})},2800)}]]});return}
-    if(deck==="crystals"){openCard({...base,th:{col:card.hex},sub:"You find a crystal",emb:emblem("color",card.hex),text:esc(card.text),prompt:esc(card.prompt),reward:"◇ The crystal goes in your pocket · +1 pearl",
-      acts:[["Into my pocket ◇",done(()=>{p.pearls++;p.crystals=(p.crystals||[]);if(!p.crystals.includes(card.title))p.crystals.push(card.title);log(p.name+" finds a "+card.title+".")})]].concat(swap)});return}
+    if(deck==="crystals"){openCard({...base,th:{col:card.hex},sub:"You find a crystal",emb:emblem("color",card.hex),text:esc(card.text),prompt:esc(card.prompt),reward:"◇ The crystal goes in your pocket · ◯ a pearl may come",
+      acts:[["Into my pocket ◇",done(()=>{maybePearl(p);p.crystals=(p.crystals||[]);if(!p.crystals.includes(card.title))p.crystals.push(card.title);log(p.name+" finds a "+card.title+".")})]].concat(swap)});return}
     if(deck==="sun"){openCard({...base,th:{gem:"#f0b020"},sub:"Warmth · love · light – for everyone",emb:emblem("sym","☀"),text:esc(card.text),prompt:esc(card.prompt),reward:"☀ +1 shared light · "+moveText(card.effect),
       acts:[["☀ Thank you, sun",()=>{closeCard();S.bonus+=1;log(p.name+" receives the rays of the sun: "+card.title+".");applyMove(card.effect)}]].concat(swap)});return}
     if(deck==="walk"){openCard({...base,th:{gem:"#c89040"},sub:"How to walk your path",emb:emblem("sym","👣"),text:`<span style="font-family:var(--serif);font-size:1.45rem;font-style:italic">${esc(card.text)}</span>`,prompt:esc(card.prompt),reward:moveText(card.effect),
       acts:[["Step forward ✦",()=>{closeCard();log(p.name+": “"+card.title+"”.");applyMove(card.effect)}]].concat(swap)});return}
     if(deck==="love"){openCard({...base,th:{gem:"#d86a8a"},sub:"Every thread of love lights up the web",emb:emblem("heart"),text:esc(card.text),prompt:esc(card.prompt),reward:"❤ +1 shared light · "+moveText(card.effect),
       acts:[["❤ I choose love",()=>{closeCard();S.bonus+=1;S.web=(S.web||0)+1;log(p.name+" chooses love: "+card.title+".");applyMove(card.effect)}]].concat(swap)});return}
-    if(deck==="teacher"){openCard({...base,th:{gem:"#c88a3a"},sub:"Learn · question · teach",emb:emblem("sym","✎"),text:esc(card.text),prompt:esc(card.prompt),reward:"Everyone +1 pearl · you +1 Knowledge Token",
-      acts:[["I shared my lesson ✎",done(()=>{S.players.forEach(q=>q.pearls++);p.tokens++;chime("pearl");log(p.name+" becomes the teacher: "+card.title+".")})]].concat(swap)});return}
+    if(deck==="teacher"){openCard({...base,th:{gem:"#c88a3a"},sub:"Learn · question · teach",emb:emblem("sym","✎"),text:esc(card.text),prompt:esc(card.prompt),reward:"A pearl may come for everyone · you +1 Knowledge Token",
+      acts:[["I shared my lesson ✎",done(()=>{maybeAll();p.tokens++;chime("pearl");log(p.name+" becomes the teacher: "+card.title+".")})]].concat(swap)});return}
     if(deck==="again"){openCard({...base,th:{gem:"#5a9a6a"},sub:"Stop · go back · begin again",emb:emblem("sym","↻"),text:esc(card.text),prompt:esc(card.prompt),reward:"Every choice is allowed",
       acts:[["↶ Walk it again (2 back · +2 pearls)",()=>{closeCard();log(p.name+" walks the lesson again.");applyMove("detour")},"opt"],
-        ["◯ Stop and let it settle (+1 pearl · +1 energy)",done(()=>{p.pearls++;energy(p,1);log(p.name+" pauses and lets it settle.")}),"opt"],
-        ["✦ Begin again from here (+1 pearl)",done(()=>{p.pearls++;log(p.name+" begins anew.")}),"opt"]].concat(swap)});return}
+        ["◯ Stop and let it settle (+1 energy · maybe a pearl)",done(()=>{maybePearl(p);energy(p,1);log(p.name+" pauses and lets it settle.")}),"opt"],
+        ["✦ Begin again from here (maybe a pearl)",done(()=>{maybePearl(p);log(p.name+" begins anew.")}),"opt"]].concat(swap)});return}
     if(deck==="herenow"){openCard({...base,th:{gem:"#5a9ac8"},sub:"Stay in this moment",emb:emblem("sym","◉"),text:esc(card.text),prompt:esc(card.prompt),timer:10,timerLabel:"10 seconds of presence",reward:"◉ "+moveText(card.effect),
       acts:[["I am here ✦",()=>{closeCard();energy(p,1);log(p.name+" is here and now: "+card.title+".");applyMove(card.effect)}]].concat(swap)});return}
     if(deck==="funny"){openCard({...base,th:{gem:"#e6902a"},sub:"Funny Moments & Happy Coincidences",title:card.icon+" "+esc(card.title),emb:`<svg class="emb" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#ffd27a33" stroke="#f6d77e" stroke-width="1.5"/><text x="60" y="78" text-anchor="middle" font-size="50">${card.icon}</text></svg>`,text:esc(card.text),prompt:esc(card.prompt),reward:"😊 "+moveText(card.effect),
       acts:[["Ha! Life is wonderful ✦",()=>{closeCard();sfx("sign");log(p.name+" – "+card.title+" "+card.icon);applyMove(card.effect)}]].concat(swap)});return}
-    if(deck==="radiate"){openCard({...base,th:"radiate",sub:esc(card.quality),emb:emblem("sym","☼"),text:esc(card.text),prompt:esc(card.prompt),html:`<p style="font-family:var(--serif);font-style:italic;font-size:1.15rem;color:#fff1b0">“${esc(card.affirmation)}”</p>`+songLine("radiate"),reward:"Your light lifts everyone: all +1 pearl · you +1 energy",
-      acts:[["I radiate my light ☼",done(()=>{S.players.forEach(q=>q.pearls++);energy(p,1);p.shine=(p.shine||0)+1;chime("heart");log(p.name+" radiates "+card.quality+" – everyone receives light.")})]].concat(swap)});return}
+    if(deck==="radiate"){openCard({...base,th:"radiate",sub:esc(card.quality),emb:emblem("sym","☼"),text:esc(card.text),prompt:esc(card.prompt),html:`<p style="font-family:var(--serif);font-style:italic;font-size:1.15rem;color:#fff1b0">“${esc(card.affirmation)}”</p>`+songLine("radiate"),reward:"Your light lifts everyone · a pearl may come for all · you +1 energy",
+      acts:[["I radiate my light ☼",done(()=>{maybeAll();energy(p,1);p.shine=(p.shine||0)+1;chime("heart");log(p.name+" radiates "+card.quality+" – everyone receives light.")})]].concat(swap)});return}
     if(deck==="numwis"){openCard({...base,th:"numwis",title:esc(card.n+" · "+card.planet),sub:esc(card.keywords),emb:numSVG(card.n,card.planet),text:esc(card.text),prompt:esc(card.prompt),reward:moveText(card.effect),
       acts:[["I understand the number "+card.n+" ✦",()=>{closeCard();log(p.name+" learns the wisdom of "+card.n+" – "+card.planet+".");applyMove(card.effect)}]].concat(swap)});return}
     if(deck==="riddles"){const rid=card.kind==="riddle";const det=(l,t)=>`<details class="rhint"><summary>${l}</summary><p>${esc(t)}</p></details>`;
       openCard({...base,th:{gem:"#8a6ad0"},sub:rid?"A locked door · solve it together":"A team challenge · open the door together",title:card.icon+" "+esc(card.title),emb:emblem("sym","🔐"),text:`<span style="font-family:var(--serif);font-size:1.3rem">${esc(card.text)}</span>`,
         html:rid?det("💡 Hint 1",card.hint1)+det("💡 Hint 2",card.hint2)+det("🗝 Show the answer",card.answer):det("💡 A little tip",card.hint1),timer:rid?120:0,timerLabel:"Two minutes to open the door",
-        reward:"The door opens · everyone +1 pearl",
-        acts:[[rid?"We solved it together 🔑":"We did it together 🔑",done(()=>{S.players.forEach(q=>q.pearls++);energy(p,1);sfx("together");chime("pearl");log("Together the circle opens a riddle door: "+card.title+".")})],[rid?"We peeked – the door still opens ✦":"We tried with love ✦",done(()=>{S.players.forEach(q=>q.pearls++);log("The riddle door opens with a smile: "+card.title+".")}),"ghost"]].concat(swap)});return}
+        reward:"Solved together: everyone +1 pearl",
+        acts:[[rid?"We solved it together 🔑":"We did it together 🔑",done(()=>{S.players.forEach(q=>q.pearls++);energy(p,1);sfx("together");chime("pearl");log("Together the circle opens a riddle door: "+card.title+".")})],[rid?"We peeked – the door still opens ✦":"We tried with love ✦",done(()=>{maybeAll();log("The riddle door opens with a smile: "+card.title+".")}),"ghost"]].concat(swap)});return}
     if(deck==="lightenergy"){openCard({...base,th:{gem:"#e0a82e"},sub:"A question of light",title:card.icon+" "+esc(card.title),emb:emblem("sym","⚡"),text:`<span style="font-family:var(--serif);font-size:1.3rem">${esc(card.text)}</span>`,html:'<p style="font-size:.85rem;opacity:.8">Everything is energy – even you. Light you cannot see is still light.</p>',reward:"+1 energy",
       acts:[["Shared ⚡",done(()=>{energy(p,1);sfx("pearl");log(p.name+" shares a light question: "+card.title+".")})]].concat(swap)});return}
     if(deck==="recharge"){openCard({...base,th:"recharge",sub:"Recharge Station",emb:HSUN.replace('class="hsun"','class="emb hsunbig"'),text:esc(card.text),prompt:"How do I charge my own battery in this moment? What do I need to re-charge or re-balance?",reward:"+2 energy",
@@ -1870,11 +1917,11 @@ function drawDeck(deck){
     if(deck==="bridge")playRole("bridge");
     if(deck==="gratitude"||deck==="shine")playRole("gratitude");
     if(deck==="bridge"||deck==="treasures"){openCard({...base,sub:deck==="bridge"?"Here & There":"A treasure for you",emb:emblem("sym",deck==="bridge"?"☽":"✦"),text:esc(card.text),prompt:esc(card.prompt),reward:moveText(card.effect),acts:[[deck==="bridge"?"I feel the connection ✦":"I take the treasure ✦",()=>{closeCard();log(p.name+" – "+card.title+".");applyMove(card.effect)}]].concat(swap)});return}
-    if(deck==="shine"){openCard({...base,sub:"High Vibration",emb:emblem("sym","☀"),text:esc(card.text),html:songLine("gratitude"),prompt:esc(card.prompt),reward:"Gratitude Circle · everyone +1 pearl",acts:[["We shared our gratitude ✓",done(()=>{S.players.forEach(q=>q.pearls++);chime("heart");log("High Vibration “"+card.title+"” – a circle of gratitude.")})]].concat(swap)});return}
+    if(deck==="shine"){openCard({...base,sub:"High Vibration",emb:emblem("sym","☀"),text:esc(card.text),html:songLine("gratitude"),prompt:esc(card.prompt),reward:"Gratitude Circle · a pearl may come for everyone",acts:[["We shared our gratitude ✓",done(()=>{maybeAll();chime("heart");log("High Vibration “"+card.title+"” – a circle of gratitude.")})]].concat(swap)});return}
     if(deck==="together"){openCard({...base,sub:"for the whole circle",emb:emblem("sym","∞"),text:esc(card.text),reward:effectText(card.effect),acts:[["Done together ✓",()=>{closeCard();applyEffect(card)}]].concat(swap)});return}
     // insight / pearls
-    openCard({...base,emb:deck==="pearls"?emblem("pearl"):emblem("sym","✧"),text:esc(card.text),prompt:card.prompt?esc(card.prompt):"",reward:"+1 pearl",
-      acts:[["Shared ✓",done(()=>{p.pearls++;chime("pearl");log(p.name+" shares: “"+card.title+"”.")})]].concat(swap)});
+    openCard({...base,emb:deck==="pearls"?emblem("pearl"):emblem("sym","✧"),text:esc(card.text),prompt:card.prompt?esc(card.prompt):"",reward:"◯ a pearl may come",
+      acts:[["Shared ✓",done(()=>{maybePearl(p);chime("pearl");log(p.name+" shares: “"+card.title+"”.")})]].concat(swap)});
   };
   show(draw(deck));
 }
@@ -2096,9 +2143,9 @@ function nextTurn(){DOTCTX=null;if(S)S._chamber=null;
   if(S&&!S.over&&!calm&&!S._held&&DK.held&&!S.players.every(q=>q.done)&&Math.random()<0.15){S._held=true;S.lastSurprise=S.turnNo;S.busy=true;refresh();setTimeout(()=>{S.busy=false;showHeld(()=>nextTurn())},300);return}
   if(S)S._held=false;
   if(S.players.every(q=>q.done)){S.over=true;S.rolled=0;refresh();setTimeout(finale,500);return}
-  S.rolled=0;S.helpedThisTurn={};S._secretRoll=0;S.turn=(S.turn+1)%S.players.length;{const n=cur();if(n.heartRest>0)n.heartRest--}
+  S.rolled=0;S.helpedThisTurn={};S._secretRoll=0;{const fl=S.flowNext===S.turn&&!cur().done;S.flowNext=null;if(fl){log("🌊 "+cur().name+" rolls again – in the flow.");setTimeout(()=>toast("🌊 Flow-ON – roll again!"),300)}else S.turn=(S.turn+1)%S.players.length}{const n=cur();if(n.heartRest>0)n.heartRest--}
   if((S.moonLeft||0)>0){S.moonLeft--;if(!S.moonLeft){document.body.classList.remove("moon");log("🌕 The full moon night ends.")}}
-  refresh();if(occasion())return;
+  refresh();if(fogTick())return;if(occasion())return;
   const nx=cur();if(!nx.done&&DK.magic&&stage(nx)>(nx.stageSeen||0)){nx.stageSeen=stage(nx);save();setTimeout(()=>upLevel(nx),350);return}
   if(!nx.done&&!nx.above&&nx.pos>=20){nx.above=true;save();setTimeout(()=>fromAbove(nx),350);return}
   if(!nx.done)toast((nx.energy!=null&&nx.energy<=1)?"💛 "+nx.name+", your battery is low – a pause, a breath or a song will help.":"✦ "+encourage(nx));
