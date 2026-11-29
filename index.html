@@ -72,6 +72,10 @@ label.l{font-weight:700;font-size:.82rem;color:var(--muted);display:block;margin
 @media (max-width:600px){main{padding:0 4px 60px}.boardwrap{border-radius:18px;padding:2px;margin:0 -2px}}
 .boardwrap{background:radial-gradient(circle at 50% 50%,#fffdf6 0,#fff9ea 70%,#f6ecd3 100%);border:1px solid var(--line);border-radius:28px;padding:10px;position:relative;box-shadow:0 20px 50px -35px #6b5320}
 #board{width:100%;height:auto;display:block}
+.gate-glow{opacity:.75}.gate-wait .gate-glow{animation:gateGlow 2.6s ease-in-out infinite}.gate-wait .gate-arrows{animation:gateUp 1.6s ease-in-out infinite}
+@keyframes gateGlow{50%{opacity:1}}@keyframes gateUp{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-6px);opacity:.55}}
+@media (prefers-reduced-motion:reduce){.gate-wait .gate-glow,.gate-wait .gate-arrows{animation:none}}
+
 #board .field{cursor:pointer;transition:transform .2s}
 .turn{display:flex;gap:14px;align-items:center}
 .die{width:70px;height:70px;flex:none;border-radius:16px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;box-shadow:0 4px 0 var(--ink)}
@@ -1000,7 +1004,7 @@ body.music-on .wrap{padding-bottom:48px}
 </script>
 <script>
 /* ===================== CORE DATA ===================== */
-const D=window.GAME_DATA, LB=window.buildLabyrinth();
+const D=window.GAME_DATA, LB=window.buildLabyrinth();LB.entrance={x:LB.entrance.x,y:LB.entrance.y+60};
 const N=40, GATE_POS=[3,6,10,13,16,20,23,26,30,33,36,39];
 const PCOLS=["#2849a8","#c0263a","#2f8f5b","#e2702a","#7d4fb3","#e79bb5","#1a8a8a"];
 const D2=window.GAME_DATA2||{};
@@ -1698,6 +1702,21 @@ function boardTrail(X){let h="";const C=LB.center;
     h+=`<path d="${d}" fill="none" stroke="${S.trail.color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9" opacity=".9"><animate attributeName="stroke-dashoffset" from="22" to="0" dur="1s" repeatCount="indefinite"/></path>`;
     const tp=pt(Math.min(S.trail.to,N+1));h+=`<circle cx="${tp.x}" cy="${tp.y}" r="27" fill="none" stroke="${S.trail.color}" stroke-width="3" opacity=".8"><animate attributeName="r" values="24;31;24" dur="1.4s" repeatCount="indefinite"/></circle>`;}
   return h}
+function entranceGate(X){const E=LB.entrance,x=E.x,tx=NIGHT?"#fff3cf":"#1b1712",ac=NIGHT?"#e6c463":"#a8782a",wait=S&&S.players.some(q=>q.pos<=0&&!q.done);
+  const hp=`<path transform="translate(${x-9},${E.y-80}) scale(.75)" d="${HEART}" fill="url(#${X}rh)" stroke="#e6c463" stroke-width="1"/>`;
+  return `<g class="gate${wait?" gate-wait":""}" role="button" aria-label="The entrance: here, begin your path" style="cursor:pointer">
+  <ellipse class="gate-glow" cx="${x}" cy="${E.y-6}" rx="86" ry="58" fill="url(#${X}glow)"/>
+  <path d="M${x-40} ${E.y+44} V${E.y-38} A40 40 0 0 1 ${x+40} ${E.y-38} V${E.y+44}" fill="none" stroke="url(#${X}wg)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M${x-40} ${E.y-38} A40 40 0 0 1 ${x+40} ${E.y-38}" fill="none" stroke="#fff3cf" stroke-width="2" opacity=".7"/>
+  <rect x="${x-52}" y="${E.y+40}" width="24" height="9" rx="3" fill="url(#${X}wg)"/><rect x="${x+28}" y="${E.y+40}" width="24" height="9" rx="3" fill="url(#${X}wg)"/>
+  ${hp}
+  <g class="gate-arrows" fill="none" stroke="${ac}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M${x-11} ${E.y-26} l11 -10 l11 10"/><path d="M${x-11} ${E.y-12} l11 -10 l11 10" opacity=".6"/></g>
+  <text x="${x-64}" y="${E.y+4}" text-anchor="end" font-size="31" font-family="Golden Serif,Georgia,serif" font-weight="700" fill="${tx}">Here – begin</text>
+  <text x="${x-64}" y="${E.y+40}" text-anchor="end" font-size="31" font-family="Golden Serif,Georgia,serif" font-weight="700" fill="${tx}">your path</text>
+  <text x="${x+64}" y="${E.y+4}" font-size="24" font-style="italic" font-family="Golden Serif,Georgia,serif" fill="${ac}">Each step brings you</text>
+  <text x="${x+64}" y="${E.y+36}" font-size="24" font-style="italic" font-family="Golden Serif,Georgia,serif" fill="${ac}">closer to your Golden Heart ♥</text></g>`}
+function entranceInfo(){openCard({th:"gold",deck:"The Entrance",title:"Here – begin your path",emb:emblem("heart"),
+  text:"<i>Your first step – and the next one – brings you closer to your Golden Heart Center.</i><br><br>Every journey begins right here. You do not need to be ready. You only need to begin."})}
 function boardFields(X){let h="";const C=LB.center,m=curMap();
   if(S&&S.baby)babyPoints().forEach((b,i)=>{h+=`<g class="field" data-b="${i+1}"><circle cx="${b.x}" cy="${b.y}" r="6.5" fill="#f2cf6b" opacity=".9" stroke="#8a6a22" stroke-width="1"/><circle cx="${b.x}" cy="${b.y}" r="2.2" fill="#fff6d2"/></g>`});
   // loop petals at loop fields
@@ -1729,7 +1748,7 @@ function boardFields(X){let h="";const C=LB.center,m=curMap();
     <g stroke="#e6c463" stroke-width="2" stroke-linecap="round" opacity=".85">${rays}<animateTransform attributeName="transform" type="rotate" from="0 ${C.x} ${C.y}" to="360 ${C.x} ${C.y}" dur="60s" repeatCount="indefinite"/></g>
     <path transform="translate(${C.x-C.r*.5},${C.y-C.r*.46}) scale(${C.r*1.0/24})" d="${HEART}" fill="url(#${X}rh)" stroke="#e6c463" stroke-width=".7"/>
     <ellipse cx="${C.x-C.r*.2}" cy="${C.y-C.r*.18}" rx="${C.r*.1}" ry="${C.r*.06}" fill="#fff" opacity=".55" transform="rotate(-30 ${C.x-C.r*.2} ${C.y-C.r*.18})"/></g>`;
-  const E=LB.entrance;h+=`<text x="${E.x}" y="${E.y+30}" font-size="15" text-anchor="middle" font-family="Golden Serif,Georgia,serif" letter-spacing="4" fill="${NIGHT?"#e6c463":"#1b1712"}">START</text>`;
+  if(X==="b")h+=entranceGate(X);
   return h}
 function tokenXY(p){const C=LB.center,E=LB.entrance;if(p.pos<=0&&!p.half)return E;if(p.pos>N)return {x:C.x,y:C.y};if(p.half)return babyPoints()[p.pos]||E;return LB.fields[p.pos-1]}
 function boardTokens(X){let h="";const C=LB.center,E=LB.entrance;
@@ -1764,8 +1783,8 @@ function boardTokens(X){let h="";const C=LB.center,E=LB.entrance;
 let ZOOM=false,NIGHT=!LIGHT;try{const v=localStorage.getItem(LIGHT?"gp-night-l":"gp-night2");if(v!==null)NIGHT=v!=="0"}catch(e){}
 const STARS=(()=>{let s="",seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let i=0;i<140;i++){const a=rnd()*Math.PI*2,r=Math.sqrt(rnd())*396;s+=`<circle cx="${(400+r*Math.cos(a)).toFixed(1)}" cy="${(400+r*Math.sin(a)).toFixed(1)}" r="${(rnd()*1.4+.3).toFixed(2)}" fill="#fff" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`}return s})();
 function focusPoint(){if(!S)return null;const p=cur();if(!p)return null;const q=p.pos;return q<=0?LB.entrance:q>N?LB.center:LB.fields[q-1]}
-function drawBoard(){const svg=$("#board");let vb=LB.viewBox;
-  if(ZOOM&&S){const f=focusPoint(),W=400;const x=Math.max(0,Math.min(800-W,f.x-W/2)),y=Math.max(0,Math.min(800-W,f.y-W/2));vb=`${x.toFixed(0)} ${y.toFixed(0)} ${W} ${W}`}
+function drawBoard(){const svg=$("#board");let vb="0 0 800 912";
+  if(ZOOM&&S){const f=focusPoint(),W=400;const x=Math.max(0,Math.min(800-W,f.x-W/2)),y=Math.max(0,Math.min(912-W,f.y-W/2));vb=`${x.toFixed(0)} ${y.toFixed(0)} ${W} ${W}`}
   svg.setAttribute("viewBox",vb);
   const key=(S?S.setId+(S.seed||""):"")+"|"+NIGHT+"|"+(S&&S.baby?1:0);
   if(svg._key!==key){svg.innerHTML=`<g id="Lbg">${boardBg("b",true)}</g><g id="Ltrail"></g><g id="Lfields">${boardFields("b")}</g><g id="Ltok"></g>`;svg._key=key}
@@ -1775,7 +1794,7 @@ function drawBoard(){const svg=$("#board");let vb=LB.viewBox;
    svg.querySelectorAll(".field[data-b]").forEach(el=>{const b=+el.dataset.b;const on=!S||S.players.some(q=>!q.done&&Math.abs(b-(q.pos+1))<=3)||lit.has(b);el.style.opacity=on?"1":".15"})}
   const mb=$("#moveBadge");if(S&&S.trail&&S.trail.to!==S.trail.from){const q=S.players[S.trail.who];mb.innerHTML=`<span style="color:${S.trail.color}">●</span> ${esc(q?q.name:"")}: ${S.trail.from||"Start"} → ${S.trail.to>N?"♥":S.trail.to}`;mb.classList.add("on")}else mb.classList.remove("on");
 }
-document.getElementById("board").addEventListener("click",e=>{const f=e.target.closest(".field");if(!f)return;if(f.dataset.b)babyInfo(+f.dataset.b);else fieldInfo(+f.dataset.f)});
+document.getElementById("board").addEventListener("click",e=>{if(e.target.closest(".gate")){entranceInfo();return}const f=e.target.closest(".field");if(!f)return;if(f.dataset.b)babyInfo(+f.dataset.b);else fieldInfo(+f.dataset.f)});
 function dieSVG(v){const P={1:[[1,1]],2:[[0,0],[2,2]],3:[[0,0],[1,1],[2,2]],4:[[0,0],[2,0],[0,2],[2,2]],5:[[0,0],[2,0],[1,1],[0,2],[2,2]],6:[[0,0],[2,0],[0,1],[2,1],[0,2],[2,2]]};
   if(!v)return `<svg width="44" height="44" viewBox="0 0 24 24"><path d="${HEART}" fill="#d9b85f"/></svg>`;
   if(v==="X")return `<svg width="50" height="50" viewBox="0 0 30 30"><path d="M8 8L22 22M22 8L8 22" stroke="#1b1712" stroke-width="3.2" stroke-linecap="round"/></svg>`;
