@@ -2053,8 +2053,8 @@ function welcomeCard(after){if(!SONG2){after&&after();return}
 function themeSong(){const i=Music.songs.findIndex(x=>x.theme&&!x.link);return i}
 function playTheme(){const i=themeSong();if(i>=0&&$("#mMoments").checked){musicPlay(i);return true}return false}
 function showHeld(after){const p=cur(),c=DK.held.cards[draw("held")];S.heldCount=(S.heldCount||0)+1;
-  openCard({sfx:"silence",th:"held",deck:"In between · a reminder for "+esc(p.name),title:"You are "+esc(c.theme.toLowerCase()),emb:emblem("sym","✝"),
-    html:`<p style="font-family:var(--serif);font-style:italic;font-size:1.35rem;line-height:1.35;color:#fff3cf;margin:4px 0">“${esc(c.word)}”</p><div style="font-family:var(--caps);font-size:.72rem;letter-spacing:.16em;color:var(--ac)">${esc(c.ref)}</div><div class="prompt" style="margin-top:12px">${esc(c.affirmation)}</div>`,reward:"+1 energy",acts:[["Amen · I feel it",()=>{closeCard();energy(p,1);log(p.name+" is reminded: you are "+c.theme.toLowerCase()+".");after()}]]})}
+  openCard({sfx:"silence",th:"held",deck:"In between · a reminder for "+esc(p.name),title:"You are "+esc(c.theme.toLowerCase()),emb:emblem("sym","✦"),
+    html:`<p style="font-family:var(--serif);font-style:italic;font-size:1.35rem;line-height:1.35;color:#fff3cf;margin:4px 0">“${esc(c.word)}”</p><div class="prompt" style="margin-top:12px">${esc(c.affirmation)}</div>${c.task?`<p style="margin:10px 0 0;font-size:1.02rem"><b>✦ Today:</b> ${esc(c.task)}</p>`:""}`,reward:"+1 energy",acts:[["I feel it ✦",()=>{closeCard();energy(p,1);log(p.name+" is reminded: you are "+c.theme.toLowerCase()+".");after()}]]})}
 function stonesSVG(reveal){return `<svg class="emb" viewBox="0 0 120 120" style="width:150px;height:110px"><defs><linearGradient id="wat${reveal?1:0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5a9a"/><stop offset="1" stop-color="#0f2a5a"/></linearGradient><radialGradient id="sun${reveal?1:0}"><stop offset="0" stop-color="#fff6d2"/><stop offset=".5" stop-color="#f2cf6b" stop-opacity=".7"/><stop offset="1" stop-color="#f2cf6b" stop-opacity="0"/></radialGradient></defs>
   <rect x="4" y="20" width="112" height="90" rx="14" fill="url(#wat${reveal?1:0})"/>
   ${[0,1,2,3].map(i=>`<path d="M${10+i*28} ${40+i*10} q8 -4 16 0" stroke="#8fc0f0" stroke-opacity=".5" fill="none"/>`).join("")}
@@ -2310,7 +2310,7 @@ function renderCards(){
     if(libSel==="elevator")return mini("Elevator "+c.n+" of 10",esc(c.title),esc(c.text),"“"+esc(c.affirmation)+"”",emblem("sym","⇧"),"elevator");
     if(libSel==="film")return mini(d.name,esc(c.title),esc(c.text),esc(c.prompt),emblem("sym","🎬"),"film");
     if(libSel==="helping")return mini(esc(c.kind),esc(c.title),esc(c.text),esc(c.prompt),emblem("sym","✋"),"helping");
-    if(libSel==="held")return mini("You are "+esc(c.theme.toLowerCase()),"<span style='font-size:.95rem;font-style:italic'>“"+esc(c.word)+"”</span>",esc(c.ref),esc(c.affirmation),emblem("sym","✝"),"held");
+    if(libSel==="held")return mini("You are "+esc(c.theme.toLowerCase()),"<span style='font-size:.95rem;font-style:italic'>“"+esc(c.word)+"”</span>","✦ Today: "+esc(c.task||""),esc(c.affirmation),emblem("sym","✦"),"held");
     if(libSel==="comm")return mini(d.name,esc(c.title),esc(c.exercise),esc(c.question),emblem("sym","❝"),"comm");
     if(libSel==="radiate")return mini(d.name,esc(c.title),esc(c.text)+"<br><i>"+esc(c.prompt)+"</i>","“"+esc(c.affirmation)+"”",emblem("sym","☼"),"radiate");
     if(libSel==="numwis")return mini(d.name,esc(c.n+" · "+c.planet),"<b>"+esc(c.keywords)+"</b><br>"+(c.line?"<i>✦ "+esc(c.line)+"</i><br>":"")+esc(c.text),esc(c.prompt),numSVG(c.n,c.planet),"numwis");
