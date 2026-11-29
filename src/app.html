@@ -323,11 +323,16 @@ body.moon #board{background:radial-gradient(circle at 70% 20%,#3a4a8a,#0e1638 70
 @keyframes h2tw{0%,100%{opacity:.18}50%{opacity:.95}}
 .h2board{position:relative;width:min(62vw,340px);aspect-ratio:1;margin:2px auto 12px;border-radius:50%;background:radial-gradient(circle,#fff8e0 0%,#fdf2d0 58%,rgba(253,242,208,0) 72%);}
 .h2board svg{position:relative;width:100%;height:100%;display:block}
-.h2rays{position:absolute;inset:-30%;border-radius:50%;pointer-events:none;
-  background:repeating-conic-gradient(from 0deg,rgba(255,214,102,.55) 0deg 4deg,rgba(255,214,102,0) 7deg 15deg);
-  -webkit-mask:radial-gradient(circle,transparent 30%,#000 42%,rgba(0,0,0,.5) 58%,transparent 72%);mask:radial-gradient(circle,transparent 30%,#000 42%,rgba(0,0,0,.5) 58%,transparent 72%);
-  animation:h2spin 60s linear infinite;filter:blur(.6px)}
-.h2rays2{inset:-22%;background:repeating-conic-gradient(from 7deg,rgba(255,240,190,.45) 0deg 2deg,rgba(255,240,190,0) 4deg 24deg);animation-duration:38s}
+.h2rays{position:absolute;inset:-16%;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,214,102,.6) 0deg 9deg,rgba(255,214,102,0) 13deg 24deg);
+  -webkit-mask:radial-gradient(circle,transparent 36%,#000 45%,rgba(0,0,0,.55) 56%,transparent 68%);mask:radial-gradient(circle,transparent 36%,#000 45%,rgba(0,0,0,.55) 56%,transparent 68%);
+  animation:h2spin 150s linear infinite;filter:blur(1px)}
+.h2rays2{inset:-10%;background:repeating-conic-gradient(from 12deg,rgba(255,240,190,.5) 0deg 5deg,rgba(255,240,190,0) 8deg 30deg);animation-duration:100s}
+.h2spark{position:absolute;inset:-14%;pointer-events:none;animation:h2spin 150s linear infinite}
+.h2spark i{position:absolute;width:8px;height:8px;margin:-4px;background:radial-gradient(circle,#fff 0,#fff6c8 30%,rgba(255,220,120,0) 70%);border-radius:50%;animation:h2tw 2.8s ease-in-out infinite}
+.h2spark i::before,.h2spark i::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:1.5px;margin:-.75px -9px;background:linear-gradient(90deg,transparent,#fff8dc,transparent)}
+.h2spark i::after{transform:rotate(90deg)}
+@keyframes h2tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.1)}}
 @keyframes h2spin{to{transform:rotate(360deg)}}
 .h2glow{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,rgba(255,220,120,.55) 0%,rgba(242,207,107,.18) 45%,transparent 70%);animation:h2pulse 6s ease-in-out infinite;pointer-events:none}
 @keyframes h2pulse{0%,100%{opacity:.6;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
@@ -346,7 +351,7 @@ html.light .hero2 #hymn,.hero2 #hymn{color:#f6d77e!important}
 .h2ghost{background:transparent!important;color:#fbf3dc!important;border:1.5px solid #f2cf6b99!important}
 .h2promise{position:relative;margin:14px 0 0;font-size:.98rem;line-height:1.5;color:#e9dfc4}
 .hero{grid-template-columns:1fr!important;padding:0 8px}
-@media (prefers-reduced-motion:reduce){.h2sky span,.h2glow,.h2rays{animation:none}}
+@media (prefers-reduced-motion:reduce){.h2sky span,.h2glow,.h2rays,.h2spark,.h2spark i{animation:none}}
 
 
 .chest-closed{animation:chestwob 2.4s ease-in-out infinite;transform-origin:50% 80%}
@@ -418,6 +423,7 @@ html.light .hero2 #hymn,.hero2 #hymn{color:#f6d77e!important}
 .sb-light{position:relative;width:74px;height:20px;border-radius:99px;background:#f3e7c8;overflow:hidden}.sb-light i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#f6dc7a,#c99a2a)}.sb-light em{position:relative;font-style:normal;font-size:.74rem;padding:0 6px;line-height:20px;color:#3a2a10}
 .sb-last{border:1px solid var(--line);background:#fff;border-radius:12px;min-width:40px;min-height:40px;font-size:1.1rem}
 :root:not(.light) .statusbar{background:#0f1a40f2}:root:not(.light) .sb-light{background:#26335e}
+.dksym{display:inline-block;margin-right:7px;font-size:1.05em;line-height:1;vertical-align:-1px}.dksym svg{width:1em;height:1em;vertical-align:-2px}
 .tin.hasdk{outline:4px solid var(--dk);outline-offset:-4px}
 .tin.hasdk .deck,html.light .tin.hasdk .deck{display:table;margin:0 auto 6px;background:var(--dk);color:var(--dktx)!important;border-radius:99px;padding:5px 16px;letter-spacing:.06em;font-size:.86rem;font-weight:700;text-shadow:none!important}
 .tin .deck{font-size:.8rem;letter-spacing:.14em}
@@ -466,7 +472,7 @@ body.music-on .wrap{padding-bottom:48px}
 <section class="view on" id="v-home">
   <div class="hero2">
     <div class="h2sky" id="h2sky" aria-hidden="true"></div>
-    <div class="h2board"><div class="h2rays" aria-hidden="true"></div><div class="h2rays h2rays2" aria-hidden="true"></div><div class="h2glow" aria-hidden="true"></div><svg id="thumb" viewBox="0 0 800 800" role="img" aria-label="The labyrinth of the Golden Path with the Golden Heart in its centre"></svg></div>
+    <div class="h2board"><div class="h2rays" aria-hidden="true"></div><div class="h2rays h2rays2" aria-hidden="true"></div><div class="h2spark" aria-hidden="true"><i style="left:53.2%;top:92.4%;animation-delay:1.11s"></i><i style="left:20.4%;top:81.5%;animation-delay:2.24s"></i><i style="left:24.1%;top:23.9%;animation-delay:1.24s"></i><i style="left:95.9%;top:53.8%;animation-delay:2.62s"></i><i style="left:47.7%;top:88.7%;animation-delay:2.46s"></i><i style="left:91.6%;top:48.9%;animation-delay:0.27s"></i><i style="left:71.6%;top:14.3%;animation-delay:0.38s"></i><i style="left:25.7%;top:21.0%;animation-delay:0.61s"></i><i style="left:19.3%;top:15.2%;animation-delay:2.70s"></i><i style="left:5.6%;top:43.5%;animation-delay:1.22s"></i><i style="left:32.6%;top:17.6%;animation-delay:1.75s"></i><i style="left:52.2%;top:7.0%;animation-delay:0.84s"></i><i style="left:38.5%;top:84.5%;animation-delay:1.42s"></i><i style="left:77.7%;top:18.8%;animation-delay:1.08s"></i><i style="left:40.9%;top:4.3%;animation-delay:0.98s"></i><i style="left:39.5%;top:4.1%;animation-delay:1.64s"></i></div><div class="h2glow" aria-hidden="true"></div><svg id="thumb" viewBox="0 0 800 800" role="img" aria-label="The labyrinth of the Golden Path with the Golden Heart in its centre"></svg></div>
     <div class="h2game">G.A.M.E 2020 – God Allows More Experiences</div>
     <h1>The Golden Path</h1>
     <div class="h2sub">A spiritual game like no other.</div>
@@ -1634,7 +1640,7 @@ const PGLYPH={Sun:"☉",Moon:"☽",Earth:"♁",Mercury:"☿",Venus:"♀",Mars:"�
 const AEMOJI={Eagle:"🦅",Owl:"🦉",Wolf:"🐺",Bear:"🐻",Dolphin:"🐬",Butterfly:"🦋",Deer:"🦌",Turtle:"🐢",Fox:"🦊",Hummingbird:"🐦",Lion:"🦁",Horse:"🐴",Raven:"🐦‍⬛",Swan:"🦢",Bee:"🐝",Dragonfly:"🪽",Elephant:"🐘","Koi Fish":"🐟",Ladybug:"🐞",Penguin:"🐧",Panda:"🐼",Peacock:"🦚",Frog:"🐸",Snake:"🐍",Chameleon:"🦎",Seal:"🦭",Tiger:"🐯",Badger:"🦡",Bat:"🦇",Beaver:"🦫",Buffalo:"🦬",Coyote:"🐾",Elk:"🫎",Falcon:"🦅",Hare:"🐇",Hawk:"🦅",Mole:"🐾",Otter:"🦦",Spider:"🕷",Squirrel:"🐿"};
 const STAIRS=`<svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 20h5v-5h5v-5h5V5h3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 3h6v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const CHALICE_SVG=`<svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 4h14c0 5-3 8-7 8S5 9 5 4z" fill="currentColor"/><path d="M12 12v6M8 20h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
-const DECKSYM_X={birds:"🐦",flowers:"🌼",talents:"💎",onelight:"🌟",rooms:"🎨",beyond:"🕊",riddles:"🔐",teacher:"📖",planets:"🔭",animals:"🐾",recharge:"🔋",treasures:"💎",shine:"✨",elevator:STAIRS,chalice:CHALICE_SVG,core:"🗝",held:"🤲",magic:"🪄",obstacles:"🪨",chambers:"🚪",journeys:"🧭",signs:"🪶"};
+const DECKSYM_X={prayers:"🙏",guides:"👼",canvas:"🖌",birds:"🐦",flowers:"🌼",talents:"🎁",onelight:"🌟",rooms:"🎨",beyond:"🕊",riddles:"🔐",teacher:"📖",planets:"🔭",animals:"🐾",recharge:"🔋",treasures:"💎",shine:"✨",elevator:STAIRS,chalice:CHALICE_SVG,core:"🗝",held:"🤲",magic:"🪄",obstacles:"🪨",chambers:"🚪",journeys:"🧭",signs:"🪶"};
 const PEMOJI={Earth:"🌍"};
 function planetIcon(n){return PEMOJI[n]||emblem("planet",n).replace('class="emb" viewBox="0 0 120 120"','viewBox="27 27 66 66" width="30" height="30"')}
 function deckSym(d){if(DECKSYM_X[d])return DECKSYM_X[d];for(const v of Object.values(T))if(v&&v.deck===d)return v.sym;return "✦"}
@@ -2290,9 +2296,9 @@ function askHelp(){
       ["🪶 Ask your angels for a sign",()=>{closeCard();angelSign(p)},"ghost"],
       ["Not now",()=>{S.helpedThisTurn.ask=0;p.heartRest=0;closeCard();refresh()},"ghost"]]});
 }
-function numSVG(n,pl){return `<svg class="emb" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#f2cf6b" stroke-width="1.5"/><circle cx="60" cy="60" r="44" fill="#f2cf6b14" stroke="#f2cf6b55"/>
-  ${[...Array(12)].map((_,i)=>`<line x1="${60+46*Math.cos(i*Math.PI/6)}" y1="${60+46*Math.sin(i*Math.PI/6)}" x2="${60+52*Math.cos(i*Math.PI/6)}" y2="${60+52*Math.sin(i*Math.PI/6)}" stroke="#f2cf6b88"/>`).join("")}
-  <text x="60" y="${n>9?76:80}" text-anchor="middle" font-size="${n>9?44:56}" font-weight="700" fill="#f6d77e" font-family="Golden Serif,Georgia,serif">${n}</text><text x="60" y="100" text-anchor="middle" font-size="10" letter-spacing="2" fill="#f2cf6bcc" font-family="Golden Serif,Georgia,serif">${(pl||"").toUpperCase()}</text></svg>`}
+function numSVG(n,pl){return `<svg class="emb" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#c9952e" stroke-width="1.8"/><circle cx="60" cy="60" r="44" fill="#f2cf6b14" stroke="#f2cf6b55"/>
+  ${[...Array(12)].map((_,i)=>`<line x1="${60+46*Math.cos(i*Math.PI/6)}" y1="${60+46*Math.sin(i*Math.PI/6)}" x2="${60+52*Math.cos(i*Math.PI/6)}" y2="${60+52*Math.sin(i*Math.PI/6)}" stroke="#c9952ecc"/>`).join("")}
+  <text x="60" y="${n>9?76:80}" text-anchor="middle" font-size="${n>9?44:56}" font-weight="700" fill="#b8862b" stroke="#fff3c4" stroke-width=".6" font-family="Golden Serif,Georgia,serif">${n}</text><text x="60" y="100" text-anchor="middle" font-size="10" letter-spacing="2" fill="#a8782a" font-family="Golden Serif,Georgia,serif">${(pl||"").toUpperCase()}</text></svg>`}
 const SONG=D3.song||null;
 const SONG2=D3.song2||null,SONG3=D3.song3||null;
 function songLine(k){const pool=[];if(SONG&&SONG.moments[k])pool.push(SONG.moments[k]);if(SONG2&&SONG2.moments[k])pool.push(...SONG2.moments[k]);if(SONG3&&SONG3.moments[k])pool.push(...SONG3.moments[k]);
