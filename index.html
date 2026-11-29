@@ -347,6 +347,32 @@ html.light .hero2 #hymn,.hero2 #hymn{color:#f6d77e!important}
 @keyframes sparkup{0%{opacity:0;transform:translateY(10px)}30%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
 .gbox-lid{animation:gboxlid 1.2s cubic-bezier(.2,.9,.3,1.2) .4s both;transform-box:view-box}
 @keyframes gboxlid{0%{transform:rotate(0)}100%{transform:rotate(-12deg)}}
+
+
+.ppbig{animation:ppfloat 4.5s ease-in-out infinite}@keyframes ppfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.die-spin{animation:diespin .9s cubic-bezier(.2,.8,.3,1.2) both}@keyframes diespin{0%{transform:rotate(-540deg) scale(.3)}100%{transform:none}}
+.feather-float{animation:feath 4s ease-in-out infinite;transform-origin:50% 90%}@keyframes feath{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-8px)}}
+.shield-glow{animation:shglow 2.6s ease-in-out infinite}@keyframes shglow{0%,100%{filter:drop-shadow(0 0 10px rgba(242,207,107,.5))}50%{filter:drop-shadow(0 0 26px rgba(255,226,140,1))}}
+/* ==== motion kit ==== */
+.confetti{position:fixed;top:-20px;z-index:400;pointer-events:none;animation:confall 3s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes confall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--rx),105vh) rotate(var(--rot));opacity:.9}}
+.flyletter{position:fixed;z-index:420;pointer-events:none;left:50%;top:45%;filter:drop-shadow(0 8px 18px rgba(201,149,46,.45))}
+.fl-in{animation:flin 2.4s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes flin{0%{transform:translate(-120vw,30vh) rotate(-18deg) scale(.6);opacity:0}15%{opacity:1}55%{transform:translate(-50%,-50%) rotate(4deg) scale(1)}75%{transform:translate(-50%,-56%) rotate(-3deg) scale(1)}100%{transform:translate(-50%,-150%) scale(.8);opacity:0}}
+.fl-out{animation:flout 2.4s cubic-bezier(.5,0,.6,1) forwards}
+@keyframes flout{0%{transform:translate(-50%,-50%) scale(.9);opacity:0}15%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{transform:translate(60vw,-70vh) rotate(16deg) scale(.5);opacity:0}}
+.flyletter .lw-l{transform-origin:58px 56px;animation:wingL .32s ease-in-out infinite alternate}.flyletter .lw-r{transform-origin:102px 56px;animation:wingR .32s ease-in-out infinite alternate}
+@keyframes wingL{0%{transform:rotate(14deg)}100%{transform:rotate(-22deg)}}@keyframes wingR{0%{transform:rotate(-14deg)}100%{transform:rotate(22deg)}}
+.anim-emb{width:120px;height:120px;margin:6px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#fff8e2 0%,#f6e6b4 60%,rgba(246,230,180,0) 72%);box-shadow:inset 0 0 0 1.2px #d9b85f;overflow:hidden}
+.anim-emb span{font-size:64px;line-height:1;display:inline-block}
+.an-fly span{animation:anfly 3.2s ease-in-out infinite}@keyframes anfly{0%,100%{transform:translate(-8px,4px) rotate(-6deg)}50%{transform:translate(8px,-8px) rotate(6deg)}}
+.an-swim span{animation:answim 3.6s ease-in-out infinite}@keyframes answim{0%,100%{transform:translateX(-12px) rotate(4deg)}50%{transform:translateX(12px) rotate(-4deg)}}
+.an-flutter span{animation:anflut 1.6s ease-in-out infinite}@keyframes anflut{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(6px,-6px) scale(.94,1.04)}50%{transform:translate(-4px,-10px) scale(1.04,.96)}75%{transform:translate(-6px,-3px) scale(.96,1.03)}}
+.an-hop span{animation:anhop 1.4s cubic-bezier(.3,.6,.4,1) infinite}@keyframes anhop{0%,100%{transform:translateY(8px) scale(1.05,.95)}40%{transform:translateY(-14px) scale(.96,1.04)}70%{transform:translateY(6px)}}
+.an-slither span{animation:ansl 2.8s ease-in-out infinite}@keyframes ansl{0%,100%{transform:translateX(-10px) skewX(6deg)}50%{transform:translateX(10px) skewX(-6deg)}}
+.an-walk span{animation:anwalk 2.4s ease-in-out infinite;transform-origin:50% 90%}@keyframes anwalk{0%,100%{transform:rotate(-4deg) translateX(-4px)}50%{transform:rotate(4deg) translateX(4px)}}
+.flowwave{position:fixed;inset:0;z-index:300;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(120,200,240,.35) 45%,rgba(255,255,255,.55) 50%,rgba(120,200,240,.35) 55%,transparent 70%);background-size:250% 100%;animation:flowwv 1.7s ease-out forwards}
+@keyframes flowwv{0%{background-position:120% 0}100%{background-position:-60% 0}}
 /* ==== motion & where am I ==== */
 .tok-me{animation:tokhop .55s ease-out;transform-box:fill-box;transform-origin:center bottom}
 @keyframes tokhop{0%{transform:translateY(-14px) scale(1.08)}60%{transform:translateY(2px) scale(.97)}100%{transform:none}}
@@ -1248,6 +1274,8 @@ function sfx(kind){
     case "silence":tone(261.63,0,3,"sine",.06);tone(392,0,3,"sine",.03);break;
     case "tap":tone(1046.5,0,.06,"triangle",.03);break;
     case "together":tone(523.25,0,.6,"sine",.06);tone(659.25,.12,.6,"sine",.06);break;
+    case "pop":for(let i=0;i<6;i++)noise(i*.05,.04,.06,2600+Math.random()*2400,5);[783.99,1046.5,1318.5].forEach((f,i)=>tone(f,.05+i*.08,.5,"sine",.05));break;
+    case "door":tone(196,0,.7,"triangle",.05,262);noise(0,.5,.05,600,.7);break;
   }}catch(e){}
 }
 function chime(kind){
@@ -1989,7 +2017,7 @@ function land(){const p=cur();S._obst=false;
   if(!S.peace&&(S.turnNo||0)>6&&Math.random()<(window.PEACE_P||.03)){peaceEvent(p);return}
   if(!S.feather&&(S.turnNo||0)>5&&Math.random()<(window.FEATHER_P||.025)){goldenFeather(p);return}
   if((S.featherShown||0)<2&&feathersGet().length&&(S.turnNo||0)>3&&Math.random()<(window.FCARD_P||.04)){S.featherShown=(S.featherShown||0)+1;featherCard(()=>resolve(p.pos));return}
-  if(typeof S.rolled==="number"&&S.rolled>0){if(S.rolled>=5&&(p.lastRoll||0)>=5&&!p.half){p.lastRoll=0;S.flowNext=S.turn;sfx("sign");log("🌊 Flow-ON! "+p.name+" is in the flow.");setTimeout(()=>toast("🌊 Flow-ON! Doors open – you are ON your path. Roll again after this field!"),700)}else p.lastRoll=S.rolled}
+  if(typeof S.rolled==="number"&&S.rolled>0){if(S.rolled>=5&&(p.lastRoll||0)>=5&&!p.half){p.lastRoll=0;S.flowNext=S.turn;sfx("sign");setTimeout(()=>{confetti(40);const w=document.createElement("div");w.className="flowwave";document.body.appendChild(w);setTimeout(()=>w.remove(),1800)},500);log("🌊 Flow-ON! "+p.name+" is in the flow.");setTimeout(()=>toast("🌊 Flow-ON! Doors open – you are ON your path. Roll again after this field!"),700)}else p.lastRoll=S.rolled}
   if(S.fog&&!p.half&&p.pos>=S.fog.from&&p.pos<=S.fog.to){energy(p,-1);setTimeout(()=>toast("🌫 In the fog you see only one step ahead · −1 energy"),1100)}
   if(!p.half&&S.cross&&S.cross.includes(p.pos)){crossroads(p);return}
   if((S.turnNo||0)>2&&(S.opps||0)<5&&Math.random()<(window.OPP_P||.07)){opportunity(p);return}
@@ -2018,7 +2046,7 @@ const PEACE={
   "I would like to do something kind for you this week. Let me surprise you.",
   "I would like to write your name on a golden heart and give it to you."]};
 const PEACE_FORM={letter:["✉️","A letter"],card:["💌","A little card"],amends:["🤲","Making amends"]};
-function comfortCard(inGame,mode){const well=mode==="well",thx=mode==="thanks",O=(thx?D3.comfortThanks:well?D3.comfortWell:D3.comfortOffers)||[],T=D3.comfortTips||[];
+function comfortCard(inGame,mode){if(!window._cmfFlew){window._cmfFlew=1;flyLetter("in");setTimeout(()=>window._cmfFlew=0,3000)}const well=mode==="well",thx=mode==="thanks",O=(thx?D3.comfortThanks:well?D3.comfortWell:D3.comfortOffers)||[],T=D3.comfortTips||[];
   openCard({sfx:"none",th:{gem:"#c8b8e0"},deck:"Being there",title:thx?"💛 A thank-you card":"🤍 A comfort card",emb:"",
     html:`<div class="cmftabs"><button class="${well||thx?"":"on"}" onclick="comfortCard(${inGame?1:0},'grief')">🕊 Loss</button><button class="${well?"on":""}" onclick="comfortCard(${inGame?1:0},'well')">🌿 Not well</button><button class="${thx?"on":""}" onclick="comfortCard(${inGame?1:0},'thanks')">💛 Thank you</button></div><p class="hint" style="margin:0 0 8px">${thx?"A thank-you card – for someone who brightened your path.":well?"For someone who is not feeling well – in body, heart or soul.":"For someone who is going through loss."} Tap the words that feel right – you can choose several.</p><div class="cmfopts">${O.map((o,i)=>`<button class="cmfo" onclick="this.classList.toggle('on');comfortCompose()">${esc(o)}</button>`).join("")}</div>
       <label class="hint" style="display:block;margin:10px 0 4px">Your card – change the words until they feel like yours:</label><textarea id="cmfText" rows="7" style="width:100%;font-family:var(--serif);font-size:1.1rem;line-height:1.45">Dear …,
@@ -2027,9 +2055,9 @@ function comfortCard(inGame,mode){const well=mode==="well",thx=mode==="thanks",O
 With love,
 </textarea>
       <details class="rhint"><summary>🌿 Gentle ways to be there</summary><ul style="margin:6px 0 0;padding-left:18px;text-align:left">${T.map(t=>`<li style="margin:4px 0">${esc(t)}</li>`).join("")}</ul></details>`,
-    acts:[["📤 Send or copy it",()=>{const t=$("#cmfText").value;if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("📋 Copied – paste it into a message."))},"gold"],[inGame?"Back to the game ✦":"Close",()=>{closeCard();if(inGame&&window._cmfDone){const f=window._cmfDone;window._cmfDone=null;f()}},"ghost"]]})}
+    acts:[["📤 Send or copy it",()=>{flyLetter("out");const t=$("#cmfText").value;if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("📋 Copied – paste it into a message.")).catch(()=>toast("Select the text and copy it by hand."))},"gold"],[inGame?"Back to the game ✦":"Close",()=>{closeCard();if(inGame&&window._cmfDone){const f=window._cmfDone;window._cmfDone=null;f()}},"ghost"]]})}
 function comfortCompose(){const ta=$("#cmfText");if(!ta)return;const sel=[...document.querySelectorAll(".cmfo.on")].map(b=>b.textContent);const m=ta.value.match(/^(Dear[^\n]*)/),head=m?m[1]:"Dear …,",tail=(ta.value.match(/With love,[\s\S]*$/)||["With love,\n"])[0];ta.value=head+"\n\n"+sel.join("\n\n")+"\n\n"+tail}
-function peaceEvent(p){chime("heart");sfx("sign");
+function peaceEvent(p){chime("heart");sfx("sign");flyLetter("in");
   openCard({th:{gem:"#7ab8d8"},deck:"A rare moment",title:"🕊 A Message of Peace",emb:emblem("sym","🕊"),
     text:`<span class="lyrics" style="font-size:1.12rem;line-height:1.55">Sometimes we say things we later wish we had said differently. Sometimes we hurt someone without meaning to – or we were simply not kind.<br><br>This rare moment invites you to build a bridge. A few honest words can heal more than you think.</span>`,
     prompt:"Is there someone – in this circle or in your life – you would like to make peace with?",
@@ -2047,7 +2075,7 @@ function peaceShare(p,kind){const txt=($("#peaceText")||{}).value||"";
   if(navigator.share){navigator.share({text:txt}).then(fin).catch(()=>{})}
   else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>{toast("📋 Copied – paste it into a message.");fin()}).catch(()=>fin())}else fin()}
 function peaceDone(p,kind){const toName=($("#peaceTo")||{}).value||"";const q=S.players.find(x=>x.name===toName&&x!==p);
-  S.peace=p.name+(q?" & "+q.name:"");closeCard();chime("heart");sfx("together");
+  S.peace=p.name+(q?" & "+q.name:"");closeCard();flyLetter("out");chime("heart");sfx("together");setTimeout(()=>confetti(50),900);
   S.players.forEach(x=>x.pearls++);energy(p,2);if(q){energy(q,2);q.tokens++}p.tokens++;addVal(p,"Dissolution");
   log("🕊 "+p.name+" builds a bridge of peace"+(q?" with "+q.name:"")+". Everyone receives a pearl.");refresh();
   openCard({th:{gem:"#7ab8d8"},deck:"A Message of Peace",title:"A bridge of peace",emb:emblem("sym","🕊"),
@@ -2071,8 +2099,8 @@ function opportunity(p){S.opps=(S.opps||0)+1;const o=OPPS[Math.random()*OPPS.len
   openCard({th:{gem:"#e08a2a"},deck:"Opportuniti-ON",title:"🚪 An unexpected chance",emb:`<div class="ppbig">🚪</div>`,text:`<span class="lyrics" style="font-size:1.15rem">${o.t}</span>`,prompt:"Will you take the chance?",
     html:'<p class="hint">Roll the dice: 4–6 – the door opens wide. 1–3 – a lesson, and you walk on bravely.</p>',
     acts:[["Take the chance 🎲",()=>{const v=1+(Math.random()*6|0);sfx("dice");closeCard();
-      if(v>=4){log("🚪 "+p.name+" takes a chance and rolls "+v+" – the door opens!");openCard({th:{gem:"#e08a2a"},deck:"Opportuniti-ON · you rolled "+v,title:"The door opens! ✨",emb:`<div class="ppbig">${["","⚀","⚁","⚂","⚃","⚄","⚅"][v]}</div>`,text:`<span class="lyrics" style="font-size:1.15rem">${o.ok}</span>`,reward:"Fly 3 fields · +1 pearl · +1 "+HSUN,acts:[["Onward ✦",()=>{closeCard();p.pearls++;energy(p,1);applyMove("fly3")},"gold"]]})}
-      else{log("🚪 "+p.name+" takes a chance and rolls "+v+" – a lesson in courage.");openCard({th:{gem:"#e08a2a"},deck:"Opportuniti-ON · you rolled "+v,title:"Not this time",emb:`<div class="ppbig">${["","⚀","⚁","⚂","⚃","⚄","⚅"][v]}</div>`,text:`<span class="lyrics" style="font-size:1.15rem">${o.no}</span>`,prompt:"What did you learn by daring?",reward:"+1 Knowledge Token for your courage",acts:[["I walk on bravely ✦",()=>{closeCard();p.tokens++;resolve(p.pos)},"gold"]]})}},"gold"],
+      if(v>=4){sfx("door");confetti(60);log("🚪 "+p.name+" takes a chance and rolls "+v+" – the door opens!");openCard({th:{gem:"#e08a2a"},deck:"Opportuniti-ON · you rolled "+v,title:"The door opens! ✨",emb:`<div class="ppbig die-spin">${["","⚀","⚁","⚂","⚃","⚄","⚅"][v]}</div>`,text:`<span class="lyrics" style="font-size:1.15rem">${o.ok}</span>`,reward:"Fly 3 fields · +1 pearl · +1 "+HSUN,acts:[["Onward ✦",()=>{closeCard();p.pearls++;energy(p,1);applyMove("fly3")},"gold"]]})}
+      else{log("🚪 "+p.name+" takes a chance and rolls "+v+" – a lesson in courage.");openCard({th:{gem:"#e08a2a"},deck:"Opportuniti-ON · you rolled "+v,title:"Not this time",emb:`<div class="ppbig die-spin">${["","⚀","⚁","⚂","⚃","⚄","⚅"][v]}</div>`,text:`<span class="lyrics" style="font-size:1.15rem">${o.no}</span>`,prompt:"What did you learn by daring?",reward:"+1 Knowledge Token for your courage",acts:[["I walk on bravely ✦",()=>{closeCard();p.tokens++;resolve(p.pos)},"gold"]]})}},"gold"],
       ["Not now – I trust my own pace",()=>{closeCard();log(p.name+" lets the chance pass and trusts their own pace.");resolve(p.pos)},"ghost"]]})}
 function crossroads(p){const v=1+(Math.random()*3|0);
   openCard({th:{gem:"#5a8a5a"},deck:"A crossroads",title:"🔀 Two doors",emb:`<div class="ppbig">🔀</div>`,text:`<span class="lyrics" style="font-size:1.15rem">The path divides. One way is calm and safe. The other is wild – nobody knows what waits there.</span>`,prompt:"Which door does your heart choose?",
@@ -2086,7 +2114,7 @@ function fogCard(){const f=S.fog;openCard({th:{gem:"#6a7a8a"},deck:"A shared cha
 function fogTick(){const f=S.fog;if(!f)return false;f.left--;if(f.left<=0){S.fog=null;log("🌫 The fog drifts away by itself.");
   openCard({th:{gem:"#6a7a8a"},deck:"A shared challenge",title:"The fog drifts away",emb:`<div class="ppbig">🌤</div>`,text:`<span class="lyrics" style="font-size:1.15rem">Sometimes we simply wait – and the fog lifts by itself.</span>`,prompt:"What helps you to wait when you cannot see the way?",acts:[["✦",()=>{closeCard();refresh()},"gold"]]});return true}return false}
 function fogLight(p){const f=S.fog;if(!f)return;energy(p,-1);f.need--;S.helpedThisTurn.fog=1;sfx("pearl");log("☀ "+p.name+" sends light into the fog.");
-  if(f.need<=0){S.fog=null;S.players.forEach(q=>{q.pearls++;energy(q,2)});chime("heart");sfx("together");log("🌤 Together the circle lifts the fog!");
+  if(f.need<=0){S.fog=null;S.players.forEach(q=>{q.pearls++;energy(q,2)});chime("heart");confetti(80);sfx("together");log("🌤 Together the circle lifts the fog!");
     openCard({th:"gold",deck:"A shared challenge",title:"🌤 The fog lifts!",emb:`<div class="ppbig">🌤</div>`,text:`<span class="lyrics" style="font-size:1.2rem">Ray by ray, the fog has lifted. The path shines clearly again.</span>`,reward:"Everyone +1 pearl · +2 "+HSUN,acts:[["Together ✦",()=>{closeCard();refresh()},"gold"]]})}else{toast("☀ "+f.need+" more ray"+(f.need>1?"s":"")+" to lift the fog");refresh()}}
 /* ===================== BEAM-ON · POWER PLACES & SPECIAL OCCASI-ONS ===================== */
 const POWER=[
@@ -2138,7 +2166,7 @@ function occasion(){if(!S||S.over)return false;const n=S.turnNo||0;
   if(!S.fog&&(S.fogs||0)<2&&n>5&&Math.random()<(window.FOG_P||.06)){const act=S.players.filter(q=>!q.done);if(act.length){const mid=act.map(q=>Math.floor(q.pos)).sort((a,b)=>a-b)[act.length>>1];const from=Math.max(2,Math.min(N-7,mid+2));
     S.fogs=(S.fogs||0)+1;S.fog={from,to:from+5,need:Math.max(3,S.players.length+1),left:S.players.length*2+2};log("🌫 Fog rolls over fields "+from+"–"+(from+5)+".");sfx("silence");fogCard();return true}}
   const ML=[60,130,200];S.celebrated=S.celebrated||0;
-  if(S.celebrated<ML.length&&light()>=ML[S.celebrated]){S.celebrated++;S.players.forEach(q=>energy(q,1));log("🎶 Celebrati-ON – the shared light shines brighter.");
+  if(S.celebrated<ML.length&&light()>=ML[S.celebrated]){S.celebrated++;S.players.forEach(q=>energy(q,1));confetti(110);log("🎶 Celebrati-ON – the shared light shines brighter.");
     openCard({th:"gold",deck:"Special Occasi-ON",title:"🎶 Celebrati-ON",emb:`<div class="ppbig">🎉</div>`,text:`<span class="lyrics" style="font-size:1.2rem">Your shared light has grown so bright – it is time to celebrate!</span>`,prompt:"Stand up and dance together – a whole song long, or just a little.",reward:"Everyone +1 energy",
       acts:[["Play a song by Barbara ♪",()=>{const P=playable().filter(i=>Music.songs[i].builtin);if(P.length)musicPlay(P[Math.random()*P.length|0]);closeCard();refresh()},"gold"],["We celebrate in silence ✦",()=>{closeCard();refresh()},"ghost"]]});return true}
   if(!S.moonDone&&n>8&&Math.random()<(window.MOON_P||.03)){S.moonDone=1;S.moonLeft=S.players.length+1;document.body.classList.add("moon");log("🌕 Full Moon Night begins.");
@@ -2152,7 +2180,7 @@ function earthLights(){let r=7;const rnd=()=>{r=(r*9301+49297)%233280;return r/2
   const P=S.players.map((q,i)=>{const a=i/S.players.length*Math.PI*2+.6,d=30+(i%3)*14;return `<circle cx="${(80+Math.cos(a)*d).toFixed(1)}" cy="${(80+Math.sin(a)*d).toFixed(1)}" r="4.2" fill="#fff3c4" style="filter:drop-shadow(0 0 5px #ffd76a)"><animate attributeName="r" values="3.4;5;3.4" dur="${2.4+i*.3}s" repeatCount="indefinite"/></circle>`}).join("");
   return `<div style="margin:6px 0 2px;font-family:var(--caps);letter-spacing:.14em;font-size:.75rem;color:var(--ac)">Dots of light</div><svg viewBox="0 0 160 160" style="width:100%;max-width:240px;display:block;margin:4px auto"><defs><radialGradient id="eGl" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#22346e"/><stop offset="1" stop-color="#050a1e"/></radialGradient></defs><circle cx="80" cy="80" r="76" fill="url(#eGl)" stroke="#3a5aa8" stroke-width="1.2"/><g fill="none" stroke="#2c4180" stroke-width=".6" opacity=".7"><ellipse cx="80" cy="80" rx="76" ry="26"/><ellipse cx="80" cy="80" rx="76" ry="52"/><ellipse cx="80" cy="80" rx="26" ry="76"/><ellipse cx="80" cy="80" rx="52" ry="76"/></g>${dots}${P}</svg><div style="font-family:var(--serif);font-size:1.3rem;color:var(--ac);margin:2px 0 4px">Light is life, life is love.</div><div class="lyrics" style="font-size:1rem;line-height:1.5;margin-bottom:8px">Imagine the Earth at night, seen from above. Here and there, tiny dots of light are shining – every heart that lives in love is one of them. Each kind thought, each loving step makes your light brighter – and helps another light begin to glow.</div>`}
 
-const FEATHER_SVG=`<svg class="emb" viewBox="0 0 120 120" style="width:130px;height:130px;filter:drop-shadow(0 0 14px rgba(242,207,107,.8))"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".5" stop-color="#f2cf6b"/><stop offset="1" stop-color="#b8861e"/></linearGradient></defs><path d="M88 14 C58 22 38 46 32 78 C40 70 48 66 56 64 C50 70 44 76 40 84 C58 78 76 62 86 40 C90 30 90 20 88 14Z" fill="url(#fg)" stroke="#8a6414" stroke-width="1.2"/><path d="M86 18 C70 40 50 66 26 104" stroke="#8a6414" stroke-width="1.6" fill="none" stroke-linecap="round"/><g stroke="#fff8dc" stroke-width=".8" opacity=".8"><path d="M78 30 L66 30"/><path d="M72 40 L58 42"/><path d="M66 50 L50 54"/><path d="M80 34 L84 44"/><path d="M72 46 L78 56"/></g><circle cx="26" cy="104" r="2.4" fill="#8a6414"/><path d="M22 100 l-6 6 M28 108 l-2 6" stroke="#c9952e" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+const FEATHER_SVG=`<svg class="emb feather-float" viewBox="0 0 120 120" style="width:130px;height:130px;filter:drop-shadow(0 0 14px rgba(242,207,107,.8))"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".5" stop-color="#f2cf6b"/><stop offset="1" stop-color="#b8861e"/></linearGradient></defs><path d="M88 14 C58 22 38 46 32 78 C40 70 48 66 56 64 C50 70 44 76 40 84 C58 78 76 62 86 40 C90 30 90 20 88 14Z" fill="url(#fg)" stroke="#8a6414" stroke-width="1.2"/><path d="M86 18 C70 40 50 66 26 104" stroke="#8a6414" stroke-width="1.6" fill="none" stroke-linecap="round"/><g stroke="#fff8dc" stroke-width=".8" opacity=".8"><path d="M78 30 L66 30"/><path d="M72 40 L58 42"/><path d="M66 50 L50 54"/><path d="M80 34 L84 44"/><path d="M72 46 L78 56"/></g><circle cx="26" cy="104" r="2.4" fill="#8a6414"/><path d="M22 100 l-6 6 M28 108 l-2 6" stroke="#c9952e" stroke-width="1.2" stroke-linecap="round"/></svg>`;
 function feathersGet(){try{return JSON.parse(localStorage.getItem("gp_feathers")||"[]")}catch(e){return []}}
 function feathersSave(a){try{localStorage.setItem("gp_feathers",JSON.stringify(a.slice(-40)))}catch(e){}}
 function goldenFeather(p){S.feather=p.name;chime("heart");sfx("sign");
@@ -2162,7 +2190,7 @@ function goldenFeather(p){S.feather=p.name;chime("heart");sfx("sign");
     reward:"+2 "+HSUN+" · everyone +1 pearl",
     acts:[["Write it with the Golden Feather 🪶",()=>{const t=($("#fTitle").value||"").trim(),x=($("#fText").value||"").trim();
       if(x){const a=feathersGet();a.push({title:t||"Words of Light",text:x,by:p.name,date:new Date().toLocaleDateString()});feathersSave(a);log("🪶 "+p.name+" writes a card with the Golden Feather: “"+(t||x.slice(0,30))+"”.")}
-      S.players.forEach(q=>q.pearls++);energy(p,2);closeCard();resolve(p.pos)},"gold"],["Keep the feather and walk on",()=>{S.players.forEach(q=>q.pearls++);energy(p,2);closeCard();resolve(p.pos)},"ghost"]]})}
+      S.players.forEach(q=>q.pearls++);energy(p,2);closeCard();confetti(60);resolve(p.pos)},"gold"],["Keep the feather and walk on",()=>{S.players.forEach(q=>q.pearls++);energy(p,2);closeCard();resolve(p.pos)},"ghost"]]})}
 function featherCard(after){const a=feathersGet();const c=a[Math.random()*a.length|0];
   openCard({th:"gold",deck:"Written with the Golden Feather",title:"🪶 "+esc(c.title),emb:FEATHER_SVG,text:`<span class="lyrics" style="font-size:1.25rem;line-height:1.5">${esc(c.text)}</span>`,html:`<p class="hint">– ${esc(c.by)}${c.date?", "+esc(c.date):""}</p>`,reward:"+1 "+HSUN,acts:[["Thank you ✦",()=>{energy(cur(),1);closeCard();after()},"gold"]]})}
 function goldenBoxHTML(){const w=S.players.filter(q=>q.intention);if(!w.length)return"";
@@ -2174,10 +2202,19 @@ function magicHand(p,onUse,ctx,onCancel){const M=D3.magicCards||[];const h=(p.ma
   openCard({sfx:"none",th:{gem:"#7a5ad8"},deck:"Magic Recharge Cards",title:"✨ Your magic cards",emb:"",
     html:h.length?`<p class="hint" style="margin:0 0 8px">${ctx||"Play a card when you need it – each one is a solution for a special moment."}</p><div class="ppgrid" style="grid-template-columns:1fr">${h.map((i,k)=>`<button class="pptile" style="--pc:#9a7ae0;min-height:0;flex-direction:row;gap:10px;text-align:left;justify-content:flex-start" onclick="playMagic(${k})"><span class="ppi">${M[i].icon}</span><span><b>${esc(M[i].title)}</b><br><small>${esc(M[i].helps)}</small></span></button>`).join("")}</div>`:`<p class="lyrics">You have no magic cards yet. You receive them at Recharge Stations – or as a gift from a fellow traveller.</p>`,
     acts:[[onCancel?"Back":"Close",()=>{closeCard();window._magicUse=null;if(onCancel)onCancel();else refresh()},"ghost"]]});window._magicUse=onUse||null}
-function playMagic(k){const p=cur(),M=D3.magicCards,i=p.magic[k],c=M[i];p.magic.splice(k,1);closeCard();chime("heart");log("✨ "+p.name+" plays the magic card "+c.title+".");
+function playMagic(k){const p=cur(),M=D3.magicCards,i=p.magic[k],c=M[i];p.magic.splice(k,1);closeCard();chime("heart");sparkle("pearl");log("✨ "+p.name+" plays the magic card "+c.title+".");
   openCard({th:{gem:"#7a5ad8"},deck:"Magic Recharge Card",title:c.icon+" "+esc(c.title),emb:`<div class="ppbig">${c.icon}</div>`,text:`<span class="lyrics" style="font-size:1.25rem;line-height:1.45">${esc(c.text)}</span>`,prompt:esc(c.helps),reward:"+2 "+HSUN+" · ◯ a pearl may come",
     acts:[["The magic works ✦",()=>{energy(p,2);maybePearl(p);closeCard();const f=window._magicUse;window._magicUse=null;if(f)f();else refresh()},"gold"]]})}
-function goldenTicket(p){S.ticket=p.name;chime("heart");sfx("sign");S.players.forEach(q=>{q.pearls++;energy(q,1)});log("🎫 "+p.name+" finds the Golden Ticket! Everyone receives a pearl and +1 energy.");refresh();
+
+/* ===== motion kit: confetti, flying letters, moving animals ===== */
+const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confetti(n){if(RM())return;n=n||70;const cols=["#f2cf6b","#fff1c2","#e0465a","#2bb3b1","#7d4fb3","#2f8f5b","#e2702a","#2849a8","#ffffff"];
+  for(let i=0;i<n;i++){const d=document.createElement("i");d.className="confetti";d.style.cssText=`left:${Math.random()*100}vw;background:${cols[i%cols.length]};width:${6+Math.random()*6}px;height:${8+Math.random()*10}px;animation-delay:${Math.random()*.6}s;animation-duration:${2.2+Math.random()*1.6}s;--rx:${(Math.random()*2-1)*120}px;--rot:${(Math.random()*4-2)*360}deg;border-radius:${Math.random()<.3?"50%":"2px"}`;document.body.appendChild(d);setTimeout(()=>d.remove(),4600)}sfx("pop")}
+const LETTER_SVG=`<svg viewBox="0 0 160 110" width="170" height="117"><g class="lw-l"><path d="M58 52 C36 30 14 26 2 34 C16 38 26 44 30 52 C18 50 8 54 2 62 C18 60 30 62 40 66 Z" fill="#fffdf6" stroke="#d9b85f" stroke-width="1.6"/><path d="M50 50 C34 38 20 36 10 40 M46 58 C32 54 20 56 10 60" stroke="#e8d8a8" stroke-width="1.2" fill="none"/></g><g class="lw-r"><path d="M102 52 C124 30 146 26 158 34 C144 38 134 44 130 52 C142 50 152 54 158 62 C142 60 130 62 120 66 Z" fill="#fffdf6" stroke="#d9b85f" stroke-width="1.6"/><path d="M110 50 C126 38 140 36 150 40 M114 58 C128 54 140 56 150 60" stroke="#e8d8a8" stroke-width="1.2" fill="none"/></g><rect x="44" y="40" width="72" height="48" rx="5" fill="#fff8e6" stroke="#c9952e" stroke-width="2"/><path d="M44 42 L80 68 L116 42" fill="none" stroke="#c9952e" stroke-width="2"/><path d="M80 74 C72 68 72 61 77 62 C78.5 62.3 80 64 80 65 C80 64 81.5 62.3 83 62 C88 61 88 68 80 74Z" fill="#e0465a"/></svg>`;
+function flyLetter(dir){if(RM())return;const d=document.createElement("div");d.className="flyletter "+(dir==="out"?"fl-out":"fl-in");d.innerHTML=LETTER_SVG;document.body.appendChild(d);sfx("wings");setTimeout(()=>d.remove(),2600)}
+const ANMOVE={fly:["Eagle","Owl","Hummingbird","Raven","Swan","Falcon","Hawk","Peacock"],swim:["Dolphin","Koi Fish","Turtle","Seal","Otter","Penguin"],flutter:["Butterfly","Bee","Dragonfly","Ladybug","Bat"],hop:["Frog","Hare","Squirrel","Deer","Elk"],slither:["Snake","Chameleon","Spider","Mole"]};
+function animalEmb(title){const e=AEMOJI[title]||"🐾";let k="walk";for(const t in ANMOVE)if(ANMOVE[t].includes(title))k=t;return `<div class="anim-emb an-${k}" aria-hidden="true"><span>${e}</span></div>`}
+function goldenTicket(p){setTimeout(()=>confetti(90),300);S.ticket=p.name;chime("heart");sfx("sign");S.players.forEach(q=>{q.pearls++;energy(q,1)});log("🎫 "+p.name+" finds the Golden Ticket! Everyone receives a pearl and +1 energy.");refresh();
   openCard({th:"gold",deck:"A rare treasure",title:"You found it!",emb:ticketHTML(p.name),
     text:`<span class="lyrics" style="font-size:1.12rem;line-height:1.55">This is for you – for daring to walk, to grow, to share your pearls and to choose love, again and again.<br><br>A red thread runs through every life. But the golden thread is woven from what you learn, share and love along the way.<br><br>Life's little gold is everywhere. Today, it found you.<br><br><b>Shine on.</b><br><i>– Barbara</i></span>`,
     prompt:esc(p.name)+", make one wish for the whole circle – something you would love to do together.",reward:"For everyone: +1 pearl · +1 energy",
@@ -2226,7 +2263,7 @@ function drawDeck(deck){
             ["B · "+esc(card.b),done(()=>{maybePearl(p);p.choices.push(card.title+": "+card.b);log(p.name+" chooses: “"+card.b+"”");chime("pearl")}),"opt"],
             ["↺ I need time – take the loop",()=>{closeCard();takeLoop()},"ghost"]].concat(swap)});return}
     if(deck==="colors"){openCard({...base,emb:emblem("color",card.hex),text:esc(card.text),prompt:esc(card.prompt),reward:"◯ a pearl may come",acts:[["Shared ✓",done(()=>{maybePearl(p);chime("pearl")})]].concat(swap)});return}
-    if(deck==="animals"){openCard({...base,sub:"Power Animal",corner2:AEMOJI[card.title]||"🐾",emb:emblem("sym",AEMOJI[card.title]||card.title[0]),text:esc(card.text),prompt:esc(card.prompt),reward:"The "+esc(card.title)+" walks with you · ◯ a pearl may come",
+    if(deck==="animals"){openCard({...base,sub:"Power Animal",corner2:AEMOJI[card.title]||"🐾",emb:animalEmb(card.title),text:esc(card.text),prompt:esc(card.prompt),reward:"The "+esc(card.title)+" walks with you · ◯ a pearl may come",
       acts:[["Welcome, "+esc(card.title),done(()=>{maybePearl(p);if(!p.animals.includes(card.title))p.animals.push(card.title);log(p.name+" is joined by the "+card.title+".")})]].concat(swap)});return}
     if(deck==="prayers"){momentMusic();openCard({...base,emb:emblem("heart"),html:songLine("prayer"),text:`<span style="font-family:var(--serif);font-size:1.3rem;font-style:italic">${esc(card.text)}</span>`,prompt:esc(card.how),reward:"+2 shared light",
       acts:[["Amen · So be it",done(()=>{S.bonus+=2;log("A prayer is spoken: “"+card.title+"”.");chime("heart")})]].concat(swap)});return}
@@ -2320,7 +2357,7 @@ function drawDeck(deck){
       openCard({...base,th:{gem:"#8a6ad0"},sub:rid?"A locked door · solve it together":"A team challenge · open the door together",title:card.icon+" "+esc(card.title),emb:emblem("sym","🔐"),text:`<span style="font-family:var(--serif);font-size:1.3rem">${esc(card.text)}</span>`,
         html:rid?det("💡 Hint 1",card.hint1)+det("💡 Hint 2",card.hint2)+det("🗝 Show the answer",card.answer):det("💡 A little tip",card.hint1),timer:rid?120:0,timerLabel:"Two minutes to open the door",
         reward:"Solved together: everyone +1 pearl",
-        acts:[[rid?"We solved it together 🔑":"We did it together 🔑",done(()=>{S.players.forEach(q=>q.pearls++);energy(p,1);sfx("together");chime("pearl");log("Together the circle opens a riddle door: "+card.title+".")})],[rid?"We peeked – the door still opens ✦":"We tried with love ✦",done(()=>{maybeAll();log("The riddle door opens with a smile: "+card.title+".")}),"ghost"]].concat(swap)});return}
+        acts:[[rid?"We solved it together 🔑":"We did it together 🔑",done(()=>{S.players.forEach(q=>q.pearls++);energy(p,1);sfx("together");chime("pearl");confetti();log("Together the circle opens a riddle door: "+card.title+".")})],[rid?"We peeked – the door still opens ✦":"We tried with love ✦",done(()=>{maybeAll();log("The riddle door opens with a smile: "+card.title+".")}),"ghost"]].concat(swap)});return}
     if(deck==="lightenergy"){openCard({...base,th:{gem:"#e0a82e"},sub:"A question of light",title:card.icon+" "+esc(card.title),emb:emblem("sym","⚡"),text:`<span style="font-family:var(--serif);font-size:1.3rem">${esc(card.text)}</span>`,html:'<p style="font-size:.85rem;opacity:.8">Everything is energy – even you. Light you cannot see is still light.</p>',reward:"+1 energy",
       acts:[["Shared ⚡",done(()=>{energy(p,1);sfx("pearl");log(p.name+" shares a light question: "+card.title+".")})]].concat(swap)});return}
     if(deck==="recharge"){openCard({...base,th:"recharge",sub:"Recharge Station",emb:HSUN.replace('class="hsun"','class="emb hsunbig"'),text:esc(card.text),prompt:"How do I charge my own battery in this moment? What do I need to re-charge or re-balance?",reward:"+2 energy · ✨ a magic card",
@@ -2618,7 +2655,7 @@ function teachCircle(p){S.helpedThisTurn.teach=1;const c=DK.teacher.cards[draw("
 function playMoment(p){S.helpedThisTurn.play=1;const m=(D3.playMoments||["Laugh together for ten seconds!"]);const t=m[Math.floor(Math.random()*m.length)];
   openCard({th:{gem:"#f0a020"},deck:"The Playful Child",corner:"A",title:"🎈 Let's play!",emb:"",html:`<div style="width:120px;margin:0 auto">${personSVG("child",LIGHT?"story":"light")}</div><div class="lyrics" style="font-size:1.2rem">${esc(t)}</div>`,prompt:"Life is a game – play it with love.",reward:"Everyone +1 energy · +1 Knowledge Token for "+esc(p.name),
     acts:[["We played! 🎈",()=>{closeCard();S.players.forEach(q=>energy(q,1));p.tokens++;sfx("together");chime("pearl");log(p.name+" (Playful Child) invites everyone to play.");refresh()},"gold"],["Not now",()=>{S.helpedThisTurn.play=0;closeCard()},"ghost"]]})}
-const SHIELD_SVG=`<svg class="emb" viewBox="0 0 120 130" style="width:150px;height:162px;filter:drop-shadow(0 0 16px rgba(242,207,107,.75))"><defs><linearGradient id="shg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f2cf6b"/><stop offset="1" stop-color="#b8861e"/></linearGradient><radialGradient id="shi" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#fbe9b4"/></radialGradient><radialGradient id="shp" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f4eee6"/><stop offset="1" stop-color="#cfc3b4"/></radialGradient></defs>
+const SHIELD_SVG=`<svg class="emb shield-glow" viewBox="0 0 120 130" style="width:150px;height:162px;filter:drop-shadow(0 0 16px rgba(242,207,107,.75))"><defs><linearGradient id="shg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f2cf6b"/><stop offset="1" stop-color="#b8861e"/></linearGradient><radialGradient id="shi" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#fbe9b4"/></radialGradient><radialGradient id="shp" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f4eee6"/><stop offset="1" stop-color="#cfc3b4"/></radialGradient></defs>
 <path d="M60 4 L108 20 Q110 74 60 126 Q10 74 12 20 Z" fill="url(#shg)" stroke="#8a6414" stroke-width="2"/>
 <path d="M60 12 L100 25 Q101 70 60 116 Q19 70 20 25 Z" fill="url(#shi)" stroke="#c9952e" stroke-width="1.2"/>
 <path d="M60 112 C46 102 74 96 60 88 C47 81 72 76 60 70" fill="none" stroke="#c9952e" stroke-width="5" stroke-linecap="round" opacity=".35"/>
@@ -2645,7 +2682,7 @@ function askIntention(i){if(!S||i>=S.players.length)return;const q=S.players[i];
     prompt:(()=>{const x=signOf(q),e=ELNATURE[q.el];return (x?`<b>${x[2]} ${x[1]}</b> · `:"")+(e?`${ELICON[q.el]} Element ${q.el[0].toUpperCase()+q.el.slice(1)}: ${e[0]}. Your stones: ${e[1]}.<br><br>`:"")})()+"You are the master of your life – and there is also a plan you may fulfil."+(q.lessons?"<br><br>◯ Three golden pearls – lessons meant only for you – wait on fields "+q.lessons.join(", ")+".":""),
     acts:[["This is my intention ✦",()=>{const t=(($("#intTxt")||{}).value||"").trim()||(($("#intSel")||{}).value||"");q.intention=t;if(t)addVal(q,"Initiation");if(t)log(q.name+" sets the intention: “"+t+"”.");closeCard();save();renderPlay();setTimeout(()=>askIntention(i+1),220)}],
       ["Walk without words",()=>{closeCard();setTimeout(()=>askIntention(i+1),220)},"ghost"]]})}
-function finale(){
+function finale(){setTimeout(()=>confetti(140),400);
   const L=light();chime("heart");playTheme();
   const together=[...new Set(S.players.flatMap(values))];
   const sky=goldenBoxHTML()+earthLights()+`<div style="margin:6px 0 2px;font-family:var(--caps);letter-spacing:.14em;font-size:.75rem;color:var(--ac)">Your sky of light</div><svg viewBox="${LB.viewBox}" style="width:100%;max-width:300px;display:block;margin:4px auto;border-radius:50%;background:#070c22">${(drawBoard(),$("#board").innerHTML)}</svg><div style="font-size:.9rem;font-style:italic;margin-bottom:6px">Every lit field is a star you walked together – the path became a constellation.</div>`;
