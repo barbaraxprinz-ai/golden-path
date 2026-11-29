@@ -307,6 +307,25 @@ body.moon #board{background:radial-gradient(circle at 70% 20%,#3a4a8a,#0e1638 70
 .numline{font-family:var(--serif);font-size:1.15rem;font-style:italic;color:#a8761e;margin:4px 0 0;text-align:center}
 .cmftabs{display:flex;gap:6px;margin:0 0 10px}.cmftabs button{flex:1;padding:8px 6px;border-radius:12px;border:1.5px solid #d8cce8;background:#fffdf8;font:inherit;font-size:.95rem;font-weight:700;color:#6a5a8a;cursor:pointer}.cmftabs button.on{background:#f1eafc;border-color:#a888d0}
 .cmfopts{display:flex;flex-direction:column;gap:6px}.cmfo{text-align:left;padding:9px 12px;border-radius:12px;border:1.5px solid #d8cce8;background:#fffdf8;font:inherit;font-size:1rem;color:#3a2a10;cursor:pointer}.cmfo.on{border-color:#a888d0;background:#f1eafc;box-shadow:0 0 0 2px rgba(168,136,208,.25)}.cmfo.on::before{content:"✓ ";color:#8a6ad0;font-weight:700}
+
+/* ==== clarity & accessibility pass ==== */
+.toast:not(.on){visibility:hidden}
+.boardtools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 2px}.boardtools .zoombtn{position:static;box-shadow:none;min-height:40px;padding:8px 14px}
+.statusbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:8px 12px;margin:0 0 8px;border-radius:0 0 16px 16px;background:#fffaf0f5;border:1px solid var(--line);border-top:0;box-shadow:0 6px 16px -10px #6b532055;backdrop-filter:blur(6px);font-size:.95rem}
+.statusbar:empty{display:none}
+.sb-who{display:flex;flex-direction:column;min-width:0;line-height:1.2}.sb-who b{font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}.sb-who span{font-size:.82rem;color:var(--muted)}
+.sb-stats{display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;flex-wrap:wrap}.sb-stats>span{display:inline-flex;align-items:center;gap:3px;font-weight:700}.sb-stats .hsun{width:18px;height:18px}
+.sb-light{position:relative;width:74px;height:20px;border-radius:99px;background:#f3e7c8;overflow:hidden}.sb-light i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#f6dc7a,#c99a2a)}.sb-light em{position:relative;font-style:normal;font-size:.74rem;padding:0 6px;line-height:20px;color:#3a2a10}
+.sb-last{border:1px solid var(--line);background:#fff;border-radius:12px;min-width:40px;min-height:40px;font-size:1.1rem}
+:root:not(.light) .statusbar{background:#0f1a40f2}:root:not(.light) .sb-light{background:#26335e}
+.tin.hasdk{outline:4px solid var(--dk);outline-offset:-4px}
+.tin.hasdk .deck,html.light .tin.hasdk .deck{display:table;margin:0 auto 6px;background:var(--dk);color:var(--dktx)!important;border-radius:99px;padding:5px 16px;letter-spacing:.06em;font-size:.86rem;font-weight:700;text-shadow:none!important}
+.tin .deck{font-size:.8rem;letter-spacing:.14em}
+.tin p{font-size:1.1rem;line-height:1.55}.tin .prompt{font-size:1.2rem;line-height:1.45}
+.hint{font-size:.9rem}html.light{--muted:#5f5444}
+.btn.small{min-height:44px}.extras .btn{min-height:42px;font-size:.92rem;padding:8px 12px}
+:focus-visible{outline:3px solid #2f6fd0!important;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .rhint{margin:6px auto;max-width:420px;text-align:left;border:1px solid rgba(168,120,42,.35);border-radius:12px;padding:8px 12px;background:rgba(255,250,235,.6)}.rhint summary{cursor:pointer;font-weight:700;color:#8a6ad0}.rhint p{margin:6px 0 0;font-size:1.05rem}
 body.music-on .modal{padding-bottom:52px}
 body.music-on .wrap{padding-bottom:48px}
@@ -404,9 +423,10 @@ body.music-on .wrap{padding-bottom:48px}
 
 <!-- PLAY -->
 <section class="view" id="v-play">
+  <div class="statusbar" id="statusBar" aria-live="polite"></div>
   <div class="game">
     <div>
-      <div class="boardwrap"><div class="movebadge" id="moveBadge"></div><button class="zoombtn" id="zoomBtn">⌕ Zoom</button><button class="zoombtn" id="nightBtn" style="top:52px">☾ Night sky</button><button class="zoombtn" id="sfxBtn" style="top:92px">🔊 Sound</button><svg id="board" viewBox="0 0 800 800" role="img" aria-label="Game board: the Golden Path labyrinth"></svg></div>
+      <div class="boardwrap"><div class="movebadge" id="moveBadge"></div><svg id="board" viewBox="0 0 800 800" role="img" aria-label="Game board: the Golden Path labyrinth"></svg></div><div class="boardtools"><button class="zoombtn" id="zoomBtn">⌕ Zoom</button><button class="zoombtn" id="nightBtn">☾ Night sky</button><button class="zoombtn" id="sfxBtn">🔊 Sound</button></div>
       <details class="legendbox"><summary>✦ Field guide</summary><div class="legend" id="legend"></div></details>
     </div>
     <div>
@@ -881,7 +901,7 @@ function log(t){S.log.unshift(t);S.log=S.log.slice(0,120)}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function draw(deck){if(!S.piles[deck]||!S.piles[deck].length)S.piles[deck]=shuffle(DK[deck].cards.map((_,i)=>i));return S.piles[deck].pop()}
 function light(){return S.players.reduce((a,p)=>a+p.pearls+p.gems.length*2+p.keys.length*2+p.tokens*3,0)+S.bonus}
-function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),5200);e.onclick=()=>e.classList.remove("on")}
 
 /* ===================== AUDIO ===================== */
 let AC=null;
@@ -1491,6 +1511,8 @@ function cornerHTML(c,c2){return (c?`<div class="corner" aria-hidden="true">${c}
 function openCard(o){if(o.sfx!=="none")sfx(o.sfx||"card");if(S&&(S.moonLeft||0)>0&&o.prompt&&!/Full moon/.test(o.prompt))o={...o,prompt:o.prompt+"<br>🌕 <i>Full moon: what is your dream telling you?</i>"};
   let dotBlock="";if(DOTCTX&&!o.noDot){dotBlock=dotHTML(DOTCTX);DOTCTX=null}
   const t=$("#tin");const tm=theme(o.th);t.setAttribute("style",themeStyle(o.th));t.className="tin"+(tm.light?" light":"")+(tm.rb?" rb":"");
+  {const dc=o.dkc||(o.dk&&DK[o.dk]&&DK[o.dk].color);if(dc){t.classList.add("hasdk");t.style.setProperty("--dk",dc);const h=dc.replace("#","");const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),bl=parseInt(h.slice(4,6),16);t.style.setProperty("--dktx",(.299*r+.587*g+.114*bl)>160?"#2a1f0e":"#ffffff")}}
+  if(S&&o.dk&&!o.noLast)S.lastCard={deck:o.deck,title:o.title,text:o.text||"",prompt:o.prompt||"",dkc:(DK[o.dk]||{}).color,corner:o.corner};
   t.innerHTML=`${cornerHTML(o.corner,o.corner2)}<div class="deck">${esc(o.deck||"")}</div><h2 id="cardTitle">${o.title}</h2>${o.sub?`<div class="sub">${o.sub}</div>`:""}
    ${o.emb||""}${o.text?`<p>${o.text}</p>`:""}${o.prompt?`<div class="prompt">${o.prompt}</div>`:""}${o.html||""}
    ${o.timer?`<div style="margin-top:10px"><button class="btn ghost small" id="tbtn">${o.timerLabel||("Start "+o.timer+"s of stillness")}</button></div>`:""}
@@ -1502,6 +1524,7 @@ function openCard(o){if(o.sfx!=="none")sfx(o.sfx||"card");if(S&&(S.moonLeft||0)>
   $("#modal").classList.add("on");$("#modal").scrollTop=0;
   setTimeout(()=>{const b=A.querySelector("button");if(b)try{b.focus({preventScroll:true})}catch(e){}},60);
 }
+function showLast(){const c=S&&S.lastCard;if(!c)return;openCard({sfx:"none",noLast:true,th:"gold",dkc:c.dkc,corner:c.corner,deck:c.deck+" · read again",title:c.title,text:c.text,prompt:c.prompt,acts:[["Close",()=>closeCard(),"ghost"]]})}
 function closeCard(){clearInterval(timerId);$("#modal").classList.remove("on")}
 function fieldInfo(pos){
   if(pos>N){const g=D.goldenGate;openCard({th:"gold",deck:"Gate 13",title:g.title,sub:"Before the Golden Heart",emb:emblem("heart"),text:g.line,prompt:g.question,acts:[["Close",closeCard]]});return}
@@ -1623,7 +1646,9 @@ function renderPlay(){
   $("#log").innerHTML=S.log.map(t=>`<div>${esc(t)}</div>`).join("");
   $("#legend").innerHTML=Object.entries(T).map(([k,t])=>`<span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="${k==="G"?"#7d4fb3":k==="S"?"#d9b85f":k==="Q"?"#c98a2e":k==="E"?"#6ad08a":k==="N"?"#e6c463":k==="O"?"#fff1b0":k==="V"?"#7fc8f0":k==="X"?"#8fd0a8":k==="D"?"#1f4a8a":k==="T"?"#d98a5a":k==="^"?"#f6d77e":k==="~"?"#9a6ae0":k==="!"?"#ffb84a":k==="c"?"#e8c13a":k==="h"?"#7ab8d8":k==="o"?"#f2c83a":k==="w"?"#a8d4e8":k==="k"?"#4aa0c8":k==="g"?"#c8a8e8":k==="t"?"#d8a050":k==="r"?"#8ab890":k==="l"?"#e88aa8":k==="n"?"#d9a520":k==="b"?"#b89ae0":k==="e"?"#d0a040":k==="a"?"#e0a020":k==="j"?"#8a7a5a":k==="z"?"#2ac0d8":k==="u"?"#e02aa0":k==="v"?"#9ad0e8":k==="s"?"#ffc83a":k==="y"?"#e0b070":k==="x"?"#b880d0":"#15120e"}" stroke="${k==="P"||k==="G"||k==="S"?"none":ringCol(k)}" stroke-width="2.6"/></svg>${t.name}</span>`).join("");
 }
-function refresh(){save();renderPlay()}
+function renderStatus(){const el=$("#statusBar");if(!el||!S)return;const p=cur();if(!p){el.innerHTML="";return}const L=light(),G=S.goal||90;
+  el.innerHTML=`<div class="sb-who"><b>${esc(p.name)}</b><span>${p.done?"in the Golden Heart":p.pos?"field "+Math.floor(p.pos)+" of "+N:"at the entrance"}</span></div><div class="sb-stats"><span title="Energy">${HSUN} ${p.energy||0}</span><span title="Pearls">◯ ${p.pearls||0}</span>${(p.magic||[]).length?`<span title="Magic cards">🪄 ${p.magic.length}</span>`:""}<span class="sb-light" title="Shared light"><i style="width:${Math.min(100,Math.round(L/G*100))}%"></i><em>✦ ${L}/${G}</em></span></div>${S.lastCard?`<button class="sb-last" onclick="showLast()" aria-label="Read the last card again">📜</button>`:""}`}
+function refresh(){save();renderPlay();renderStatus()}
 const WFACES=["X",-1,1,2,3,4];
 function roll(){
   if(!S||S.busy||S.rolled)return;
@@ -1883,7 +1908,7 @@ function drawDeck(deck){
   if(S&&S.beyond&&deck!=="beyond"&&DK.beyond&&["signs","love","insight","pearls","gratitude","held","herenow"].includes(deck)&&Math.random()<(window.BEYOND_P||.3))deck="beyond";
   const p=cur();let swapped=false;
   const show=idx=>{const card=DK[deck].cards[idx];if(DECKVAL[deck])addVal(p,DECKVAL[deck]);const swap=p.arch==="seeker"&&!swapped&&!p.swapUsed?[["Seeker: draw another card (once per game)",()=>{swapped=true;p.swapUsed=true;show(draw(deck))},"ghost"]]:[];
-    const base={th:deck==="colors"?{col:card.hex}:deck,deck:DK[deck].name,title:esc(card.title),corner:deckSym(deck)};
+    const base={th:deck==="colors"?{col:card.hex}:deck,deck:DK[deck].name,title:esc(card.title),corner:deckSym(deck),dk:deck};
     if(deck==="choice"){openCard({...base,emb:emblem("sym","⇄"),text:esc(card.text),html:songLine("choice"),reward:"◯ a pearl may come for a decision from the heart",
       acts:[["A · "+esc(card.a),done(()=>{maybePearl(p);p.choices.push(card.title+": "+card.a);log(p.name+" chooses: “"+card.a+"”");chime("pearl")}),"opt"],
             ["B · "+esc(card.b),done(()=>{maybePearl(p);p.choices.push(card.title+": "+card.b);log(p.name+" chooses: “"+card.b+"”");chime("pearl")}),"opt"],
