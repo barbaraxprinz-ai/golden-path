@@ -623,6 +623,7 @@ body.music-on .wrap{padding-bottom:48px}
     <ol><li>Roll the dice and walk along the path (fields 1 → 40, then through the Golden Gate into the Heart).</li>
     <li>The field you land on tells you what happens. Read the card aloud, answer, share, decide.</li>
     <li>Receive your reward and pass the dice to the left.</li></ol>
+    <p>🌈 <b>Under the Rainbow</b> – when someone runs low on energy, a rainbow may appear: one of seven quick recoveries, one for each colour. A small act, a quick solution, +2 energy.</p>
     <p>🪙 <b>Special coins</b> – now and then a pearl brings a golden coin with one of nine symbols: Golden Heart, Golden Key, Chalice, Labyrinth, Golden Heart Dragon, Wings, Pearl, ON and Golden Feather. And once in every game, the Golden Heart Dragon himself speaks.</p>
     <p>🎒 <b>Your backpack</b> – travel light. When a card touches your heart, put it in your backpack. Only five pearls fit, so keep what truly matters. At the end of the path you open your backpacks and share: what you discovered, what you embraced, how you have changed. Discover · Embrace · Share.</p>
     <h3>The fields</h3><ul id="ruleFields"></ul>
@@ -1672,6 +1673,10 @@ function giveCoin(q,k){q.coins=q.coins||[];if(!k){const left=COINS.map(c=>c[0]).
   setTimeout(()=>toastHTML(`${coinSVG(k,34)} <span>A special coin for ${esc(q.name)}: <b>${esc(nm)}</b></span>`),700);log("🪙 "+q.name+" receives the "+nm+" coin.")}
 function toastHTML(h){const e=$("#toast");e.innerHTML=h;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),5200);e.onclick=()=>e.classList.remove("on")}
 function coinRow(q){return (q.coins||[]).length?`<div class="coinrow">${q.coins.map(k=>coinSVG(k,40)).join("")}</div>`:""}
+function underRainbow(then){const q=S.players[(S.turn+1)%S.players.length]||cur(),c=D3.rainbow[Math.random()*D3.rainbow.length|0];chime("gate");
+  const arc=`<svg class="emb" viewBox="0 0 120 120" aria-hidden="true">${["#d8323a","#f08a24","#f2c83a","#3fa66a","#3a6ad8","#4b3a9a","#8a5ad8"].map((col,k)=>`<path d="M${14+k*5} 86a${46-k*5} ${46-k*5} 0 0 1 ${92-k*10} 0" fill="none" stroke="${col}" stroke-width="5" opacity="${col===c.color?1:.55}"/>`).join("")}<circle cx="60" cy="86" r="7" fill="${c.color}"/></svg>`;
+  openCard({sfx:"none",th:{gem:c.color},deck:"Under the Rainbow · a quick recovery",title:esc(c.title),sub:"for "+esc(q.name),emb:arc,text:esc(c.text),prompt:esc(c.task),reward:"☀ +2 energy · a quick solution",
+    acts:[["Done – I feel better 🌈",()=>{q.energy=(q.energy||0)+2;log("🌈 "+q.name+" rests under the rainbow.");closeCard();refresh();then&&then()}]]})}
 const PACKMAX=5;
 function showPack(){const q=cur();if(!q)return;const pk=q.pack||[];
   const list=pk.length?pk.map((x,i)=>`<div class="packitem" style="--pc:${x.dkc||"#d9b85f"}"><div><span class="pk-deck">${esc(String(x.deck||"").replace(/<[^>]*>/g,""))}</span><b>${String(x.title).replace(/<[^>]*>/g,"")}</b><span class="pk-text">${String(x.text).replace(/<(?!\/?(i|b|br)\b)[^>]*>/g,"")}</span></div><button class="btn ghost small" onclick="unpack(${i})" aria-label="Take it out of the backpack">Take out</button></div>`).join(""):`<p style="font-style:italic">Your backpack is still empty. When a card touches your heart, tap “🎒 Put it in my backpack”.</p>`;
@@ -2427,6 +2432,8 @@ function nextTurn(){DOTCTX=null;if(S)S._chamber=null;
   if(S)S._sign=false;
   if(S&&!S.over&&!calm&&!S._held&&DK.held&&!S.players.every(q=>q.done)&&Math.random()<0.15){S._held=true;S.lastSurprise=S.turnNo;S.busy=true;refresh();setTimeout(()=>{S.busy=false;showHeld(()=>nextTurn())},300);return}
   if(S)S._held=false;
+  if(S&&!S.over&&!calm&&D3.rainbow&&!S._rain&&!S.players.every(q=>q.done)&&Math.random()<((S.players[(S.turn+1)%S.players.length].energy||0)<=1?.35:.06)){S._rain=true;S.lastSurprise=S.turnNo;S.busy=true;refresh();setTimeout(()=>{S.busy=false;underRainbow(()=>nextTurn())},300);return}
+  if(S)S._rain=false;
   if(S&&!S.over&&!S.dragonSaid&&!S.players.every(q=>q.done)&&(S.turnNo>=8&&(Math.random()<.18||S.players.some(q=>q.pos>=22)))){S.dragonSaid=true;S.lastSurprise=S.turnNo;S.busy=true;refresh();setTimeout(()=>{S.busy=false;dragonSays(()=>nextTurn())},300);return}
   if(S.players.every(q=>q.done)){S.over=true;S.rolled=0;refresh();setTimeout(finale,500);return}
   S.rolled=0;S.helpedThisTurn={};S._secretRoll=0;{const fl=S.flowNext===S.turn&&!cur().done;S.flowNext=null;if(fl){log("🌊 "+cur().name+" rolls again – in the flow.");setTimeout(()=>toast("🌊 Flow-ON – roll again!"),300)}else S.turn=(S.turn+1)%S.players.length}{const n=cur();if(n.heartRest>0)n.heartRest--}
