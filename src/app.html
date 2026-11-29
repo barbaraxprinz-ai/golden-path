@@ -133,7 +133,7 @@ details.more summary{font-family:var(--serif);font-size:1.25rem}
 .songline{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:#f6d77e;margin-top:10px;opacity:.9;line-height:1.35}
 .lyrics{white-space:pre-line;font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.45;color:#fff3cf}
 .reward{font-size:.82rem;color:var(--ac,#d9b85f);margin-top:8px;font-weight:600;opacity:.85}
-.wheelwrap::before{content:"";position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,#fff6c8 0%,#ffd86680 45%,#ffd86600 70%);animation:wglow 1.8s ease-in-out infinite;z-index:-1}.wheelwrap{z-index:0;isolation:isolate}#wheelSvg{filter:drop-shadow(0 0 10px #ffd866) saturate(1.25) brightness(1.08)}
+.wheelwrap::before{content:"";position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,#fff6c8 0%,#ffd86680 45%,#ffd86600 70%);animation:wglow 1.8s ease-in-out infinite;z-index:-1}.wheelwrap{z-index:0;isolation:isolate}#wheelSvg{filter:drop-shadow(0 0 10px #ffd866)}
 @keyframes wglow{50%{transform:scale(1.08);opacity:.75}}
 .subacts{display:flex;gap:8px;justify-content:center}.subacts .btn{flex:1;min-height:44px;font-size:.95rem;padding:8px 10px}
 /* card library */
@@ -626,7 +626,6 @@ body.music-on .wrap{padding-bottom:48px}
     <li>The field you land on tells you what happens. Read the card aloud, answer, share, decide.</li>
     <li>Receive your reward and pass the dice to the left.</li></ol>
     <p>🌈 <b>Under the Rainbow</b> – when someone runs low on energy, a rainbow may appear: one of seven quick recoveries, one for each colour. A small act, a quick solution, +2 energy.</p>
-    <p>🪙 <b>Special coins</b> – now and then a pearl brings a golden coin with one of nine symbols: Golden Heart, Golden Key, Chalice, Labyrinth, Golden Heart Dragon, Wings, Pearl, ON and Golden Feather. And once in every game, the Golden Heart Dragon himself speaks.</p>
     <p>🎒 <b>Your backpack</b> – travel light. When a card touches your heart, put it in your backpack. Only five pearls fit, so keep what truly matters. At the end of the path you open your backpacks and share: what you discovered, what you embraced, how you have changed. Discover · Embrace · Share.</p>
     <h3>The fields</h3><ul id="ruleFields"></ul>
     <h3>The 13 Gates</h3>
@@ -1912,7 +1911,7 @@ function peaceDone(p,kind){const toName=($("#peaceTo")||{}).value||"";const q=S.
 
 
 /* pearls are treasures – not every step brings one */
-function maybePearl(q){if(Math.random()<(window.PEARL_P||.45)){q.pearls++;chime("pearl");toast("◯ A pearl of wisdom for "+q.name+"!");if(Math.random()<(window.COIN_P||.12))giveCoin(q)}else{S.bonus=(S.bonus||0)+1}}
+function maybePearl(q){if(Math.random()<(window.PEARL_P||.45)){q.pearls++;chime("pearl");toast("◯ A pearl of wisdom for "+q.name+"!");if(window.KIDS_COINS&&Math.random()<(window.COIN_P||.12))giveCoin(q)}else{S.bonus=(S.bonus||0)+1}}
 function maybeAll(){if(Math.random()<(window.PEARL_P||.45)){S.players.forEach(q=>q.pearls++);chime("pearl");toast("◯ A pearl for everyone!")}else{S.bonus=(S.bonus||0)+2;toast("✦ Your shared light grows.")}}
 const OPPS=[
  {t:"A door you have never noticed stands half open. Warm light shines through the gap.",ok:"You step through – and find a shortcut full of light.",no:"The door closes gently. Not every door is yours – but you dared to try."},
@@ -2149,7 +2148,7 @@ function drawDeck(deck){
         ["☀ I act and move forward (walk 2)",()=>{closeCard();log(p.name+" walks the masculine way: acting with strength.");applyMove("walk2")},"opt"],
         ["☯ Both in harmony (a pearl may come for everyone)",done(()=>{maybeAll();addVal(p,"Expression");log(p.name+" lets both energies flow in harmony.")}),"opt"]]});return}
     if(deck==="wheel"||deck==="wings2"){const W=deck==="wheel"?D3.wheel:D3.wings2,n=W.length,a=360/n,WN=deck==="wheel"?"Wheel of Growth":"Spinning Wings";let seg="";W.forEach((w,i)=>{const a0=(i*a-90)*Math.PI/180,a1=((i+1)*a-90)*Math.PI/180,am=((i+.5)*a-90)*Math.PI/180;
-        seg+=`<path d="M100 100L${(100+95*Math.cos(a0)).toFixed(1)} ${(100+95*Math.sin(a0)).toFixed(1)}A95 95 0 0 1 ${(100+95*Math.cos(a1)).toFixed(1)} ${(100+95*Math.sin(a1)).toFixed(1)}Z" fill="${w.col}" stroke="#fff" stroke-width="2"/><text x="${(100+60*Math.cos(am)).toFixed(1)}" y="${(100+60*Math.sin(am)+4).toFixed(1)}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(${((i+.5)*a).toFixed(0)} ${(100+60*Math.cos(am)).toFixed(1)} ${(100+60*Math.sin(am)).toFixed(1)})">${esc(w.name)}</text>`});
+        seg+=`<path d="M100 100L${(100+95*Math.cos(a0)).toFixed(1)} ${(100+95*Math.sin(a0)).toFixed(1)}A95 95 0 0 1 ${(100+95*Math.cos(a1)).toFixed(1)} ${(100+95*Math.sin(a1)).toFixed(1)}Z" fill="${w.col}" stroke="#fff" stroke-width="2"/><text x="${(100+60*Math.cos(am)).toFixed(1)}" y="${(100+60*Math.sin(am)+4).toFixed(1)}" font-size="11" font-weight="700" fill="${/^#f/i.test(w.col)?"#3a2a06":"#fff"}" text-anchor="middle" transform="rotate(${((i+.5)*a).toFixed(0)} ${(100+60*Math.cos(am)).toFixed(1)} ${(100+60*Math.sin(am)).toFixed(1)})">${esc(w.name)}</text>`});
       const k=Math.random()*n|0,spin=360*5+(360-(k+.5)*a);
       openCard({...base,th:{gem:deck==="wheel"?"#c8288a":"#2a9ac0"},title:WN,sub:deck==="wheel"?"Growth is a cycle – go with the flow":"Which impulse guides you?",emb:"",html:`<div class="wheelwrap" style="position:relative;width:210px;margin:6px auto"><svg id="wheelSvg" viewBox="0 0 200 200" width="210" height="210" style="transition:transform 2.6s cubic-bezier(.17,.67,.2,1);display:block">${seg}<circle cx="100" cy="100" r="97" fill="none" stroke="#fff3c4" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="100" cy="100" r="14" fill="#fffaf0" stroke="#c9952e" stroke-width="3"/><path transform="translate(100 100) scale(.4)" d="M0 -18 L4 -4 L18 0 L4 4 L0 18 L-4 4 L-18 0 L-4 -4Z" fill="#e0a82e"/></svg><div style="position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid #c9952e"></div></div>`,
         text:deck==="wheel"?"Spiritual growth doesn’t happen in one day. It turns like a wheel: quietness, impulses, creating, overcoming – and celebrating.":"The wings spin: straight ahead, right, left, up – or stop and listen. Are you guided straight to your purpose, or on a little detour to learn more?",
@@ -2434,11 +2433,11 @@ function nextTurn(){DOTCTX=null;if(S)S._chamber=null;
   if(S)S._sign=false;
   if(S&&!S.over&&!calm&&!S._held&&DK.held&&!S.players.every(q=>q.done)&&Math.random()<0.15){S._held=true;S.lastSurprise=S.turnNo;S.busy=true;refresh();setTimeout(()=>{S.busy=false;showHeld(()=>nextTurn())},300);return}
   if(S)S._held=false;
-  if(S&&!S.over&&!calm&&!S._wheel&&!cur().done&&!S.players.every(q=>q.done)&&(DK.wheel||DK.wings2)&&Math.random()<(window.WHEEL_P||.08)){S._wheel=true;S.lastSurprise=S.turnNo;S.busy=true;refresh();chime("gate");toast("✨ Surprise! A bright wheel appears for "+cur().name+"…");setTimeout(()=>{S.busy=false;drawDeck(DK.wings2&&Math.random()<.4?"wings2":"wheel")},900);return}
+  if(S&&!S.over&&!calm&&!S._wheel&&!cur().done&&!S.players.every(q=>q.done)&&(DK.wheel||DK.wings2)&&Math.random()<(window.WHEEL_P||.08)){S._wheel=true;S.lastSurprise=S.turnNo;S.busy=true;refresh();chime("gate");toast("✨ Surprise! A bright wheel appears for "+cur().name+"…");setTimeout(()=>{S.busy=false;drawDeck("wheel")},900);return}
   if(S)S._wheel=false;
   if(S&&!S.over&&!calm&&D3.rainbow&&!S._rain&&!S.players.every(q=>q.done)&&Math.random()<((S.players[(S.turn+1)%S.players.length].energy||0)<=1?.35:.06)){S._rain=true;S.lastSurprise=S.turnNo;S.busy=true;refresh();setTimeout(()=>{S.busy=false;underRainbow(()=>nextTurn())},300);return}
   if(S)S._rain=false;
-  if(S&&!S.over&&!S.dragonSaid&&!S.players.every(q=>q.done)&&(S.turnNo>=8&&(Math.random()<.18||S.players.some(q=>q.pos>=22)))){S.dragonSaid=true;S.lastSurprise=S.turnNo;S.busy=true;refresh();setTimeout(()=>{S.busy=false;dragonSays(()=>nextTurn())},300);return}
+  if(window.KIDS_DRAGON&&S&&!S.over&&!S.dragonSaid&&!S.players.every(q=>q.done)&&(S.turnNo>=8&&(Math.random()<.18||S.players.some(q=>q.pos>=22)))){S.dragonSaid=true;S.lastSurprise=S.turnNo;S.busy=true;refresh();setTimeout(()=>{S.busy=false;dragonSays(()=>nextTurn())},300);return}
   if(S.players.every(q=>q.done)){S.over=true;S.rolled=0;refresh();setTimeout(finale,500);return}
   S.rolled=0;S.helpedThisTurn={};S._secretRoll=0;{const fl=S.flowNext===S.turn&&!cur().done;S.flowNext=null;if(fl){log("🌊 "+cur().name+" rolls again – in the flow.");setTimeout(()=>toast("🌊 Flow-ON – roll again!"),300)}else S.turn=(S.turn+1)%S.players.length}{const n=cur();if(n.heartRest>0)n.heartRest--}
   if((S.moonLeft||0)>0){S.moonLeft--;if(!S.moonLeft){document.body.classList.remove("moon");log("🌕 The full moon night ends.")}}
