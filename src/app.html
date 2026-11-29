@@ -323,6 +323,12 @@ body.moon #board{background:radial-gradient(circle at 70% 20%,#3a4a8a,#0e1638 70
 @keyframes h2tw{0%,100%{opacity:.18}50%{opacity:.95}}
 .h2board{position:relative;width:min(62vw,340px);aspect-ratio:1;margin:2px auto 12px;border-radius:50%;background:radial-gradient(circle,#fff8e0 0%,#fdf2d0 58%,rgba(253,242,208,0) 72%);}
 .h2board svg{position:relative;width:100%;height:100%;display:block}
+.h2rays{position:absolute;inset:-30%;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,214,102,.55) 0deg 4deg,rgba(255,214,102,0) 7deg 15deg);
+  -webkit-mask:radial-gradient(circle,transparent 30%,#000 42%,rgba(0,0,0,.5) 58%,transparent 72%);mask:radial-gradient(circle,transparent 30%,#000 42%,rgba(0,0,0,.5) 58%,transparent 72%);
+  animation:h2spin 60s linear infinite;filter:blur(.6px)}
+.h2rays2{inset:-22%;background:repeating-conic-gradient(from 7deg,rgba(255,240,190,.45) 0deg 2deg,rgba(255,240,190,0) 4deg 24deg);animation-duration:38s}
+@keyframes h2spin{to{transform:rotate(360deg)}}
 .h2glow{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,rgba(255,220,120,.55) 0%,rgba(242,207,107,.18) 45%,transparent 70%);animation:h2pulse 6s ease-in-out infinite;pointer-events:none}
 @keyframes h2pulse{0%,100%{opacity:.6;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
 .hero2 .h2game{position:relative;font-family:var(--serif);font-style:italic;font-size:.98rem;color:#e9d9a8;margin-bottom:2px}
@@ -340,7 +346,7 @@ html.light .hero2 #hymn,.hero2 #hymn{color:#f6d77e!important}
 .h2ghost{background:transparent!important;color:#fbf3dc!important;border:1.5px solid #f2cf6b99!important}
 .h2promise{position:relative;margin:14px 0 0;font-size:.98rem;line-height:1.5;color:#e9dfc4}
 .hero{grid-template-columns:1fr!important;padding:0 8px}
-@media (prefers-reduced-motion:reduce){.h2sky span,.h2glow{animation:none}}
+@media (prefers-reduced-motion:reduce){.h2sky span,.h2glow,.h2rays{animation:none}}
 
 
 .chest-closed{animation:chestwob 2.4s ease-in-out infinite;transform-origin:50% 80%}
@@ -460,7 +466,7 @@ body.music-on .wrap{padding-bottom:48px}
 <section class="view on" id="v-home">
   <div class="hero2">
     <div class="h2sky" id="h2sky" aria-hidden="true"></div>
-    <div class="h2board"><div class="h2glow" aria-hidden="true"></div><svg id="thumb" viewBox="0 0 800 800" role="img" aria-label="The labyrinth of the Golden Path with the Golden Heart in its centre"></svg></div>
+    <div class="h2board"><div class="h2rays" aria-hidden="true"></div><div class="h2rays h2rays2" aria-hidden="true"></div><div class="h2glow" aria-hidden="true"></div><svg id="thumb" viewBox="0 0 800 800" role="img" aria-label="The labyrinth of the Golden Path with the Golden Heart in its centre"></svg></div>
     <div class="h2game">G.A.M.E 2020 – God Allows More Experiences</div>
     <h1>The Golden Path</h1>
     <div class="h2sub">A spiritual game like no other.</div>
@@ -479,7 +485,7 @@ body.music-on .wrap{padding-bottom:48px}
       <p>A game of life. Walk the labyrinth together toward the Golden Heart – learn, grow and enjoy the journey. You cannot win by speed – you can walk honestly, pause when needed, and arrive changed.</p>
       <p class="lyrics" style="font-size:1.12rem">Play, be still, ask, listen – and step forward.<br>Repeat.</p>
       <details class="spirit"><summary>✦ The spirit of the game</summary>
-      <p class="lyrics" style="font-size:1.12rem"><b>The Goal: to become a human who lives from their Golden Heart.</b><br>The Labyrinth is lit step by step – like a lamp to your feet and a light to your path – not all at once. <i>A path appears as you walk it.</i></p>
+      <p class="lyrics" style="font-size:1.12rem"><b>The Goal: to live from your Golden Heart.</b><br>The Labyrinth is lit step by step – like a lamp to your feet and a light to your path – not all at once. <i>A path appears as you walk it.</i></p>
       <p><i>Your path is not a finished story – it is a white canvas. You hold the brush. Every day is a new beginning.</i></p>
       <p class="lyrics" style="font-size:1.12rem">The Golden Path is a game of ON(e)ness.<br>Every traveller is unique – one of a kind – and yet we are all one.<br>Step by step we switch ourselves ON and remember our connection and our purpose.<br>No one arrives alone: together we reach the Golden Heart.<br><b>Walk ON – walk as ONE.</b></p>
       <p class="lyrics" style="font-size:1.05rem">The Golden Path is alive everywhere. Every moment can change your path – and every step brings us closer to the Golden Heart, carrying every pearl of wisdom, every memory, insight and lesson we gather.</p>
