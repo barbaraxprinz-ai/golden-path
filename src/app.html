@@ -111,6 +111,7 @@ label.l{font-weight:700;font-size:.82rem;color:var(--muted);display:block;margin
 .tin.rb:after,.in.rb:after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#c0263a,#e2702a,#e8c13a,#2f8f5b,#2bb3b1,#2849a8,#7d4fb3);border-radius:15px 15px 0 0}
 .in.light:before,.tin.light:before{border-color:#9c7a2c55}
 .tin .acts{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:14px}
+.tin .prompt::before{content:"✦ ";font-style:normal;color:var(--ac,#d9b85f)}
 .tin .acts .btn{width:100%}
 .tin .btn.ghost{background:transparent;color:var(--tx);border:1px solid #d9b85f77}
 .tin .btn.opt{background:#ffffff10;color:var(--tx);border:1px solid #d9b85f99;text-align:left;font-weight:600}
@@ -131,7 +132,8 @@ details.more summary{font-family:var(--serif);font-size:1.25rem}
 .vals.big{justify-content:center}
 .songline{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:#f6d77e;margin-top:10px;opacity:.9;line-height:1.35}
 .lyrics{white-space:pre-line;font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.45;color:#fff3cf}
-.reward{font-size:.82rem;color:var(--ac,#d9b85f);margin-top:6px;font-weight:700}
+.reward{font-size:.82rem;color:var(--ac,#d9b85f);margin-top:8px;font-weight:600;opacity:.85}
+.subacts{display:flex;gap:8px;justify-content:center}.subacts .btn{flex:1;min-height:44px;font-size:.95rem;padding:8px 10px}
 /* card library */
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
 .chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font-size:.88rem;font-weight:700;color:#4a3f30}
@@ -167,7 +169,7 @@ details.more summary{font-family:var(--serif);font-size:1.25rem}
   .stat{font-size:.85rem}
   .legend{font-size:.88rem;gap:8px 14px}
   .tin p{font-size:1.1rem}.tin .prompt{font-size:1.28rem}.tin h2{font-size:2.2rem}
-  .tin .deck{font-size:.76rem}.reward{font-size:.92rem}
+  .tin .deck{font-size:.76rem}.reward{font-size:.88rem}
   .mcard .t{font-size:.86rem}.mcard .p{font-size:1rem}.mcard .k{font-size:.62rem}
   .lib{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
   nav.tabs button{font-size:.98rem;padding:9px 13px}
@@ -1641,9 +1643,10 @@ function openCard(o){if(o.sfx!=="none")sfx(o.sfx||"card");if(S&&(S.moonLeft||0)>
   (o.acts||[]).forEach(([lab,fn,cls])=>{const b=document.createElement("button");b.className="btn "+(cls||"gold");b.innerHTML=lab;b.onclick=fn;A.appendChild(b)});
   if(S&&!S.over&&o.dk&&!o.noLast&&cur()){const q=cur(),c=S.lastCard,b=document.createElement("button");b.className="btn ghost small packbtn";
     const inPack=()=>(q.pack||[]).some(x=>x.title===c.title&&x.deck===c.deck);
-    b.innerHTML=inPack()?"🎒 ✓ In your backpack":"🎒 Put it in my backpack";
+    b.innerHTML=inPack()?"🎒 ✓ Packed":"🎒 Backpack";b.title="Put this card in your backpack to share at the end";
     b.onclick=()=>{if(inPack())return;q.pack=q.pack||[];if(q.pack.length>=PACKMAX){toast("Your backpack is full ("+PACKMAX+"). Only the most important pearls fit – open it to make room.");return}
-      q.pack.push({deck:c.deck,title:c.title,text:c.text,prompt:c.prompt,dkc:c.dkc});b.innerHTML="🎒 ✓ In your backpack";chime("pearl");toast("🎒 Packed for later sharing ("+q.pack.length+"/"+PACKMAX+")");save();renderStatus()};A.appendChild(b)}
+      q.pack.push({deck:c.deck,title:c.title,text:c.text,prompt:c.prompt,dkc:c.dkc});b.innerHTML="🎒 ✓ Packed";chime("pearl");toast("🎒 Packed for later sharing ("+q.pack.length+"/"+PACKMAX+")");save();renderStatus()};A.appendChild(b)}
+  {const sm=[...A.querySelectorAll(".packbtn")];A.querySelectorAll(".btn").forEach(x=>{if(/^↻ Another card/.test(x.textContent))sm.unshift(x)});if(sm.length){const row=document.createElement("div");row.className="subacts";sm.forEach(x=>{x.classList.add("small","ghost");x.classList.remove("gold");row.appendChild(x)});A.appendChild(row)}}
   if(o.timer){const tb=$("#tbtn");tb.onclick=()=>{let s=o.timer;tb.disabled=true;clearInterval(timerId);timerId=setInterval(()=>{tb.textContent="… "+(--s)+" s";if(s<=0){clearInterval(timerId);tb.textContent="✓ Time complete";chime("pearl")}},1000)}}
   $("#modal").classList.add("on");$("#modal").scrollTop=0;{const tc=$("#modal .tcard");tc.classList.remove("flipin");void tc.offsetWidth;tc.classList.add("flipin")}
   setTimeout(()=>{const b=A.querySelector("button");if(b)try{b.focus({preventScroll:true})}catch(e){}},60);
@@ -2077,7 +2080,7 @@ function drawDeck(deck){
   if(S&&DK.birds&&["animals","signs"].includes(deck)&&Math.random()<(window.BIRD_P||.3))deck="birds";
   if(S&&DK.flowers&&["colors","gratitude","pearls","love"].includes(deck)&&Math.random()<(window.FLOWER_P||.25))deck="flowers";
   const p=cur();let swapped=false;
-  const show=idx=>{const card=DK[deck].cards[idx];if(DECKVAL[deck])addVal(p,DECKVAL[deck]);const swap=p.arch==="seeker"&&!swapped&&!p.swapUsed?[["Seeker: draw another card (once per game)",()=>{swapped=true;p.swapUsed=true;show(draw(deck))},"ghost"]]:[];
+  const show=idx=>{const card=DK[deck].cards[idx];if(DECKVAL[deck])addVal(p,DECKVAL[deck]);const swap=p.arch==="seeker"&&!swapped&&!p.swapUsed?[["↻ Another card",()=>{swapped=true;p.swapUsed=true;show(draw(deck))},"ghost"]]:[];
     const base={th:deck==="colors"?{col:card.hex}:deck,deck:DK[deck].name,title:esc(card.title),corner:deckSym(deck),dk:deck};
     if(deck==="choice"){openCard({...base,emb:emblem("sym","⇄"),text:esc(card.text),html:songLine("choice"),reward:"◯ a pearl may come for a decision from the heart",
       acts:[["A · "+esc(card.a),done(()=>{maybePearl(p);p.choices.push(card.title+": "+card.a);log(p.name+" chooses: “"+card.a+"”");chime("pearl")}),"opt"],
