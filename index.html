@@ -1947,7 +1947,7 @@ function underRainbow(then){const q=S.players[(S.turn+1)%S.players.length]||cur(
   const arc=`<svg class="emb" viewBox="0 0 120 120" aria-hidden="true">${["#d8323a","#f08a24","#f2c83a","#3fa66a","#3a6ad8","#4b3a9a","#8a5ad8"].map((col,k)=>`<path d="M${14+k*5} 86a${46-k*5} ${46-k*5} 0 0 1 ${92-k*10} 0" fill="none" stroke="${col}" stroke-width="5" opacity="${col===c.color?1:.55}"/>`).join("")}<circle cx="60" cy="86" r="7" fill="${c.color}"/></svg>`;
   openCard({sfx:"none",th:{gem:c.color},deck:"Under the Rainbow · a quick recovery",title:esc(c.title),sub:"for "+esc(q.name),emb:arc,text:esc(c.text),prompt:esc(c.task),reward:"☀ +2 energy · a quick solution",
     acts:[["Done – I feel better 🌈",()=>{q.energy=(q.energy||0)+2;log("🌈 "+q.name+" rests under the rainbow.");closeCard();refresh();then&&then()}]]})}
-const HERO_STYLE=(()=>{try{return new URLSearchParams(location.search).get("hero")||"rays"}catch(e){return "rays"}})();
+const HERO_STYLE=(()=>{try{return new URLSearchParams(location.search).get("hero")||"stars"}catch(e){return "stars"}})();
 let _litT=null;
 function lightPath(){const svg=$("#thumb");if(!svg)return;const ns="http://www.w3.org/2000/svg";
   document.querySelector(".hero2")&&document.querySelector(".hero2").classList.add("stars");
