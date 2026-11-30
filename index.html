@@ -458,6 +458,8 @@ html.light .hero2 #hymn,.hero2 #hymn{color:#f6d77e!important}
 .sb-who:focus-visible{outline:3px solid #2f6fd0}
 .sb-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px #c99a2a}
 .hintmagic{font-family:var(--serif);font-style:italic;font-size:1.08rem;color:#9c6f1f;max-width:34ch;margin:0 auto 10px!important}html:not(.light) .hintmagic{color:#f2cf6b}
+.author{margin:14px 0 8px;padding:16px 16px 14px;border:1.5px solid #d9b85f;border-radius:18px;background:linear-gradient(180deg,#fffaf0,#fdf3dc);text-align:center}.author h4{margin:0 0 8px;font:700 1.35rem var(--serif);color:#9c6f1f}.author p{margin:0 0 8px;line-height:1.5}.author .author-last{font-family:var(--serif);font-style:italic;font-size:1.08rem;color:#7a5a14}.author .btn{min-height:44px;margin-top:4px}
+:root:not(.light) .author{background:linear-gradient(180deg,#14204a,#0f1a40);border-color:#d9b85f88}:root:not(.light) .author h4,:root:not(.light) .author .author-last{color:#f2cf6b}
 .popbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}.popbtns .btn{min-height:44px}
 .h-head .lead{font-size:1.1rem}
 .popov[hidden]{display:none}.popov{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:14px;background:#1b14088a;backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}.popov.on{opacity:1}
@@ -600,7 +602,13 @@ html.light .td-who b{color:#1b1712}
   <div class="panel" id="setupPanel">
     <h3 style="font-size:1.5rem">Choose your journey</h3>
     <div class="setcards" id="setcards" style="margin-top:8px"></div>
-    <div style="text-align:center;margin:12px 0 4px"><button class="btn ghost small" data-go="archPanel" type="button">✦ The 10 Archetypes</button></div>
+    <div class="author">
+      <h4>You are the author of your own story.</h4>
+      <p><b>Choose an archetype:</b> who are you, and which qualities do you want to bring into the game? This game is more real than real.</p>
+      <p>Make it your very own Golden Path – courageously straight to the Golden Heart.</p>
+      <p class="author-last">Choose wisely, take your chance, and change your direction consciously with every step.</p>
+      <button class="btn ghost small" data-go="archPanel" type="button">✦ The 10 Archetypes</button>
+    </div>
     <label class="l">Travellers (1–7 on one device · age 9+) · walk alone or take friends with you</label>
     <div id="prows"></div>
     <div style="margin:8px 0 4px"><button class="btn ghost small" id="addP" type="button">+ Add traveller</button></div>
