@@ -743,6 +743,7 @@ html.light .td-who b{color:#1b1712}
     <ol><li>Roll the dice and walk along the path (fields 1 → 40, then through the Golden Gate into the Heart).</li>
     <li>The field you land on tells you what happens. Read the card aloud, answer, share, decide.</li>
     <li>Receive your reward and pass the dice to the left.</li></ol>
+    <p>🪙 <b>Golden stairs</b> – before some gates, golden coin stacks rise step by step: one, two, three coins – then the gate. Afterwards they gently step down again. Listen: the coins ring higher as you climb.</p>
     <p>✨ <b>Little wonders</b> – now and then a card hides its words in invisible ink, a word slowly transforms, or a tiny hidden sign glows on the card. Collect all seven hidden signs to open the Secret Room. Every gate has its own tone, and every pearl lights a star in your heart constellation.</p>
     <p>👨‍👩‍👧 <b>Family &amp; Togetherness</b> – time, listening, games and laughter. Laughter heals; joy shared is joy doubled.</p>
     <p>🌈 <b>Under the Rainbow</b> – when someone runs low on energy, a rainbow may appear: one of seven quick recoveries, one for each colour. A small act, a quick solution, +2 energy.</p>
@@ -1886,6 +1887,7 @@ function boardFields(X){let h="";const C=LB.center,m=curMap();
     <path transform="translate(${C.x-C.r*.5},${C.y-C.r*.46}) scale(${C.r*1.0/24})" d="${HEART}" fill="url(#${X}rh)" stroke="#e6c463" stroke-width=".7"/>
     <ellipse cx="${C.x-C.r*.2}" cy="${C.y-C.r*.18}" rx="${C.r*.1}" ry="${C.r*.06}" fill="#fff" opacity=".55" transform="rotate(-30 ${C.x-C.r*.2} ${C.y-C.r*.18})"/></g>`;
   if(X==="b")h+=entranceGate(X);
+  h+=coinStairsBoard();
   return h}
 function tokenXY(p){const C=LB.center,E=LB.entrance;if(p.pos<=0&&!p.half)return E;if(p.pos>N)return {x:C.x,y:C.y};if(p.half)return babyPoints()[p.pos]||E;return LB.fields[p.pos-1]}
 function boardTokens(X){let h="";const C=LB.center,E=LB.entrance;
@@ -2108,6 +2110,14 @@ function addInk(t){if(!S||S.over||Math.random()>(window.INK_P||.1))return;const 
 const GATENOTES=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760,2093,1396.91,1975.53];
 function gateTone(i){try{if(!SFX_ON||!$("#mChimes").checked)return;const f=GATENOTES[i%GATENOTES.length];tone(f,0,1.6,"sine",.08);tone(f*1.5,.12,1.2,"sine",.03)}catch(e){}}
 function gateMelody(){const seq=(S.gateSeq||[]);if(!seq.length)return;try{if(!SFX_ON||!$("#mChimes").checked)return;seq.slice(0,13).forEach((i,k)=>tone(GATENOTES[i%GATENOTES.length],1.2+k*.32,1,"sine",.06))}catch(e){}}
+const STAIRS_MAP={7:[1,1],8:[2,1],9:[3,1],11:[2,-1],12:[1,-1],17:[1,1],18:[2,1],19:[3,1],21:[2,-1],22:[1,-1],27:[1,1],28:[2,1],29:[3,1],31:[2,-1],32:[1,-1]};
+function coinStairsBoard(){let h="";const C=LB.center;for(const k in STAIRS_MAP){const f=LB.fields[k-1];if(!f)continue;const n=STAIRS_MAP[k][0];
+  const a=Math.atan2(f.y-C.y,f.x-C.x),ox=f.x+Math.cos(a)*22,oy=f.y+Math.sin(a)*22-4;
+  h+=`<g class="bstair" aria-hidden="true">`;for(let i=0;i<n;i++){const y=oy+8-i*5.6;h+=`<ellipse cx="${ox}" cy="${y+2.2}" rx="10" ry="3.6" fill="#8a6418"/><rect x="${ox-10}" y="${y-2.2}" width="20" height="4.4" fill="#c9952e"/><ellipse cx="${ox}" cy="${y-2.2}" rx="10" ry="3.6" fill="#f6d77e" stroke="#fff3c4" stroke-width=".7"/>`}
+  h+=`</g>`}return h}
+function stairStep(pos){const st=STAIRS_MAP[pos];if(!st||!S)return;const [n,dir]=st;
+  try{if(SFX_ON&&$("#mChimes").checked){const base=dir>0?[659.25,783.99,987.77]:[987.77,783.99,659.25];for(let i=0;i<n;i++)tone(dir>0?base[i]:base[3-n+i],.05+i*.09,.45,"sine",.06);noise(.05,.05,.03,4200,5)}}catch(e){}
+  if(n===3&&dir>0){S.bonus=(S.bonus||0)+1;const p=cur();if(p)log("🪙 "+p.name+" climbs the golden stairs to the gate (+1 light).")}}
 const PACKMAX=5;
 function showPack(){const q=cur();if(!q)return;const pk=q.pack||[];
   const list=pk.length?pk.map((x,i)=>`<div class="packitem" style="--pc:${x.dkc||"#d9b85f"}"><div><span class="pk-deck">${esc(String(x.deck||"").replace(/<[^>]*>/g,""))}</span><b>${String(x.title).replace(/<[^>]*>/g,"")}</b><span class="pk-text">${String(x.text).replace(/<(?!\/?(i|b|br)\b)[^>]*>/g,"")}</span></div><button class="btn ghost small" onclick="unpack(${i})" aria-label="Take it out of the backpack">Take out</button></div>`).join(""):`<p style="font-style:italic">Your backpack is still empty. When a card touches your heart, tap “🎒 Put it in my backpack”.</p>`;
@@ -2275,7 +2285,7 @@ function walk(v){const p=cur();
   if(typeof v==="number"&&v>0&&!S._obst&&DK.obstacles&&(S.turnNo||0)>=3&&(S.turnNo||0)-(S.lastObst==null?-99:S.lastObst)>=4&&Math.random()<0.13){S.busy=true;showObstacle(v);return}if(typeof v==="number"&&v>0&&D3.numbers2){const nw=D3.numbers2.find(x=>x.n===v);if(nw)toast("✦ "+v+" · "+nw.planet+" – "+nw.keywords)}if(p.double&&typeof v==="number"&&v>0){p.double=false;v*=2;toast("✦ Your wings double this roll: "+v+" fields!")}let left=v;S.trail={from:p.pos,to:p.pos,color:p.color,who:S.turn};
   const t=setInterval(()=>{if(left<=0||p.pos>N){clearInterval(t);S.busy=false;land();return}
     if(S.baby&&!p.half&&p.pos<N){p.half=true}else{p.half=false;p.pos++}
-    left--;S.trail.to=p.pos;if(p.pos>0&&p.pos<=N){(S.lit=S.lit||{})[p.pos]=1}sfx("step");drawBoard()},S.baby?230:280)}
+    left--;S.trail.to=p.pos;if(p.pos>0&&p.pos<=N){(S.lit=S.lit||{})[p.pos]=1}if(STAIRS_MAP[p.pos])stairStep(p.pos);else sfx("step");drawBoard()},S.baby?230:280)}
 function land(){const p=cur();S._obst=false;
   if(p.partner!=null){const q=S.players[p.partner];p.partner=null;if(q&&!q.done&&typeof S.rolled==="number"&&S.rolled>0){q.pos=Math.min(N,q.pos+S.rolled);log(q.name+" walks along "+S.rolled+" fields.");drawBoard()}}log(p.name+" rolls "+(S.rolled)+" → "+(p.pos>N?"the Golden Gate":p.half?"a baby step after field "+p.pos:"field "+p.pos)+".");
   if(p.pos>N){goldenGate(S.turn);return}if(p.half){babyStep();return}
