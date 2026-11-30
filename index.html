@@ -342,6 +342,7 @@ body.moon #board{background:radial-gradient(circle at 70% 20%,#3a4a8a,#0e1638 70
 .h2board .h2sun{position:absolute;display:block;left:-50%;top:-50%;width:200%;height:200%;pointer-events:none;animation:h2breathe 7s ease-in-out infinite}
 .h2dust circle{animation:h2tw2 4s ease-in-out infinite}.h2shim{animation:h2tw2 5s ease-in-out infinite}
 @keyframes h2breathe{0%,100%{opacity:.75;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}@keyframes h2tw2{0%,100%{opacity:.15}50%{opacity:1}}
+.hero2.stars .h2sun{display:none}.tlit{opacity:0;transition:opacity .9s ease}.tlit.on{opacity:1}.hero2.stars .h2glow{opacity:.55}
 .h2glow{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,rgba(255,220,120,.55) 0%,rgba(242,207,107,.18) 45%,transparent 70%);animation:h2pulse 6s ease-in-out infinite;pointer-events:none}
 @keyframes h2pulse{0%,100%{opacity:.6;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
 .hero2 .h2game{position:relative;font-family:var(--serif);font-style:italic;font-size:.98rem;color:#e9d9a8;margin-bottom:2px}
@@ -1946,6 +1947,18 @@ function underRainbow(then){const q=S.players[(S.turn+1)%S.players.length]||cur(
   const arc=`<svg class="emb" viewBox="0 0 120 120" aria-hidden="true">${["#d8323a","#f08a24","#f2c83a","#3fa66a","#3a6ad8","#4b3a9a","#8a5ad8"].map((col,k)=>`<path d="M${14+k*5} 86a${46-k*5} ${46-k*5} 0 0 1 ${92-k*10} 0" fill="none" stroke="${col}" stroke-width="5" opacity="${col===c.color?1:.55}"/>`).join("")}<circle cx="60" cy="86" r="7" fill="${c.color}"/></svg>`;
   openCard({sfx:"none",th:{gem:c.color},deck:"Under the Rainbow · a quick recovery",title:esc(c.title),sub:"for "+esc(q.name),emb:arc,text:esc(c.text),prompt:esc(c.task),reward:"☀ +2 energy · a quick solution",
     acts:[["Done – I feel better 🌈",()=>{q.energy=(q.energy||0)+2;log("🌈 "+q.name+" rests under the rainbow.");closeCard();refresh();then&&then()}]]})}
+const HERO_STYLE=(()=>{try{return new URLSearchParams(location.search).get("hero")||"rays"}catch(e){return "rays"}})();
+let _litT=null;
+function lightPath(){const svg=$("#thumb");if(!svg)return;const ns="http://www.w3.org/2000/svg";
+  document.querySelector(".hero2")&&document.querySelector(".hero2").classList.add("stars");
+  svg.querySelectorAll(".tlitg").forEach(e=>e.remove());
+  const fs=[...svg.querySelectorAll(".field")].filter(f=>+f.dataset.f>=1&&+f.dataset.f<=40).sort((a,b)=>a.dataset.f-b.dataset.f);
+  const g=document.createElementNS(ns,"g");g.setAttribute("class","tlitg");g.setAttribute("aria-hidden","true");
+  g.innerHTML='<defs><radialGradient id="tlitrg"><stop offset=".35" stop-color="#ffb627" stop-opacity=".95"/><stop offset=".6" stop-color="#ffcf4a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd866" stop-opacity="0"/></radialGradient></defs>';
+  const lits=fs.map(f=>{const b=f.getBBox(),c=document.createElementNS(ns,"circle");c.setAttribute("cx",b.x+b.width/2);c.setAttribute("cy",b.y+b.height/2);c.setAttribute("r",44);c.setAttribute("fill","url(#tlitrg)");c.setAttribute("class","tlit");g.appendChild(c);return c});
+  svg.insertBefore(g,svg.querySelector(".field"));
+  clearInterval(_litT);if(matchMedia("(prefers-reduced-motion: reduce)").matches){lits.forEach(c=>c.classList.add("on"));return}
+  let i=0;_litT=setInterval(()=>{if(i<lits.length){lits[i].classList.add("on");i++}else if(i<lits.length+8){i++}else{lits.forEach(c=>c.classList.remove("on"));i=0}},420)}
 const PACKMAX=5;
 function showPack(){const q=cur();if(!q)return;const pk=q.pack||[];
   const list=pk.length?pk.map((x,i)=>`<div class="packitem" style="--pc:${x.dkc||"#d9b85f"}"><div><span class="pk-deck">${esc(String(x.deck||"").replace(/<[^>]*>/g,""))}</span><b>${String(x.title).replace(/<[^>]*>/g,"")}</b><span class="pk-text">${String(x.text).replace(/<(?!\/?(i|b|br)\b)[^>]*>/g,"")}</span></div><button class="btn ghost small" onclick="unpack(${i})" aria-label="Take it out of the backpack">Take out</button></div>`).join(""):`<p style="font-style:italic">Your backpack is still empty. When a card touches your heart, tap “🎒 Put it in my backpack”.</p>`;
@@ -1968,7 +1981,7 @@ function renderHome(){
   if(!SONG2&&$("#welcomePanel"))$("#welcomePanel").style.display="none";
   if(D2.intro&&!$("#intro2")){const pEl=document.createElement("p");pEl.id="intro2";pEl.className="lyrics";pEl.style.fontSize="1.05rem";pEl.textContent=D2.intro;$("#welcomeText").parentNode.after(pEl)}
   $("#thumb").setAttribute("viewBox",LB.viewBox);
-  const keep=S;S=null;S={setId:setup.setId};$("#thumb").innerHTML=boardSVG(false,"t");S=keep;
+  const keep=S;S=null;S={setId:setup.setId};$("#thumb").innerHTML=boardSVG(false,"t");S=keep;if(HERO_STYLE==="stars")lightPath();
   $("#setcards").innerHTML=SETS.map(s=>{const cnt={};s.map.forEach(c=>cnt[c]=(cnt[c]||0)+1);
     return `<button class="setcard ${s.id===setup.setId?"on":""}" data-s="${s.id}"><div class="caps hint" style="font-size:.62rem">40 fields</div><h4>${s.name}</h4><div class="hint">${s.desc}</div>
     </button>`}).join("");
@@ -2013,7 +2026,7 @@ $("#resumeBtn").onclick=()=>{S=loadS();S.busy=false;go("play")};
 $("#heroCont").onclick=()=>$("#resumeBtn").click();
 document.querySelectorAll(".h2nav [data-go],#setupPanel [data-go]").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.go);if(!t)return;if(t.tagName==="DETAILS")t.open=true;t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
 $("#heroStart").onclick=()=>{const el=$("#setupPanel");el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});setTimeout(()=>{try{$("#startBtn").focus({preventScroll:true})}catch(e){}},500)};
-{const sky=$("#h2sky");if(sky){let r=11;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};let h="";for(let i=0;i<46;i++){const sz=(1+rnd()*2.2).toFixed(1);h+=`<span style="left:${(rnd()*100).toFixed(1)}%;top:${(rnd()*100).toFixed(1)}%;width:${sz}px;height:${sz}px;animation-delay:${(rnd()*6).toFixed(1)}s;animation-duration:${(3+rnd()*4).toFixed(1)}s"></span>`}sky.innerHTML=h}}
+{const sky=$("#h2sky");if(sky){let r=11;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};let h="";for(let i=0;i<(HERO_STYLE==="stars"?130:46);i++){const sz=(1+rnd()*2.2).toFixed(1);h+=`<span style="left:${(rnd()*100).toFixed(1)}%;top:${(rnd()*100).toFixed(1)}%;width:${sz}px;height:${sz}px;animation-delay:${(rnd()*6).toFixed(1)}s;animation-duration:${(3+rnd()*4).toFixed(1)}s"></span>`}sky.innerHTML=h}}
 $("#newGame").onclick=()=>openCard({deck:"New journey",title:"Begin again?",text:"The current journey will end. Your journal will be cleared.",acts:[["Yes, start fresh",()=>{closeCard();try{localStorage.removeItem(KEY)}catch(e){}S=null;go("home")}],["Keep walking",closeCard,"ghost"]]});
 $("#musicQuick").onclick=()=>go("music");
 {const tt=$("#themeTop");if(tt){tt.textContent=LIGHT?"☾":"☀";tt.title=LIGHT?"Midnight & Gold":"Gold & White";tt.setAttribute("aria-label",tt.title);tt.onclick=()=>{try{localStorage.setItem("gp-theme",LIGHT?"dark":"light")}catch(e){};if(location.hash)history.replaceState(null,"",location.pathname);location.reload()}}}
