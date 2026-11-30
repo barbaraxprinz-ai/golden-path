@@ -433,6 +433,15 @@ html.light .hero2 #hymn,.hero2 #hymn{color:#f6d77e!important}
 .sb-who{all:unset;cursor:pointer;display:flex;flex-direction:column;min-width:0;line-height:1.2;border-radius:10px;padding:2px 4px}
 .sb-who:focus-visible{outline:3px solid #2f6fd0}
 .sb-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px #c99a2a}
+.popbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}.popbtns .btn{min-height:44px}
+.h-head .lead{font-size:1.1rem}
+.popov[hidden]{display:none}.popov{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:14px;background:#1b14088a;backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}.popov.on{opacity:1}
+.popbox{position:relative;width:min(520px,100%);max-height:86vh;overflow:auto;background:#fffaf0;border:2px solid #d9b85f;border-radius:22px;padding:22px 20px 18px;box-shadow:0 30px 70px -20px #000;transform:translateY(18px) scale(.97);transition:transform .3s cubic-bezier(.2,1.3,.4,1)}.popov.on .popbox{transform:none}
+:root:not(.light) .popbox{background:#0f1a40}
+.popbox h3{font-size:1.45rem;margin:0 40px 10px 0}.popbody p{margin:0 0 12px;line-height:1.55}
+.popx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid #d9b85f;background:transparent;font-size:1.1rem;cursor:pointer;color:inherit}
+.popclose{display:block;margin:8px auto 0;min-width:140px}
+@media (prefers-reduced-motion:reduce){.popov,.popbox{transition:none}}
 .turndock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%) translateY(140%);z-index:60;display:flex;align-items:center;gap:10px;width:min(460px,calc(100% - 20px));padding:8px 8px 8px 10px;border-radius:999px;background:#fffaf0f7;border:2px solid var(--pc);box-shadow:0 10px 28px -10px #3a2a0a66,0 0 0 4px color-mix(in srgb,var(--pc) 18%,transparent);backdrop-filter:blur(8px);transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
 .turndock.on{transform:translateX(-50%) translateY(0)}
 :root:not(.light) .turndock{background:#0f1a40f5}
@@ -523,12 +532,17 @@ body.music-on .wrap{padding-bottom:48px}
   </div>
   <div class="hero">
     <div>
-    <div class="h-head"><p><b>It's not about winning.</b> It's about gaining wisdom, insights and experiences – and enjoying our soul's expansion and expression. Crises and changes are chances: every feeling can be transformed, and transformation is always possible.</p><p class="lyrics"><b>40 steps to love.</b> Your life is a gift – you may choose, so choose wisely. Stay connected to higher consciousness and to your loved ones, and set the intention to focus on love. Some lessons are just for you: give your best, grow, explore, find peace within, spread your wings and free your Self.</p><p>This board is a <b>map to go home</b>: every step leads you back to the Golden Heart, where you came from.</p><p>The board is a <b>field of possibilities</b> – without fear, without limits. Stay here and now, walk each step consciously, and watch how many doors open.</p></div>
-      <div class="lyrics" style="font-size:1.15rem;margin:2px 0 4px">Switch yourself <b>ON</b> – like a light switch within you. Step by step: on and on and on. <b>Walk the Golden Path – and R.I.S.E.</b></div>
+    <div class="h-head">
       <div class="hjourney">Walk your Golden Path – the heart’s journey.</div>
+      <p class="lead"><b>It’s not about winning.</b> It’s about gaining wisdom, insights and experiences.</p>
+      <p class="lyrics">Play, be still, ask, listen – and step forward.<br>Repeat.</p>
+      <div class="popbtns"><button class="btn ghost small" type="button" data-pop="popWhy">♡ Why this game</button><button class="btn ghost small" type="button" data-pop="popSpirit">✦ The spirit of the game</button></div>
+    </div>
+    <div class="popsrc" id="popWhy" hidden data-title="Why this game"><p><b>It's not about winning.</b> It's about gaining wisdom, insights and experiences – and enjoying our soul's expansion and expression. Crises and changes are chances: every feeling can be transformed, and transformation is always possible.</p><p class="lyrics"><b>40 steps to love.</b> Your life is a gift – you may choose, so choose wisely. Stay connected to higher consciousness and to your loved ones, and set the intention to focus on love. Some lessons are just for you: give your best, grow, explore, find peace within, spread your wings and free your Self.</p><p>This board is a <b>map to go home</b>: every step leads you back to the Golden Heart, where you came from.</p><p>The board is a <b>field of possibilities</b> – without fear, without limits. Stay here and now, walk each step consciously, and watch how many doors open.</p></div>
+    <div class="popsrc" id="popSpirit" hidden data-title="The spirit of the game">      <div class="lyrics" style="font-size:1.15rem;margin:2px 0 4px">Switch yourself <b>ON</b> – like a light switch within you. Step by step: on and on and on. <b>Walk the Golden Path – and R.I.S.E.</b></div>
       <p>A game of life. Walk the labyrinth together toward the Golden Heart – learn, grow and enjoy the journey. You cannot win by speed – you can walk honestly, pause when needed, and arrive changed.</p>
       <p class="lyrics" style="font-size:1.12rem">Play, be still, ask, listen – and step forward.<br>Repeat.</p>
-      <details class="spirit"><summary>✦ The spirit of the game</summary>
+      
       <p class="lyrics" style="font-size:1.12rem"><b>The Goal: to live from your Golden Heart.</b><br>The Labyrinth is lit step by step – like a lamp to your feet and a light to your path – not all at once. <i>A path appears as you walk it.</i></p>
       <p><i>Your path is not a finished story – it is a white canvas. You hold the brush. Every day is a new beginning.</i></p>
       <p class="lyrics" style="font-size:1.12rem">The Golden Path is a game of ON(e)ness.<br>Every traveller is unique – one of a kind – and yet we are all one.<br>Step by step we switch ourselves ON and remember our connection and our purpose.<br>No one arrives alone: together we reach the Golden Heart.<br><b>Walk ON – walk as ONE.</b></p>
@@ -538,7 +552,7 @@ body.music-on .wrap{padding-bottom:48px}
       <p>Remember how to be a spiritual being. With anticipation, dedicate yourself to this unique game of experience – a game for <b>you</b>, for understanding your life's path, with all its lessons and your infinite choices for your next steps.</p>
       <p class="lyrics" style="font-size:1.12rem">The Golden Rays of Light show the way – but every step is yours to choose.</p>
       <p>The Golden Path is meant to be helpful for humanity. It asks three questions:<br><i>What do you love doing?<br>What does the world need?<br>What am I here to do?</i></p>
-      </details>
+</div>
     </div>
   </div>
   <div class="panel" id="setupPanel">
@@ -814,6 +828,7 @@ body.music-on .wrap{padding-bottom:48px}
 </footer>
 </main>
 
+<div class="popov" id="popov" role="dialog" aria-modal="true" aria-labelledby="popTitle" hidden><div class="popbox"><button class="popx" type="button" id="popX" aria-label="Close">✕</button><h3 id="popTitle"></h3><div class="popbody" id="popBody"></div><button class="btn gold popclose" type="button" id="popClose">Close</button></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="cardTitle"><div class="tcard"><div class="tin" id="tin"></div></div></div>
 <div id="musicPill" role="region" aria-label="Music"><span class="mp-name">♪</span><button id="musicPillStop" aria-label="Stop the music">■ Stop</button></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2004,6 +2019,10 @@ function lightPath(){const svg=$("#thumb");if(!svg)return;const ns="http://www.w
   svg.insertBefore(g,svg.querySelector(".field"));
   clearInterval(_litT);if(matchMedia("(prefers-reduced-motion: reduce)").matches){lits.forEach(c=>c.classList.add("on"));return}
   let i=0;_litT=setInterval(()=>{if(i<lits.length){lits[i].classList.add("on");i++}else if(i<lits.length+8){i++}else{lits.forEach(c=>c.classList.remove("on"));i=0}},420)}
+function openPop(id){const src=document.getElementById(id);if(!src)return;const o=$("#popov");$("#popTitle").textContent=src.dataset.title||"";$("#popBody").innerHTML=src.innerHTML;o.hidden=false;requestAnimationFrame(()=>o.classList.add("on"));o._back=document.activeElement;setTimeout(()=>$("#popX").focus(),50)}
+function closePop(){const o=$("#popov");o.classList.remove("on");setTimeout(()=>{o.hidden=true},250);if(o._back)try{o._back.focus()}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pop]");if(b){openPop(b.dataset.pop);return}if(e.target.id==="popov"||e.target.id==="popX"||e.target.id==="popClose")closePop()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#popov").hidden)closePop()});
 const PACKMAX=5;
 function showPack(){const q=cur();if(!q)return;const pk=q.pack||[];
   const list=pk.length?pk.map((x,i)=>`<div class="packitem" style="--pc:${x.dkc||"#d9b85f"}"><div><span class="pk-deck">${esc(String(x.deck||"").replace(/<[^>]*>/g,""))}</span><b>${String(x.title).replace(/<[^>]*>/g,"")}</b><span class="pk-text">${String(x.text).replace(/<(?!\/?(i|b|br)\b)[^>]*>/g,"")}</span></div><button class="btn ghost small" onclick="unpack(${i})" aria-label="Take it out of the backpack">Take out</button></div>`).join(""):`<p style="font-style:italic">Your backpack is still empty. When a card touches your heart, tap “🎒 Put it in my backpack”.</p>`;
