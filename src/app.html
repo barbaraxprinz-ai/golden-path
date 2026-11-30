@@ -21,6 +21,19 @@ button{font:inherit;cursor:pointer}
 .caps{font-family:var(--caps);letter-spacing:.14em;text-transform:uppercase}
 header.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;max-width:1240px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px}
+.hskywrap{display:flex;align-items:center;gap:10px;margin-top:8px}.hskywrap .hint{font-size:.85rem}
+.heartsky{width:92px;flex:none;background:radial-gradient(circle,#1d2f5e,#0a1027);border-radius:14px;padding:4px}.heartsky.big{width:180px;display:block;margin:4px auto 8px}
+.hs-on{fill:#fff6c8;filter:drop-shadow(0 0 1.5px #ffe9a0);animation:hstw 3s ease-in-out infinite}.hs-off{fill:#ffffff33}@keyframes hstw{50%{opacity:.6}}
+.sigil{position:absolute;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:radial-gradient(circle,#fff8dc99,transparent 70%);color:var(--ac,#c9952e);font-size:1.25rem;cursor:pointer;opacity:.5;animation:sigil 3.4s ease-in-out infinite}
+.sigil.got{animation:sigilgot .7s ease forwards}@keyframes sigil{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:.85;transform:scale(1.08)}}@keyframes sigilgot{to{opacity:0;transform:scale(2.4) translateY(-20px)}}
+.morph{position:relative;height:2.2em;margin:8px 0 0;font:italic 600 1.35rem var(--serif);color:var(--ac,#c9952e)}.morph span{position:absolute;left:0;right:0;transition:none}
+.m-a{animation:morphA 6s ease-in-out infinite}.m-b{opacity:0;animation:morphB 6s ease-in-out infinite}
+@keyframes morphA{0%,30%{opacity:1;filter:blur(0)}45%,90%{opacity:0;filter:blur(6px)}100%{opacity:1;filter:blur(0)}}@keyframes morphB{0%,30%{opacity:0;filter:blur(6px)}45%,90%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(6px)}}
+p.ink{filter:blur(7px);user-select:none}p.ink.shown{filter:none;transition:filter 1.4s ease}
+.inkcover{position:absolute;inset:-6px;filter:none;min-height:44px;border:1px dashed var(--ac,#c9952e);border-radius:12px;background:linear-gradient(110deg,#fffaf0cc 20%,#fff3c4f0 40%,#fffaf0cc 60%);background-size:250% 100%;animation:inksh 2.6s linear infinite;color:var(--ac,#c9952e);font:600 .95rem var(--sans,system-ui);cursor:pointer}
+.inkcover.gone{opacity:0;transition:opacity .6s}@keyframes inksh{to{background-position:-250% 0}}
+@media (prefers-reduced-motion:reduce){.sigil,.m-a,.m-b,.inkcover,.hs-on{animation:none}.m-a{opacity:0}.m-b{opacity:1}}
+
 .cst{opacity:0;animation:cstin .45s cubic-bezier(.2,1.5,.4,1) forwards}@keyframes cstin{0%{opacity:0;transform:translateY(-14px)}100%{opacity:1;transform:none}}.cst-star{opacity:0;transform-box:fill-box;transform-origin:center;animation:gsTw 1.8s ease-in-out 2.2s infinite}@media (prefers-reduced-motion:reduce){.cst{animation:none;opacity:1}.cst-star{animation:none;opacity:1}}
 .gemflash{opacity:0;transform-box:fill-box;transform-origin:center;animation:gemfl 5s ease-in-out infinite}@keyframes gemfl{0%,86%,100%{opacity:0;scale:.3}92%{opacity:1;scale:1.2}}@media (prefers-reduced-motion:reduce){.gemflash{animation:none}}
 .bheart{overflow:visible}.bh-glow{animation:bhglow 3s ease-in-out infinite;transform-origin:12px 12px}.bh-heart{animation:bhbeat 3s ease-in-out infinite;transform-origin:12px 13px}
@@ -439,6 +452,7 @@ html.light .hero2 #hymn,.hero2 #hymn{color:#f6d77e!important}
 .sb-who{all:unset;cursor:pointer;display:flex;flex-direction:column;min-width:0;line-height:1.2;border-radius:10px;padding:2px 4px}
 .sb-who:focus-visible{outline:3px solid #2f6fd0}
 .sb-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px #c99a2a}
+.hintmagic{font-family:var(--serif);font-style:italic;font-size:1.08rem;color:#9c6f1f;max-width:34ch;margin:0 auto 10px!important}html:not(.light) .hintmagic{color:#f2cf6b}
 .popbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}.popbtns .btn{min-height:44px}
 .h-head .lead{font-size:1.1rem}
 .popov[hidden]{display:none}.popov{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:14px;background:#1b14088a;backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}.popov.on{opacity:1}
@@ -460,7 +474,7 @@ html.light .hero2 #hymn,.hero2 #hymn{color:#f6d77e!important}
 .td-roll:not(:disabled){animation:tdglow 2.4s ease-in-out infinite}
 @keyframes tdglow{50%{box-shadow:0 0 0 6px #f6dc8a55,0 4px 16px -2px #d9a93c}}
 .turndock.pop .td-av{animation:tdpop .7s cubic-bezier(.2,1.6,.4,1)}@keyframes tdpop{0%{transform:scale(.4) rotate(-20deg)}100%{transform:none}}
-#v-play{padding-bottom:84px}body:has(#modal.on) .turndock,body:has(.modal.on) .turndock{transform:translateX(-50%) translateY(140%)}
+#v-play{padding-bottom:84px}body:has(#modal.on) .turnbanner{display:none}body:has(#modal.on) .turndock,body:has(.modal.on) .turndock{transform:translateX(-50%) translateY(140%)}
 .turnbanner{position:fixed;left:50%;top:38%;z-index:70;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;padding:14px 22px;border-radius:999px;background:#fffaf0;border:2px solid var(--pc);color:var(--pc);font:700 1.3rem var(--serif);white-space:nowrap;box-shadow:0 14px 40px -12px #3a2a0a88}
 .turnbanner span{color:#d9a93c}
 .turnbanner.on{animation:tbanner 1.9s ease forwards}
@@ -558,6 +572,7 @@ html.light .td-who b{color:#1b1712}
       <div class="hjourney">Walk your Golden Path – the heart’s journey.</div>
       <p class="lead"><b>It’s not about winning.</b> It’s about gaining wisdom, insights and experiences.</p>
       <p class="lyrics">Play, be still, ask, listen – and step forward.<br>Repeat.</p>
+      <p class="hintmagic">Calm and clear on the surface – and along the way: magic, riddles, surprises and adventures waiting to be discovered.</p>
       <div class="popbtns"><button class="btn ghost small" type="button" data-pop="popWhy">♡ Why this game</button><button class="btn ghost small" type="button" data-pop="popSpirit">✦ The spirit of the game</button></div>
     </div>
     <div class="popsrc" id="popWhy" hidden data-title="Why this game"><p><b>It's not about winning.</b> It's about gaining wisdom, insights and experiences – and enjoying our soul's expansion and expression. Crises and changes are chances: every feeling can be transformed, and transformation is always possible.</p><p class="lyrics"><b>40 steps to love.</b> Your life is a gift – you may choose, so choose wisely. Stay connected to higher consciousness and to your loved ones, and set the intention to focus on love. Some lessons are just for you: give your best, grow, explore, find peace within, spread your wings and free your Self.</p><p>This board is a <b>map to go home</b>: every step leads you back to the Golden Heart, where you came from.</p><p>The board is a <b>field of possibilities</b> – without fear, without limits. Stay here and now, walk each step consciously, and watch how many doors open.</p><p class="hint" style="font-style:italic">The name G.A.M.E 2020 came to Barbara in 2020: God Allows More Experiences – an invitation to see every experience as part of the path.</p></div>
@@ -629,7 +644,7 @@ html.light .td-who b{color:#1b1712}
       </div>
       <div class="panel">
         <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="font-size:1.3rem">Light of the Golden Heart</h3><b id="lightNum">0</b></div>
-        <div class="lightbar" style="margin-top:6px"><i id="lightBar"></i></div>
+        <div class="lightbar" style="margin-top:6px"><i id="lightBar"></i></div><div id="heartSky" class="hskywrap"></div>
         <div class="hint" style="margin-top:5px">One shared light – everything you learn and give makes it shine. Goal: <b id="goal">80</b></div>
       </div>
       <div class="panel" id="plist"></div>
@@ -715,6 +730,7 @@ html.light .td-who b{color:#1b1712}
     <ol><li>Roll the dice and walk along the path (fields 1 → 40, then through the Golden Gate into the Heart).</li>
     <li>The field you land on tells you what happens. Read the card aloud, answer, share, decide.</li>
     <li>Receive your reward and pass the dice to the left.</li></ol>
+    <p>✨ <b>Little wonders</b> – now and then a card hides its words in invisible ink, a word slowly transforms, or a tiny hidden sign glows on the card. Collect all seven hidden signs to open the Secret Room. Every gate has its own tone, and every pearl lights a star in your heart constellation.</p>
     <p>👨‍👩‍👧 <b>Family &amp; Togetherness</b> – time, listening, games and laughter. Laughter heals; joy shared is joy doubled.</p>
     <p>🌈 <b>Under the Rainbow</b> – when someone runs low on energy, a rainbow may appear: one of seven quick recoveries, one for each colour. A small act, a quick solution, +2 energy.</p>
     <p>🎒 <b>Your backpack</b> – travel light. When a card touches your heart, put it in your backpack. Only five pearls fit, so keep what truly matters. At the end of the path you open your backpacks and share: what you discovered, what you embraced, how you have changed. Discover · Embrace · Share.</p>
@@ -1759,6 +1775,7 @@ function openCard(o){if(o.sfx!=="none")sfx(o.sfx||"card");if(S&&(S.moonLeft||0)>
   {const sm=[...A.querySelectorAll(".packbtn")];A.querySelectorAll(".btn").forEach(x=>{if(/^↻ Another card/.test(x.textContent))sm.unshift(x)});if(sm.length){const row=document.createElement("div");row.className="subacts";sm.forEach(x=>{x.classList.add("small","ghost");x.classList.remove("gold");row.appendChild(x)});A.appendChild(row)}}
   if(o.timer){const tb=$("#tbtn");tb.onclick=()=>{let s=o.timer;tb.disabled=true;clearInterval(timerId);timerId=setInterval(()=>{tb.textContent="… "+(--s)+" s";if(s<=0){clearInterval(timerId);tb.textContent="✓ Time complete";chime("pearl")}},1000)}}
   $("#modal").classList.add("on");$("#modal").scrollTop=0;{const tc=$("#modal .tcard");tc.classList.remove("flipin");void tc.offsetWidth;tc.classList.add("flipin")}
+  if(o.dk&&!o.noLast&&!["wheel","wings2"].includes(o.dk)){addInk(t);addMorph(t);addSigil(t)}
   pageCard(t);
   setTimeout(()=>{const b=A.querySelector("button");if(b)try{b.focus({preventScroll:true})}catch(e){}},60);
 }
@@ -1806,6 +1823,34 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#popov").hidden
 function coinStairs(){let h="";const cols=5;for(let c=0;c<cols;c++)for(let r=0;r<=c;r++){const x=14+c*20,y=96-r*11-c*2,d=((c*(c+1)/2+r)*0.14).toFixed(2);
   h+=`<g class="cst" style="animation-delay:${d}s"><ellipse cx="${x}" cy="${y+4}" rx="9" ry="3.4" fill="#a8782a"/><rect x="${x-9}" y="${y}" width="18" height="4" fill="#c9952e"/><ellipse cx="${x}" cy="${y}" rx="9" ry="3.4" fill="url(#cstg)" stroke="#fff3c4" stroke-width=".5"/></g>`}
   return `<svg class="emb coinstairs" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="cstg" cx="40%" cy="35%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".6" stop-color="#e6bf55"/><stop offset="1" stop-color="#b8862b"/></radialGradient></defs>${h}<path class="cst-star" transform="translate(98 22)" d="M0 -8 Q.6 -.6 8 0 Q.6 .6 0 8 Q-.6 .6 -8 0 Q-.6 -.6 0 -8Z" fill="#fff6c8"/></svg>`}
+const HEARTPTS=[[50.0, 35.0], [50.7, 31.6], [55.2, 23.9], [64.7, 17.8], [77.0, 18.1], [87.5, 25.6], [91.6, 37.6], [87.5, 50.5], [77.0, 62.3], [64.7, 73.0], [55.2, 82.5], [50.7, 89.5], [50.0, 92.2], [49.3, 89.5], [44.8, 82.5], [35.3, 73.0], [23.0, 62.3], [12.5, 50.5], [8.4, 37.6], [12.5, 25.6], [23.0, 18.1], [35.3, 17.8], [44.8, 23.9], [49.3, 31.6]];
+function heartSky(n,big){n=Math.max(0,Math.min(HEARTPTS.length,n|0));let l="",d="";
+  for(let i=0;i<HEARTPTS.length;i++){const [x,y]=HEARTPTS[i],on=i<n;if(i>0&&i<n){const [a,b]=HEARTPTS[i-1];l+=`<line x1="${a}" y1="${b}" x2="${x}" y2="${y}"/>`}d+=`<circle cx="${x}" cy="${y}" r="${on?1.9:1}" class="${on?"hs-on":"hs-off"}" style="animation-delay:${(i*.17).toFixed(2)}s"/>`}
+  if(n>=HEARTPTS.length){const [a,b]=HEARTPTS[n-1],[x,y]=HEARTPTS[0];l+=`<line x1="${a}" y1="${b}" x2="${x}" y2="${y}"/>`}
+  return `<svg class="heartsky${big?" big":""}" viewBox="0 0 100 92" role="img" aria-label="Heart constellation: ${n} of ${HEARTPTS.length} stars lit"><g stroke="#e6bf55" stroke-width=".5" opacity=".7">${l}</g>${d}</svg>`}
+const SIGILS=[["☀","Sun"],["☾","Moon"],["✦","Star"],["♡","Heart"],["◈","Crystal"],["∞","Infinity"],["❀","Flower"]];
+function addSigil(t){if(!S||S.over)return;S.sigils=S.sigils||[];if(S.sigils.length>=SIGILS.length||Math.random()>(window.SIGIL_P||.09))return;
+  const left=SIGILS.filter(g=>!S.sigils.includes(g[0]));const g=left[Math.random()*left.length|0];
+  const b=document.createElement("button");b.type="button";b.className="sigil";b.textContent=g[0];b.setAttribute("aria-label","A hidden sign: "+g[1]+" – tap to collect");
+  b.style.left=(12+Math.random()*70)+"%";b.style.top=(30+Math.random()*40)+"%";
+  b.onclick=e=>{e.stopPropagation();if(S.sigils.includes(g[0]))return;S.sigils.push(g[0]);b.classList.add("got");sfx("sign");toast("✦ Hidden sign found: "+g[1]+" ("+S.sigils.length+" of 7)");save();setTimeout(()=>b.remove(),700);
+    if(S.sigils.length===SIGILS.length)setTimeout(()=>{S._room=true},50)};
+  t.appendChild(b)}
+function secretRoom(then){S.roomDone=true;sfx("door");if(!RM())confetti(80);
+  openCard({sfx:"none",th:"gold",deck:"All seven hidden signs",title:"The Secret Room Opens",emb:`<div aria-hidden="true" style="font-size:1.7rem;letter-spacing:.18em;color:var(--ac,#c9952e);margin:10px 0 6px">${SIGILS.map(g=>g[0]).join("")}</div>`,
+    text:"You found every hidden sign. A door you never noticed swings open – inside, a quiet room full of golden light.",prompt:"Everyone: name one thing you have discovered about yourself on this journey.",reward:"◯ +2 pearls for everyone",
+    acts:[["Step inside ✦",()=>{S.players.forEach(q=>q.pearls+=2);log("✦ The Secret Room opened – everyone +2 pearls.");closeCard();refresh();then&&then()}]]})}
+const MORPHS=[["fear","faith"],["stuck","step"],["alone","all one"],["worry","wonder"],["heavy","heart"],["doubt","dawn"],["chaos","chance"],["lost","love"],["no where","now here"],["impossible","I'm possible"]];
+function addMorph(t){if(!S||S.over||Math.random()>(window.MORPH_P||.08))return;const [a,b]=MORPHS[Math.random()*MORPHS.length|0];
+  const d=document.createElement("div");d.className="morph";d.setAttribute("aria-label",a+" becomes "+b);d.innerHTML=`<span class="m-a" aria-hidden="true">${a}</span><span class="m-b" aria-hidden="true">${b}</span>`;
+  const ac=t.querySelector(".acts");t.insertBefore(d,ac)}
+function addInk(t){if(!S||S.over||Math.random()>(window.INK_P||.1))return;const p=t.querySelector(":scope > p");if(!p)return;
+  p.classList.add("ink");const c=document.createElement("button");c.type="button";c.className="inkcover";c.innerHTML="✦ Invisible ink – wipe or tap to reveal";
+  const go=()=>{c.classList.add("gone");p.classList.add("shown");sfx("sign");setTimeout(()=>c.remove(),600)};c.onclick=go;c.addEventListener("pointermove",e=>{if(e.pressure>0||e.pointerType==="touch")go()},{passive:true});
+  const w=document.createElement("div");w.style.position="relative";p.before(w);w.appendChild(p);w.appendChild(c)}
+const GATENOTES=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760,2093,1396.91,1975.53];
+function gateTone(i){try{if(!SFX_ON||!$("#mChimes").checked)return;const f=GATENOTES[i%GATENOTES.length];tone(f,0,1.6,"sine",.08);tone(f*1.5,.12,1.2,"sine",.03)}catch(e){}}
+function gateMelody(){const seq=(S.gateSeq||[]);if(!seq.length)return;try{if(!SFX_ON||!$("#mChimes").checked)return;seq.slice(0,13).forEach((i,k)=>tone(GATENOTES[i%GATENOTES.length],1.2+k*.32,1,"sine",.06))}catch(e){}}
 const PACKMAX=5;
 function showPack(){const q=cur();if(!q)return;const pk=q.pack||[];
   const list=pk.length?pk.map((x,i)=>`<div class="packitem" style="--pc:${x.dkc||"#d9b85f"}"><div><span class="pk-deck">${esc(String(x.deck||"").replace(/<[^>]*>/g,""))}</span><b>${String(x.title).replace(/<[^>]*>/g,"")}</b><span class="pk-text">${String(x.text).replace(/<(?!\/?(i|b|br)\b)[^>]*>/g,"")}</span></div><button class="btn ghost small" onclick="unpack(${i})" aria-label="Take it out of the backpack">Take out</button></div>`).join(""):`<p style="font-style:italic">Your backpack is still empty. When a card touches your heart, tap “🎒 Put it in my backpack”.</p>`;
@@ -1816,7 +1861,7 @@ function closeCard(){clearInterval(timerId);$("#modal").classList.remove("on")}
 function fieldInfo(pos){
   if(pos>N){const g=D.goldenGate;openCard({th:"gold",deck:"Gate 13",title:g.title,sub:"Before the Golden Heart",emb:emblem("heart"),text:g.line,prompt:g.question,acts:[["Close",closeCard]]});return}
   const c=curMap()[pos-1];
-  if(c==="G"){const i=GATE_POS.indexOf(pos),g=D.gates[i];openCard({th:{gem:g.color},deck:"Field "+pos+" · Gate "+(i+1),title:g.gem+" Gate",sub:g.quality,emb:emblem("gate",g.color),text:g.line,acts:[["Close",closeCard]]});return}
+  if(c==="G"){const i=GATE_POS.indexOf(pos),g=D.gates[i];if(S){S.gateSeq=S.gateSeq||[];if(!S.gateSeq.includes(i))S.gateSeq.push(i)}gateTone(i);openCard({sfx:"none",th:{gem:g.color},deck:"Field "+pos+" · Gate "+(i+1),title:g.gem+" Gate",sub:g.quality,emb:emblem("gate",g.color),text:g.line,acts:[["Close",closeCard]]});return}
   DOTCTX=pos;openCard({th:T[c].deck||"choice",deck:"Field "+pos,title:T[c].name,emb:emblem("sym",T[c].sym),text:DESC[c],acts:[["Close",closeCard]]});DOTCTX=null;
 }
 
@@ -1933,7 +1978,7 @@ function renderPlay(){
     <div style="position:relative;flex:none"><div style="width:46px;height:46px;border-radius:50%;background:#0b1433;border:2px solid ${q.color};overflow:hidden">${archSVG(q.arch,46)}</div></div><div style="flex:1;min-width:0"><b>${esc(q.name)}</b> <span class="meta">· ${ELICON[q.el]||""}${signOf(q)?" "+signOf(q)[2]:""} ${esc(arch(q).name)}</span>
     <div class="meta" style="font-style:italic">${esc(STAGES[stage(q)])}${q.intention?" · intention: “"+esc(q.intention)+"”":""}</div><div class="meta">${q.done?"★ ♥ in the Golden Heart":q.pos?"field "+q.pos:"entrance"}${(q.journeys||[]).length?" · "+q.journeys.map(x=>x.split(" ")[0]).join(""):""}${q.animals.length?" · "+q.animals.map(esc).join(", "):""}</div>
     <div class="vals">${values(q).map(v=>`<span>${esc(v)}</span>`).join("")}</div><div class="badges">${(q.palette||[]).length?`<span class="stat" title="Your colours">🎨 ${q.palette.map(n=>`<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${(PAINTS.find(x=>x[0]===n)||[])[1]}"></span>`).join(" ")}</span>`:""}${battery(q)}<span class="stat">◯ ${q.pearls}</span><span class="stat">✧ ${values(q).length}/${ALLVALUES.length} values</span><span class="stat">✦ ${q.tokens}</span>${q.gems.map(g=>`<span class="gem" title="${esc(D.gates[g].gem)}" style="background:${D.gates[g].color}"></span>`).join("")}</div></div></div>`).join("");
-  const L=light(),goal=Math.max(60,S.players.length*30);$("#goal").textContent=goal;$("#lightNum").textContent=L;$("#lightBar").style.width=Math.min(100,L/goal*100)+"%";
+  const L=light(),goal=Math.max(60,S.players.length*30);$("#goal").textContent=goal;$("#lightNum").textContent=L;$("#lightBar").style.width=Math.min(100,L/goal*100)+"%";{const hs=$("#heartSky");if(hs){const n=Math.round(Math.min(1,S.players.reduce((a,q)=>a+q.pearls,0)/Math.max(8,S.players.length*6))*HEARTPTS.length);if(hs._n!==n){hs._n=n;hs.innerHTML=heartSky(n)+`<div class="hint">Every pearl lights a star – together you draw a heart in the sky.</div>`}}}
   $("#log").innerHTML=S.log.map(t=>`<div>${esc(t)}</div>`).join("");
   $("#legend").innerHTML=Object.entries(T).map(([k,t])=>`<span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="${k==="G"?"#7d4fb3":k==="S"?"#d9b85f":k==="Q"?"#c98a2e":k==="E"?"#6ad08a":k==="N"?"#e6c463":k==="O"?"#fff1b0":k==="V"?"#7fc8f0":k==="X"?"#8fd0a8":k==="D"?"#1f4a8a":k==="T"?"#d98a5a":k==="^"?"#f6d77e":k==="~"?"#9a6ae0":k==="!"?"#ffb84a":k==="c"?"#e8c13a":k==="h"?"#7ab8d8":k==="o"?"#f2c83a":k==="w"?"#a8d4e8":k==="k"?"#4aa0c8":k==="g"?"#c8a8e8":k==="t"?"#d8a050":k==="r"?"#8ab890":k==="l"?"#e88aa8":k==="n"?"#d9a520":k==="b"?"#b89ae0":k==="e"?"#d0a040":k==="a"?"#e0a020":k==="j"?"#8a7a5a":k==="z"?"#2ac0d8":k==="u"?"#e02aa0":k==="v"?"#9ad0e8":k==="s"?"#ffc83a":k==="y"?"#e0b070":k==="x"?"#b880d0":"#15120e"}" stroke="${k==="P"||k==="G"||k==="S"?"none":ringCol(k)}" stroke-width="2.6"/></svg>${t.name}</span>`).join("");
 }
@@ -2571,6 +2616,7 @@ function pick(title,idxs,cb){
   openCard({deck:"Choose",title:esc(title),emb:emblem("heart"),acts:idxs.map(i=>[`<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${S.players[i].color};margin-right:8px"></span>`+esc(S.players[i].name),()=>{closeCard();cb(i)},"opt"]).concat([["Cancel",closeCard,"ghost"]])});
 }
 function nextTurn(){DOTCTX=null;if(S)S._chamber=null;
+  if(S&&S._room&&!S.roomDone&&!S.over){S._room=false;S.busy=true;refresh();setTimeout(()=>{S.busy=false;secretRoom(()=>nextTurn())},300);return}
   S.turnNo=(S.turnNo||0)+1;const calm=S.turnNo-(S.lastSurprise||-9)<4;
   if(S&&!S.over&&!calm&&!S._sign&&DK.signs&&!cur().done&&!S.players.every(q=>q.done)&&Math.random()<0.25){S._sign=true;S.lastSurprise=S.turnNo;S.rolled=0;S.busy=true;refresh();chime("gate");setTimeout(()=>{S.busy=false;(DK.chests&&Math.random()<.35)?openChest(DK.chests.cards[draw("chests")]):(DK.funny&&Math.random()<.3)?drawDeck("funny"):(DK.helping&&Math.random()<.4)?drawDeck("helping"):(DK.elevator&&Math.random()<.25)?drawDeck("elevator"):(D3.fiveElements&&Math.random()<.2)?fiveElementCard():showSign()},350);return}
   if(S)S._sign=false;
@@ -2664,10 +2710,10 @@ function askIntention(i){if(!S||i>=S.players.length)return;const q=S.players[i];
     prompt:(()=>{const x=signOf(q),e=ELNATURE[q.el];return (x?`<b>${x[2]} ${x[1]}</b> · `:"")+(e?`${ELICON[q.el]} Element ${q.el[0].toUpperCase()+q.el.slice(1)}: ${e[0]}. Your stones: ${e[1]}.<br><br>`:"")})()+"You are the master of your life – and there is also a plan you may fulfil."+(q.lessons?"<br><br>◯ Three golden pearls – lessons meant only for you – wait on fields "+q.lessons.join(", ")+".":""),
     acts:[["This is my intention ✦",()=>{const t=(($("#intTxt")||{}).value||"").trim()||(($("#intSel")||{}).value||"");q.intention=t;if(t)addVal(q,"Initiation");if(t)log(q.name+" sets the intention: “"+t+"”.");closeCard();save();renderPlay();setTimeout(()=>askIntention(i+1),220)}],
       ["Walk without words",()=>{closeCard();setTimeout(()=>askIntention(i+1),220)},"ghost"]]})}
-function finale(){setTimeout(()=>confetti(140),400);
+function finale(){setTimeout(()=>confetti(140),400);setTimeout(gateMelody,600);
   const L=light();chime("heart");playTheme();
   const together=[...new Set(S.players.flatMap(values))];
-  const sky=goldenBoxHTML()+earthLights()+`<div style="margin:6px 0 2px;font-family:var(--caps);letter-spacing:.14em;font-size:.75rem;color:var(--ac)">Your sky of light</div><svg viewBox="${LB.viewBox}" style="width:100%;max-width:300px;display:block;margin:4px auto;border-radius:50%;background:#070c22">${(drawBoard(),$("#board").innerHTML)}</svg><div style="font-size:.9rem;font-style:italic;margin-bottom:6px">Every lit field is a star you walked together – the path became a constellation.</div>`;
+  const sky=goldenBoxHTML()+earthLights()+`<div style="margin:6px 0 2px;font-family:var(--caps);letter-spacing:.14em;font-size:.75rem;color:var(--ac)">Your heart in the sky</div>`+heartSky(HEARTPTS.length,true)+`<div style="margin:6px 0 2px;font-family:var(--caps);letter-spacing:.14em;font-size:.75rem;color:var(--ac)">Your sky of light</div><svg viewBox="${LB.viewBox}" style="width:100%;max-width:300px;display:block;margin:4px auto;border-radius:50%;background:#070c22">${(drawBoard(),$("#board").innerHTML)}</svg><div style="font-size:.9rem;font-style:italic;margin-bottom:6px">Every lit field is a star you walked together – the path became a constellation.</div>`;
   const html=sky+`<div style="margin:8px 0 4px;font-family:var(--caps);letter-spacing:.14em;font-size:.75rem;color:var(--ac)">Values reached together</div><div class="vals big">${ALLVALUES.map(v=>`<span class="${together.includes(v)?"":"off"}">${esc(v)}</span>`).join("")}</div>`+S.players.map(q=>`<div style="text-align:left;margin:8px 0;padding:10px;border:1px solid #d9b85f55;border-radius:12px">
     <b style="color:var(--tx,#fff6dc)">${esc(q.name)}</b> <span style="font-style:italic;font-size:.85rem">· ★ Morning Star · ${esc(STAGES[5])}</span>${q.intention?`<div style="font-size:.9rem;margin:2px 0">Intention: “${esc(q.intention)}”</div>`:""} <span style="color:#d9b85f;font-size:.85rem">· ${q.pearls} pearls · ${q.gems.length} gems · ${q.keys.length} key${q.keys.length===1?"":"s"} · ${q.tokens} token${q.tokens===1?"":"s"}</span>
     <div class="vals">${values(q).map(v=>`<span>${esc(v)}</span>`).join("")}</div>${(q.journeys||[]).length?`<div style="font-size:.82rem;color:#cdbb92">Journeys: ${q.journeys.map(esc).join(", ")}</div>`:""}${(q.crystals||[]).length?`<div style="font-size:.82rem">Crystals: ${q.crystals.map(esc).join(", ")}</div>`:""}${q.animals.length?`<div style="font-size:.82rem;color:#cdbb92">Companions: ${q.animals.map(esc).join(", ")}</div>`:""}
