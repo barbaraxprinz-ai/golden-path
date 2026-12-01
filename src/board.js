@@ -222,6 +222,7 @@
       viewBox: '0 0 800 800',
       wallsD: walls.map(function (w) { return w.d; }).join(' '),
       pathD: path.d,
+      pathPts: path.pts,   // dense samples (every ~2.5 units) of the same path, for fast JS measuring
       fields: fields,
       entrance: { x: f1(ent[0]), y: f1(ent[1]) },
       center: { x: CX, y: CY, r: RC - 10 },
