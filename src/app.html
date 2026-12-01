@@ -607,6 +607,7 @@ html.light .td-who b{color:#1b1712}
       <p class="lyrics" style="font-size:1.05rem">Before enlightenment, cope with everyday life – and afterwards, too. There is always something to learn and to experience, and so you gain pearls of wisdom. Go with it, without resistance. Be courageous and take one step at a time – even baby steps take you forward. Life is like waves, with ups and downs. The labyrinth, an ancient symbol, keeps you on your path and shows the way to the centre of your heart: to unconditional love, pure trust and joy. Walk with your partner, your children, your friends and family, and with loved ones beyond the veil, spirit animals and angels. Free your Self, follow your inner voice and find your Golden Heart. Day by day, play – or start anew.<br><span style="font-size:.9rem">– Barbara</span></p>
       <p>Remember how to be a spiritual being. With anticipation, dedicate yourself to this unique game of experience – a game for <b>you</b>, for understanding your life's path, with all its lessons and your infinite choices for your next steps.</p>
       <p class="lyrics" style="font-size:1.12rem">The Golden Rays of Light show the way – but every step is yours to choose.</p>
+      <p class="lyrics" style="font-size:1.12rem">A baby step or a giant leap – the size of your step does not matter. Every step counts.</p>
       <p>The Golden Path is meant to be helpful for humanity. It asks three questions:<br><i>What do you love doing?<br>What does the world need?<br>What am I here to do?</i></p>
 </div>
     </div>
@@ -797,7 +798,7 @@ html.light .td-who b{color:#1b1712}
     <h3>Director's Chair</h3>
     <p>You are the producer, director, author and actor in this film – the game of your lifelong journey. Whatever happens, you are co-creating together. Make the best out of every scene. Who do you want to be? What do you want to bring out into the world?</p>
     <h3>Baby steps</h3>
-    <p>Choose “40 fields + 40 baby steps” for a gentler journey of 80 steps. Between the big fields lie little golden dots: a breath, a smile, a sip of water. Small steps count too – each one recharges your energy.</p>
+    <p>Choose “40 fields + 40 baby steps” for a gentler journey of 80 steps. Between the big fields lie little golden dots: a breath, a smile, a sip of water. A baby step or a giant leap – the size does not matter, every step counts. Each little step recharges your energy.</p>
     <h3>Stepping Stones</h3>
     <p>Sometimes the sunshine on the water hides the next stone. When you pause and look from another angle, new paths appear – left, ahead, right. It is encouraging to stop, pause and move forward in a new direction. Everything is possible.</p>
     <h3>A lamp to my feet – the path lit step by step</h3>
@@ -1580,7 +1581,7 @@ function babyPoints(){if(BABY)return BABY;const M=pathMeasure();BABY=[];
   for(let k=0;k<N;k++){const sAt=k===0?M.s1/2:M.s1+(k-.5)*M.step;const q=M.el.getPointAtLength(sAt);BABY.push({x:q.x,y:q.y})}return BABY}
 function babyInfo(i){openCard({th:"gold",deck:"Baby step "+i,title:"A tiny step",emb:emblem("sym","·"),text:"Between the big fields lie little baby steps: a breath, a smile, a tiny pause. Small steps count too.",acts:[["Close",closeCard]]})}
 function babyStep(){const p=cur();const list=D3.babysteps||["Breathe."];const t=list[Math.random()*list.length|0];energy(p,1);sfx("step");
-  openCard({sfx:"none",th:"gold",deck:"Baby step",title:esc(t),emb:emblem("sym","·"),text:"Small steps count too.",reward:"+1 energy",acts:[["Step taken ✦",()=>{closeCard();log(p.name+" takes a baby step: "+t);nextTurn()}]]})}
+  openCard({sfx:"none",th:"gold",deck:"Baby step",title:esc(t),emb:emblem("sym","·"),text:"A baby step or a giant leap – every step counts.",reward:"+1 energy",acts:[["Step taken ✦",()=>{closeCard();log(p.name+" takes a baby step: "+t);nextTurn()}]]})}
 function pathBetween(a,b){const M=pathMeasure();const S_=q=>q<=0?0:q>N?M.Ltot:M.s1+(q-1)*M.step;
   const sa=S_(a),sb=S_(b),pts=[];const n=Math.max(2,Math.ceil((sb-sa)/8));for(let i=0;i<=n;i++){const q=M.el.getPointAtLength(sa+(sb-sa)*i/n);pts.push({x:q.x,y:q.y})}return pts}
 function boardSVG(withTokens,X){X=X||"b";
