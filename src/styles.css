@@ -4354,3 +4354,4 @@ html:not(.light) .learnSw {
 }
 .h2onway{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:#a0700a;text-align:center;margin:2px 0 6px}
 html:not(.light) .h2onway{color:#f2d58a}
+.sb-batt{display:inline-flex;align-items:center;gap:3px}.sb-batt .batt{vertical-align:-1px}

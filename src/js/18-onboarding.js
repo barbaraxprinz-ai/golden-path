@@ -20,7 +20,7 @@ const LESSONS = [
   {
     icon: "☀",
     title: "Your energy and the shared light",
-    html: `<p>Look at the bar at the top of the board:</p><p><b>☀ Energy</b> is your battery. You gain it on baby steps, at power places and when others help you – and you can give it away to help.</p><p><b>◯ Pearls</b> are the wisdom you collect.</p><p><b>✦ The light bar</b> belongs to everyone: every kind act makes it grow – together you fill it.</p><p class="hint">🎒 Your backpack keeps up to 5 cards to share at the end.</p>`,
+    html: `<p>Look at the bar at the top of the board:</p><p><b>🔋 Energy</b> is your battery. Worry, rushing or the fog can drain it. Baby steps, power places, a hug or a song recharge it – and you can give energy away to help.</p><p><b>◯ Pearls</b> are the wisdom you collect.</p><p><b>✦ The light bar</b> belongs to everyone: every kind act makes it grow – together you fill it.</p><p class="hint">🎒 Your backpack keeps up to 5 cards to share at the end.</p>`,
   },
   {
     icon: "♡",

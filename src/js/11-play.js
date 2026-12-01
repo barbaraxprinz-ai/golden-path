@@ -309,7 +309,7 @@ function renderStatus() {
   const now = { e: p.energy || 0, pe: p.pearls || 0 };
   const prev = _sbPrev && _sbPrev.key === key ? _sbPrev : null;
   _sbPrev = { key, ...now };
-  el.innerHTML = `<button class="sb-who" onclick="whereAmI()" aria-label="Show me where ${esc(p.name)} is on the board"><b><span class="sb-dot" style="background:${p.color}"></span>${esc(p.name)} 📍</b><span>${p.done ? "in the Golden Heart" : p.pos ? "field " + Math.floor(p.pos) + " of " + N : "at the entrance"}</span></button><div class="sb-stats"><span title="Energy">${HSUN} ${p.energy || 0}</span><span title="Pearls">◯ ${p.pearls || 0}</span>${(p.magic || []).length ? `<span title="Magic cards">🪄 ${p.magic.length}</span>` : ""}<span class="sb-light" title="Shared light"><i style="width:${Math.min(100, Math.round((L / G) * 100))}%"></i><em>✦ ${L}/${G}</em></span></div><button class="sb-last sb-pack" onclick="showPack()" aria-label="Open my backpack">🎒<small>${(p.pack || []).length}${(p.coins || []).length ? " · 🪙" + p.coins.length : ""}</small></button>${S.lastCard ? `<button class="sb-last" onclick="showLast()" aria-label="Read the last card again">📜</button>` : ""}`;
+  el.innerHTML = `<button class="sb-who" onclick="whereAmI()" aria-label="Show me where ${esc(p.name)} is on the board"><b><span class="sb-dot" style="background:${p.color}"></span>${esc(p.name)} 📍</b><span>${p.done ? "in the Golden Heart" : p.pos ? "field " + Math.floor(p.pos) + " of " + N : "at the entrance"}</span></button><div class="sb-stats"><span class="sb-batt" title="Energy (your battery)">${batterySVG(p.energy == null ? 3 : p.energy)} ${p.energy || 0}</span><span title="Pearls">◯ ${p.pearls || 0}</span>${(p.magic || []).length ? `<span title="Magic cards">🪄 ${p.magic.length}</span>` : ""}<span class="sb-light" title="Shared light"><i style="width:${Math.min(100, Math.round((L / G) * 100))}%"></i><em>✦ ${L}/${G}</em></span></div><button class="sb-last sb-pack" onclick="showPack()" aria-label="Open my backpack">🎒<small>${(p.pack || []).length}${(p.coins || []).length ? " · 🪙" + p.coins.length : ""}</small></button>${S.lastCard ? `<button class="sb-last" onclick="showLast()" aria-label="Read the last card again">📜</button>` : ""}`;
   if (prev) {
     if (now.pe > prev.pe) sbFloat("+" + (now.pe - prev.pe) + " ◯");
     else if (now.e > prev.e) sbFloat("+" + (now.e - prev.e) + " ☀");
@@ -705,6 +705,10 @@ function land() {
   ) {
     S.featherShown = (S.featherShown || 0) + 1;
     featherCard(() => resolve(p.pos));
+    return;
+  }
+  if (!learning() && !p.half && (S.turnNo || 0) > 4 && Math.random() < (window.ENERGY_P || 0.06)) {
+    energyCheck(p, () => resolve(p.pos));
     return;
   }
   if (typeof S.rolled === "number" && S.rolled > 0) {

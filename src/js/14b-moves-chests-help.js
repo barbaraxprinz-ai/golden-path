@@ -412,3 +412,59 @@ function askHelp() {
     ],
   });
 }
+
+/* ===== Smart energy management (Barbara, 1 Dec 2026) =====
+   Occasional "energy check" on landing: energy drainers (−1, with a recharge tip) when the battery is
+   fairly full, the "Smart Energy" choice (+1) when it is low. Knob: window.ENERGY_P */
+const DRAINERS = [
+  ["☁️", "Worry Cloud", "You worried about tomorrow all day. Worry eats energy.", "Come back to now – take one slow breath."],
+  ["🙊", "Yes, But No", "You said yes, but your heart said no.", "A kind “no” protects your light."],
+  ["📱", "Screen Glow", "Hours on the screen – your eyes and your heart are tired.", "Look at the sky for one minute."],
+  ["🏃", "Rush, Rush", "You rushed from one thing to the next.", "Slow down. The simple ON way: just walk."],
+  ["🪨", "Heavy Words", "Someone said unkind words, and you carry them with you.", "Put them down – they are not yours to carry."],
+  ["🌙", "No Rest", "You forgot to rest today.", "Even the sun sets every evening."],
+];
+const CHARGERS = [["🌳", "Nature"], ["🎵", "A song"], ["🤗", "A hug"], ["😴", "Rest"], ["😂", "Laughing"], ["🙏", "A prayer"]];
+function batterySVG(e, big) {
+  const w = big ? 120 : 24, h = big ? 54 : 11, pad = big ? 5 : 1.5, segW = (w - 6 - pad * 2) / EMAX;
+  const col = e <= 1 ? "#e0604a" : e <= 2 ? "#e6b04a" : "#5cc07e";
+  let segs = "";
+  for (let i = 0; i < EMAX; i++)
+    segs += `<rect x="${pad + 0.5 + i * segW + (big ? 1.5 : 0.4)}" y="${pad + 0.5}" width="${segW - (big ? 3 : 0.8)}" height="${h - pad * 2 - 1}" rx="${big ? 3 : 1}" fill="${i < e ? col : "rgba(150,130,90,.18)"}"/>`;
+  return `<svg class="batt" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><rect x=".5" y=".5" width="${w - 6}" height="${h - 1}" rx="${big ? 8 : 2.5}" fill="none" stroke="#b8862a" stroke-width="${big ? 2.5 : 1.2}"/><rect x="${w - 5}" y="${h * 0.3}" width="4.5" height="${h * 0.4}" rx="1.5" fill="#b8862a"/>${segs}</svg>`;
+}
+function energyCheck(p, next) {
+  const e = p.energy == null ? 3 : p.energy;
+  if (e >= 3 && Math.random() < 0.7) {
+    const d = DRAINERS[Math.floor(Math.random() * DRAINERS.length)];
+    energy(p, -1);
+    log("🔋 " + p.name + ": " + d[1] + " (−1 energy).");
+    openCard({
+      th: "gold",
+      deck: "Smart Energy · an energy drainer",
+      title: d[0] + " " + d[1],
+      emb: `<div style="text-align:center">${batterySVG(p.energy, true)}</div>`,
+      text: d[2],
+      prompt: "Recharge tip: " + d[3],
+      reward: "−1 energy · you know now what drains you",
+      acts: [["I take care of my battery ✦", () => { closeCard(); refresh(); next && next(); }, "gold"]],
+    });
+    return;
+  }
+  openCard({
+    th: "gold",
+    deck: "Smart Energy",
+    title: "🔋 What fills your battery?",
+    emb: `<div style="text-align:center">${batterySVG(e, true)}</div>`,
+    text: "What fills your battery? What drains it? Choose one thing today that gives you light.",
+    prompt: "Do it for real today – even for one minute.",
+    acts: CHARGERS.map(([ic, t]) => [ic + " " + t, () => {
+      energy(p, 1);
+      log("🔋 " + p.name + " recharges: " + t + " (+1 energy).");
+      closeCard();
+      toast("🔋 +1 energy – " + t.toLowerCase() + " fills your battery");
+      refresh();
+      next && next();
+    }]),
+  });
+}
