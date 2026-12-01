@@ -420,7 +420,7 @@ const DRAINERS = [
   ["☁️", "Worry Cloud", "You worried about tomorrow all day. Worry eats energy.", "Come back to now – take one slow breath."],
   ["🙊", "Yes, But No", "You said yes, but your heart said no.", "A kind “no” protects your light."],
   ["📱", "Screen Glow", "Hours on the screen – your eyes and your heart are tired.", "Look at the sky for one minute."],
-  ["🐢", "Hurry, Hurry", "You hurried from one thing to the next and forgot to breathe.", "Slow down. The simple ON way: just walk."],
+  ["🐢", "Hurry, Hurry", "You hurried from one thing to the next and forgot to breathe.", "Slow down. Keep it simple – just walk."],
   ["🪨", "Heavy Words", "Someone said unkind words, and you carry them with you.", "Put them down – they are not yours to carry."],
   ["🌙", "No Rest", "You forgot to rest today.", "Even the sun sets every evening."],
 ];
