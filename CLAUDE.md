@@ -47,11 +47,13 @@ Core ideas: a classic 7-circuit labyrinth with 40 fields, 12 rays, 12 gemstone g
 - `index.html` – the finished game, one self-contained file. **This is what goes online. Never edit it by hand.**
 - `src/app.html` – HTML shell only: `<head>`, the markup of all views, and the build markers
 - `src/styles.css` – all CSS (day theme = `html.light`, night = default)
-- `src/js/NN-*.js` – the game logic, concatenated in file-name order into **one** `<script>`:
-  `00-assets` (base64 images) · `01-core-data` (fields, sets, gates, decks config) · `02-state` (state `S`, save/load) · `03-audio` ·
-  `04-svg-helpers` · `05-archetypes` · `06-board` (board SVG, path measuring, overlay) · `07-card-themes` · `08-card-modal` (`openCard`, `closeCard`) ·
-  `09-home` (start page, settings) · `10-motion-engine` (perf: pauses decoration under cards, gem sparkle) · `11-play` (turns, dice, walk, land, dock, turn pop-up) ·
-  `12-power-places` · `13-magic-cards` · `14-moments` (events, rituals, finale, confetti …) · `15-card-library` · `16-rules` · `17-nav` · `18-onboarding` (guided first journey: `learning()`, `learnTick()`, `learnHide()`)
+- `src/js/NN-*.js` – the game logic (readable, formatted), concatenated in file-name order into **one** `<script>` and minified by the build:
+  `00-assets` base64 images · `01-core-data` fields, sets (`SETS`, `GATE_POS`), deck config · `02-state` state `S`, `save()` · `03-audio` sounds, music tab ·
+  `04-svg-helpers` · `05-archetypes` figures · `06-board` board SVG, `pathMeasure`, overlay · `07-card-themes` · `08-card-modal` `openCard`/`closeCard` ·
+  `09-home` start page, settings · `10-motion-engine` pauses decoration under cards, gem sparkle · `11-play` `renderPlay`, `roll`, `walk`, `land`, status bar, dock, turn pop-up ·
+  `12-power-places` Beam-ON · `13-magic-cards` · `14-field-resolve` `resolve()` = what happens on a field · `14a-decks` `drawDeck()` = which card a deck shows ·
+  `14b-moves-chests-help` energy, moves, chests, ask for help · `14c-songs-chambers-obstacles` · `14d-journeys-planets-effects` · `14e-turn-flow` `nextTurn()` + surprises ·
+  `14f-love-wings-moments` · `14g-intention-finale` intentions, closing circle · `15-card-library` · `16-rules` · `17-nav` · `18-onboarding` guided first journey (`learning()`, `learnTick()`, `learnHide()`)
 - `src/data.js` – card decks; `src/data2.js`, `src/data3.js` – Barbara's own texts (gates, questions, wings, signs, chests, songs …)
 - `src/board.js` – labyrinth geometry (exports `LB` incl. `pathPts`, the dense path samples)
 - `src/fonts.css` – embedded fonts (no external requests); licences in `src/OFL-*.txt`
@@ -60,6 +62,18 @@ Core ideas: a classic 7-circuit labyrinth with 40 fields, 12 rays, 12 gemstone g
 - `tools/play_test.py` – plays a full automated game (modes: classic, dark, baby, solo, set2, wisdom, six …)
 - `tools/perf_check.py` – performance budget on a simulated phone (must print OK)
 
+## Where to find things (quick map)
+
+| Task | Look in |
+|---|---|
+| Card texts | `src/data.js` (decks), `src/data3.js` (Barbara's texts by key) |
+| What happens when a figure lands on a field | `14-field-resolve.js` → `resolve()`; random field events in `11-play.js` → `land()` |
+| How a deck picks/shows its card | `14a-decks.js` → `drawDeck()`; no repeats until the pile is empty: `draw()` |
+| Turn order, surprises between turns | `14e-turn-flow.js` → `nextTurn()` |
+| Board look | `06-board.js` (`boardBg`, `boardFields`, `boardTokens`, `drawBoard`) |
+| Start page / setup | `src/app.html` (markup) + `09-home.js` |
+| Colours, sizes, phone layout | `src/styles.css` (day = `html.light …`) |
+
 ## Architecture rules (read before changing code)
 
 1. **One file online, many files in `src/`.** Never edit `index.html`. New logic goes into the matching `src/js/NN-*.js` file; a new big area gets a new numbered file. Keep functions where their area is.
@@ -67,7 +81,8 @@ Core ideas: a classic 7-circuit labyrinth with 40 fields, 12 rays, 12 gemstone g
 3. **State lives in `S`** (saved to localStorage by `save()` on every `refresh()`). Keep `S` JSON-serialisable (no DOM nodes, no functions). Tuning knobs for random events are `window.*_P`.
 4. **Render through the existing helpers**: `refresh()` → `renderPlay()`/`renderStatus()`/`renderDock()`; cards only via `openCard({...})`/`closeCard()`; messages via `toast()`/`log()`.
 5. **Escape all user text** (player names, intentions) with `esc()` before it goes into HTML.
-6. **Performance (phones!)** – these rules exist because the night board once took 30 s to load and Chrome nearly crashed:
+6. **Readable sources, small online file.** Keep `src/js/*.js` and `src/styles.css` formatted: `/opt/node-tools/node_modules/.bin/prettier --print-width 120 --write "src/js/[01]*.js" src/styles.css` (if available). `build.py` minifies with esbuild into `index.html`; never hand-minify sources. One file should stay under ~1500 lines – split by theme (like `14a…14g`).
+7. **Performance (phones!)** – these rules exist because the night board once took 30 s to load and Chrome nearly crashed:
    - No `getPointAtLength`/`getTotalLength` on the board path – use `pathMeasure().at(s)` (pure JS, binary search).
    - The board is layered: `#board` (static, cached by `_key`, only `#Ltrail` + field opacities change) and the overlay `#boardTop` (`#LtrailFx`, `#Ltok`: tokens, animated trail). Anything that moves or animates goes into the overlay. Update layers only when their markup changed (`setH`).
    - **No infinite animation inside a large SVG** (CSS or SMIL `repeatCount="indefinite"`) – it repaints the whole SVG every frame. Use a finite count (3–4) or animate an HTML wrapper element.
@@ -76,6 +91,14 @@ Core ideas: a classic 7-circuit labyrinth with 40 fields, 12 rays, 12 gemstone g
    - Decorations pause automatically under an open card (`html.modal-open`) – keep new decorative animations inside `#v-home`, `#v-play` or `header` so this works.
    - Respect `prefers-reduced-motion` for every new animation.
    - Base64 images go into `00-assets.js`; prefer WebP and keep each under ~100 KB.
+
+## Next big step: online play on several devices (plan, not built yet)
+
+Today everything is global and the turn logic talks to the DOM directly. Before building online play:
+1. Make `S` the single source of truth: every rule change goes through small functions that only change `S` (no DOM), e.g. `applyRoll`, `applyField`, `applyNextTurn`.
+2. Rendering reads `S` only (`refresh()`); cards become "pending decisions" stored in `S` (who must answer what), so another device can show the same card.
+3. Sync = send the new `S` (or the action) to the other devices; randomness (`Math.random`) must come from a seeded generator in `S` so all devices agree.
+Move code toward this whenever you touch it – never all at once.
 
 ### Every change
 

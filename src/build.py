@@ -27,6 +27,19 @@ parts = {
     "/*BOARD*/": read("src/board.js"),
     "/*JS*/": "\n".join(f"/* ---- {os.path.basename(p)} ---- */\n" + read(p) for p in js_files),
 }
+
+# Minify logic + styles for the online file (sources stay readable). Uses esbuild if available;
+# without it the readable code is used as is (works the same, just bigger).
+ESBUILD = shutil.which("esbuild") or next((p for p in ("/opt/npm-tools/node_modules/.bin/esbuild",) if os.path.exists(p)), None)
+def minify(code, loader):
+    if not ESBUILD:
+        return code
+    r = subprocess.run([ESBUILD, f"--loader={loader}", "--minify", "--log-level=error"], input=code, capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"esbuild could not minify the {loader} – index.html NOT written:\n{r.stderr}")
+    return r.stdout
+parts["/*JS*/"] = minify(parts["/*JS*/"], "js")
+parts["/*STYLES*/"] = minify(parts["/*STYLES*/"], "css")
 html = read("src/app.html")
 for marker, content in parts.items():
     if html.count(marker) != 1:
