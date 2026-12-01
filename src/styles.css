@@ -4352,3 +4352,5 @@ html:not(.light) .td-who b {
 html:not(.light) .learnSw {
   background: rgba(255, 248, 228, 0.12) !important;
 }
+.h2onway{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:#a0700a;text-align:center;margin:2px 0 6px}
+html:not(.light) .h2onway{color:#f2d58a}
