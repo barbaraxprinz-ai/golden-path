@@ -4358,3 +4358,7 @@ html:not(.light) .h2onway{color:#f2d58a}
 /* The way back */
 .wb-list{margin:8px 0;text-align:left;font-size:1rem;line-height:1.5}
 .wb-gift{padding:6px 8px;border-radius:10px;background:rgba(242,201,76,.12);margin:5px 0}
+.harvest{text-align:left;margin:4px 0}
+.hv-row{display:grid;grid-template-columns:8.5em 1fr;gap:8px;padding:7px 0;border-bottom:1px solid rgba(201,149,46,.25);font-size:.98rem;line-height:1.45}
+.hv-row b{font-family:var(--serif);color:var(--ac,#a0700a);font-weight:600}
+@media (max-width:420px){.hv-row{grid-template-columns:1fr;gap:2px}}

@@ -4,7 +4,20 @@
    then the fairy at the entrance welcomes everyone to their "new beginning". Afterwards: finale().
    The moving group of travellers is drawn in the overlay SVG (#boardTop), so the big board does not repaint. */
 
-const WB_STOPS = [30, 20, 12, 5, 0]; // fields where the group pauses on the way out (0 = entrance)
+const WB_STOPS = [30, 20, 12, 5, 0];
+const wbSolo = () => S.players.length === 1;
+const NEXT_TIP = {
+  seeker: "Keep asking – your curiosity is your compass.",
+  healer: "Care for yourself as gently as you care for others.",
+  creator: "Make something with your hands – it shows you the way.",
+  guide: "Share what you learned – teaching deepens it.",
+  guardian: "Protect your quiet time – it protects your light.",
+  magician: "Small changes in thinking change a whole day.",
+  alchemist: "Turn one difficulty into a lesson this week.",
+  teacher: "Listen first – then speak from experience.",
+  lantern: "Your calm is a light for others.",
+  child: "Play – joy opens doors.",
+}; // fields where the group pauses on the way out (0 = entrance)
 
 function fairySVG() {
   return `<svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true"><defs><radialGradient id="fyg"><stop offset="0" stop-color="#fff8dc"/><stop offset="1" stop-color="#f2c94c" stop-opacity="0"/></radialGradient></defs>
@@ -63,9 +76,11 @@ function wayBack(after) {
   wbCard(1, {
     title: "💛 In the Golden Heart",
     emb: emblem("heart"),
-    text: `<span class="lyrics" style="font-size:1.12rem;line-height:1.55">You have arrived – together.<br>Be still for one breath. Feel the power of the centre.</span>`,
+    text: wbSolo()
+      ? "You have reached the centre. Stay for one breath."
+      : "You have all reached the centre. Stay for one breath.",
     prompt:
-      "Whoever reaches the centre cannot stay there forever. The way back is a quiet path – it carries what you found into your everyday life.",
+      "Nobody stays in the centre forever. The way back is quiet: it is where you sort out what you found – and take it into everyday life.",
     acts: [["Begin the way back ✦", () => { closeCard(); wbStep(0, after); }, "gold"]],
   });
 }
@@ -82,42 +97,46 @@ function wbStep(i, after) {
       // Pearls – what do I take home?
       const list = S.players.map((q) => `<div>${esc(q.name)} · ◯ ${q.pearls || 0} pearls</div>`).join("");
       wbCard(st, {
-        title: "◯ Your pearls of wisdom",
+        title: "What did you recognise?",
         emb: emblem("sym", "◯"),
         html: `<div class="wb-list">${list}</div>`,
-        text: "Look at the pearls you gathered on your way in.",
-        prompt: "Each traveller: which ONE insight do you take home with you?",
-        acts: [["We take it with us ✦", next, "gold"]],
+        text: "Your pearls stand for the lessons on your way in.",
+        prompt: wbSolo()
+          ? "Write down ONE thing you recognised on this journey – in one sentence."
+          : "Each traveller: say ONE thing you recognised on this journey – in one sentence.",
+        acts: [["Noted ✦", next, "gold"]],
       });
     } else if (i === 1) {
       // The birds give advice
       const c = DK.birds ? DK.birds.cards[draw("birds")] : { title: "A little bird", icon: "🐦", text: "Listen – the answer is often simple.", prompt: "What advice does your heart give you?" };
       wbCard(st, {
-        title: (c.icon || "🐦") + " The birds' advice · " + c.title,
+        title: "What helps on your next path?",
         emb: `<div class="ppbig">${c.icon || "🐦"}</div>`,
         text: c.text,
-        prompt: "Ask the bird for advice for your everyday life: " + (c.prompt || ""),
-        acts: [["Thank you, little bird ✦", next, "gold"]],
+        prompt: (c.icon || "🐦") + " " + c.title + " – " + (c.prompt || "") + " Think of one situation next week where this will help.",
+        acts: [["I'll remember ✦", next, "gold"]],
       });
     } else if (i === 2) {
       // Sharing
       const c = DK.family ? DK.family.cards[draw("family")] : { title: "Share", text: "What is shared grows.", icon: "🤝" };
       wbCard(st, {
-        title: "🤝 Sharing · " + c.title,
+        title: wbSolo() ? "Whom will you tell?" : "Sharing",
         emb: `<div class="ppbig">${c.icon || "🤝"}</div>`,
         text: c.text,
-        prompt: "Sharing: each traveller gives the person on their left one kind word – something they saw in them on this journey.",
-        acts: [["We shared ✦", next, "gold"]],
+        prompt: wbSolo()
+          ? "Who in your life would like to hear about this journey? Plan one conversation."
+          : "Each traveller tells the person on their left one thing they noticed about them on this journey.",
+        acts: [[wbSolo() ? "Planned ✦" : "Shared ✦", next, "gold"]],
       });
     } else if (i === 3) {
       // Caring
       const c = DK.helping ? DK.helping.cards[draw("helping")] : { title: "Care", text: "Look after each other." };
       wbCard(st, {
-        title: "🌿 Caring · " + c.title,
+        title: "Caring",
         emb: emblem("sym", "🌿"),
         text: c.text,
-        prompt: "Caring: whom will you look after this week – and how will you care for yourself, too?",
-        acts: [["We care ✦", next, "gold"]],
+        prompt: "Whom will you look after this week – and how will you look after yourself?",
+        acts: [["Decided ✦", next, "gold"]],
       });
     } else {
       // The fairy at the entrance – a new beginning
@@ -130,16 +149,57 @@ function wbStep(i, after) {
         .join("");
       S.wbDone = true;
       save();
-      confetti(60);
       chime("gate");
       wbCard(st, {
-        title: "🧚 Welcome to your new beginning",
+        title: "Which word stays with you?",
         emb: fairySVG(),
-        text: `<span class="lyrics" style="font-size:1.1rem;line-height:1.55">At the entrance a fairy is waiting for you.<br>“You went in as a seeker – you come out as a light.<br>Here is a seed for your everyday life.”</span>`,
+        text: "At the entrance a fairy waits with one question – and a seed word for your new beginning.",
         html: `<div class="wb-list">${gifts}</div>`,
-        prompt: "Plant your seed: do one small thing with it tomorrow.",
-        acts: [["Into the closing circle ✦", () => { closeCard(); const g = $("#wbGroup"); if (g) g.remove(); after(); }, "gold"]],
+        prompt: "Which word from this journey stays with you – the seed, or a word of your own?",
+        acts: [["See my harvest ✦", () => { closeCard(); const g = $("#wbGroup"); if (g) g.remove(); harvest(0, after); }, "gold"]],
       });
     }
+  });
+}
+
+
+/* Your harvest – one clear review card per traveller: recognised · collected · treasures · next path · the word */
+function harvest(k, after) {
+  const q = S.players[k];
+  if (!q) return after();
+  const row = (label, val) => (val ? `<div class="hv-row"><b>${label}</b><span>${val}</span></div>` : "");
+  const list = (a) => (a || []).filter(Boolean).map((x) => esc(typeof x === "string" ? x : x.title || x.name || "")).filter(Boolean).join(", ");
+  const collected = [
+    `◯ ${q.pearls || 0} pearls`,
+    (q.gems || []).length ? `◆ ${q.gems.length} gemstones` : "",
+    (q.keys || []).length ? `🗝 ${q.keys.length} keys` : "",
+    q.tokens ? `✦ ${q.tokens} knowledge tokens` : "",
+    (q.crystals || []).length ? `💎 ${list(q.crystals)}` : "",
+  ].filter(Boolean).join(" · ");
+  const treasures = [
+    (q.journeys || []).length ? "Journeys: " + list(q.journeys) : "",
+    (q.pack || []).length ? "Backpack: " + list(q.pack) : "",
+    S.ticket === q.name ? "🎫 the Golden Ticket" : "",
+    S.feather === q.name ? "🪶 the Golden Feather" : "",
+  ].filter(Boolean).join("<br>");
+  const fig = (typeof FIG !== "undefined" && FIG[q.arch]) || {};
+  const html = `<div class="harvest">
+    ${row("You set out with", q.intention ? "“" + esc(q.intention) + "”" : "")}
+    ${row("You recognised", q.insight ? "“" + esc(q.insight) + "”" : "")}
+    ${row("You collected", collected)}
+    ${row("Treasures you found", treasures)}
+    ${row("For your next path", (fig.name ? fig.name + ": " : "") + (NEXT_TIP[q.arch] || "Take one small step every day.") + ` Your battery: ${q.energy == null ? 3 : q.energy}/${EMAX}.`)}
+    ${row("The word that stays", q.seed ? "<b>" + esc(q.seed) + "</b>" : "")}
+  </div>`;
+  const last = k + 1 >= S.players.length;
+  openCard({
+    th: "gold",
+    deck: S.players.length > 1 ? `Your harvest · ${k + 1} of ${S.players.length}` : "Your harvest",
+    title: esc(q.name),
+    sfx: "none",
+    emb: "",
+    html,
+    prompt: "Which of these will you still remember in a month?",
+    acts: [[last ? "To the closing circle ✦" : "Next traveller ✦", () => { closeCard(); last ? after() : harvest(k + 1, after); }, "gold"]],
   });
 }

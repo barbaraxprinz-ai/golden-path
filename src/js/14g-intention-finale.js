@@ -50,7 +50,6 @@ function askIntention(i) {
   });
 }
 function finale() {
-  setTimeout(() => confetti(140), 400);
   setTimeout(gateMelody, 600);
   const L = light();
   chime("heart");
@@ -95,11 +94,7 @@ function finale() {
       `<div class="goldline"><span>Bring the Golden Path to life&nbsp;–<br>let it shine, sparkle and glow.</span><span>Your Golden Path is alive in you.<br>It grows with every step you&nbsp;take.</span><span>Radiate compassion, communion and love&nbsp;–<br>for the highest good.</span></div>`,
     html2: "",
     text:
-      (SONG ? `<span class="lyrics" style="font-size:1.15rem">${esc(SONG.moments.end)}</span><br><br>` : "") +
-      (SONG3 ? `<span class="lyrics" style="font-size:1.15rem">${esc(SONG3.chorus)}</span><br><br>` : "") +
-      (SONG2
-        ? `<span class="lyrics" style="font-size:1.25rem;color:#f6d77e">Walk the path… unlock the heart.</span><br><br>`
-        : "") +
+      (SONG3 ? `<span class="lyrics" style="font-size:1.1rem">${esc(SONG3.chorus)}</span><br><br>` : "") +
       '<b>The True Path:</b> deep down in our heart and soul we know the true way of living – connected, supporting, helping, guiding, serving, becoming the best person we can be. Humble, kind and loving. A conscious way of living. Pure Golden Heart wisdom.<br><br>Life does not happen against us – it invites us forward. Everything is connected, and no one walked alone. Thank you for sharing the path with joy.<br><br>Now let everything settle down. You did not run fast to the centre – you gathered your aha-moments, your pearls of wisdom. Your soul glows with your Golden Heart, and the angels bless you for your enlightening awareness.<br><br><i>Fear brings us to isolation. Love brings us together.</i><br><br>You have walked the map that leads home. <b>Above all, put on love</b> – feel infinite love for everything around you, totally free from limitation.<br><br><i>Light is life, life is love. You are unique – and you are one with the golden source of light.</i><br><br><i>What do you love doing? What does the world need? Bring your gift into the world.</i><br><br><b>Before you close the game:</b> each traveller finishes the sentence aloud – <i>“I leave the path carrying …”</i> One word is enough.<br><br>The Golden Path does not stay on the board. It continues wherever you walk with awareness.<br><br><span class="lyrics" style="font-size:1.2rem">Speak together:<br><b>I choose love. I trust the light. I walk the Golden Path.</b></span>',
     html,
     acts: (D3.hidden
