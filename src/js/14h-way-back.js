@@ -4,7 +4,7 @@
    then the fairy at the entrance welcomes everyone to their "new beginning". Afterwards: finale().
    The moving group of travellers is drawn in the overlay SVG (#boardTop), so the big board does not repaint. */
 
-const WB_STOPS = [30, 20, 12, 5, 0];
+const WB_STOPS = [30, 22, 15, 9, 4, 0];
 const wbSolo = () => S.players.length === 1;
 const NEXT_TIP = {
   seeker: "Keep asking – your curiosity is your compass.",
@@ -138,6 +138,18 @@ function wbStep(i, after) {
         prompt: "Whom will you look after this week – and how will you look after yourself?",
         acts: [["Decided ✦", next, "gold"]],
       });
+    } else if (i === 4) {
+      // The table of love – love for yourself (inspired by Gernot Candolini: humility, trust, compassion, gratitude)
+      wbCard(st, {
+        title: "The table of love",
+        emb: emblem("sym", "♡"),
+        text: "Love stands on four legs: humility, trust, compassion and gratitude. The hardest place to give them is often to yourself.",
+        html: `<div class="decide"><div>I honour my life.</div><div>I trust my gifts.</div><div>I am kind to my weaknesses.</div><div>I thank myself.</div></div>`,
+        prompt: wbSolo()
+          ? "Say the four sentences quietly to yourself. Which one is the hardest – and why?"
+          : "Each traveller says the four sentences quietly to themselves. Which one is the hardest?",
+        acts: [["I said them ✦", next, "gold"]],
+      });
     } else {
       // The fairy at the entrance – a new beginning
       const gifts = S.players
@@ -185,6 +197,7 @@ function harvest(k, after) {
   const fig = (typeof FIG !== "undefined" && FIG[q.arch]) || {};
   const html = `<div class="harvest">
     ${row("You set out with", q.intention ? "“" + esc(q.intention) + "”" : "")}
+    ${row("You decided", q.decision ? "“" + esc(q.decision) + "”" : "")}
     ${row("You recognised", q.insight ? "“" + esc(q.insight) + "”" : "")}
     ${row("You collected", collected)}
     ${row("Treasures you found", treasures)}

@@ -4362,3 +4362,4 @@ html:not(.light) .h2onway{color:#f2d58a}
 .hv-row{display:grid;grid-template-columns:8.5em 1fr;gap:8px;padding:7px 0;border-bottom:1px solid rgba(201,149,46,.25);font-size:.98rem;line-height:1.45}
 .hv-row b{font-family:var(--serif);color:var(--ac,#a0700a);font-weight:600}
 @media (max-width:420px){.hv-row{grid-template-columns:1fr;gap:2px}}
+.decide{margin:8px auto;max-width:22em;text-align:left;font-family:var(--serif);font-size:1.1rem;line-height:1.7}.decide div{padding:2px 0;border-bottom:1px dashed rgba(201,149,46,.3)}

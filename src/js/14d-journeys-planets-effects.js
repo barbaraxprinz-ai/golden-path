@@ -391,7 +391,39 @@ function applyEffect(card) {
   chime("pearl");
   nextTurn();
 }
+/* Before the centre: a clear decision – "Here I am. This is what I want. This is what I do."
+   (inspired by Gernot Candolini: the way in means deciding – drawing the sword from its sheath) */
 function goldenGate(i) {
+  const q = S.players[i];
+  chime("gate");
+  openCard({
+    th: "gold",
+    deck: "Before the Golden Gate",
+    title: "Here I am",
+    sub: esc(q.name),
+    emb: emblem("sym", "✦"),
+    text: "The way in has asked many decisions of you. Before you enter the centre, stand up straight and say it aloud:",
+    html: `<div class="decide"><div><b>Here I am.</b></div><div><b>This is what I want:</b> …</div><div><b>This is what I do:</b> …</div></div>`,
+    input: "This is what I want … and this is what I do …",
+    prompt: "Short and clear – one sentence is enough.",
+    acts: [
+      [
+        "I have decided ✦",
+        () => {
+          const v = ($("#cardInput") || {}).value || "";
+          if (v.trim()) {
+            q.decision = v.trim();
+            log("✦ " + q.name + " decides: “" + q.decision + "”");
+          }
+          closeCard();
+          setTimeout(() => goldenGateCard(i), 250);
+        },
+        "gold",
+      ],
+    ],
+  });
+}
+function goldenGateCard(i) {
   const q = S.players[i],
     g = D.goldenGate;
   q.pos = N + 1;
