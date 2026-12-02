@@ -36,6 +36,36 @@ function softVoice() {
   }
   return all.find((v) => /en-GB|en_GB/.test(v.lang)) || all[0] || null;
 }
+// The welcome song "Welcome, Traveler" (Barbara's own Suno song) – one button, tap again to stop.
+const WelcomeSong = { audio: null, playing: false };
+function stopWelcome() {
+  const w = WelcomeSong;
+  if (w.audio) w.audio.pause();
+  w.playing = false;
+}
+function welcomeSong() {
+  const w = WelcomeSong;
+  if (w.playing) {
+    stopWelcome();
+    return;
+  }
+  if (!w.audio) {
+    w.audio = new Audio("music/welcome-traveller.mp3");
+    w.audio.preload = "none";
+    w.audio.onended = () => (w.playing = false);
+  }
+  try {
+    if (Music.audio && !Music.audio.paused) Music.audio.pause();
+  } catch (e) {}
+  w.audio.currentTime = 0;
+  w.playing = true;
+  const p = w.audio.play();
+  if (p && p.catch)
+    p.catch(() => {
+      w.playing = false;
+      toast("The song could not start – please tap again.");
+    });
+}
 function speak(text) {
   try {
     const go = () => {
@@ -85,12 +115,14 @@ function welcomeCard(after) {
     emb: emblem("heart"),
     html: `<div class="lyrics" style="font-size:1.12rem;text-align:center">${esc(SONG2.intro.replace(/^Welcome, traveler\.\n\n/, ""))}</div>`,
     acts: [
+      ["🎵 Listen to the welcome song", () => welcomeSong(), "ghost"],
       [
         "Let the game begin ✦",
         () => {
           try {
             speechSynthesis.cancel();
           } catch (e) {}
+          stopWelcome();
           closeCard();
           after && after();
         },
