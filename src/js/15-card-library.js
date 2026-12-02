@@ -314,7 +314,7 @@ function renderCards() {
         if (libSel === "radiate")
           return mini(
             d.name,
-            esc(c.title),
+            esc(c.title).replace(/\n/g, "<br>"),
             esc(c.text) + "<br><i>" + esc(c.prompt) + "</i>",
             "“" + esc(c.affirmation) + "”",
             emblem("sym", "☼"),

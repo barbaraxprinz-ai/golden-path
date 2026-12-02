@@ -1028,6 +1028,7 @@ function drawDeck(deck) {
       openCard({
         ...base,
         th: "radiate",
+        title: esc(card.title).replace(/\n/g, "<br>"),
         sub: esc(card.quality),
         emb: emblem("sym", "☼"),
         text: esc(card.text),
@@ -1044,7 +1045,12 @@ function drawDeck(deck) {
               energy(p, 1);
               p.shine = (p.shine || 0) + 1;
               chime("heart");
-              log(p.name + " radiates " + card.quality + " – everyone receives light.");
+              log(
+                p.name +
+                  " radiates " +
+                  (card.quality || card.title.replace(/\n/g, " · ")) +
+                  " – everyone receives light.",
+              );
             }),
           ],
         ].concat(swap),
