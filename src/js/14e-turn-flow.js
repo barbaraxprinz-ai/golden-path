@@ -146,7 +146,7 @@ function nextTurn() {
     S.over = true;
     S.rolled = 0;
     refresh();
-    setTimeout(finale, 500);
+    setTimeout(() => wayBack(finale), 500);
     return;
   }
   S.rolled = 0;

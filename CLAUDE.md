@@ -53,7 +53,7 @@ Core ideas: a classic 7-circuit labyrinth with 40 fields, 12 rays, 12 gemstone g
   `09-home` start page, settings · `10-motion-engine` pauses decoration under cards, gem sparkle · `11-play` `renderPlay`, `roll`, `walk`, `land`, status bar, dock, turn pop-up ·
   `12-power-places` Beam-ON · `13-magic-cards` · `14-field-resolve` `resolve()` = what happens on a field · `14a-decks` `drawDeck()` = which card a deck shows ·
   `14b-moves-chests-help` energy, moves, chests, ask for help · `14c-songs-chambers-obstacles` · `14d-journeys-planets-effects` · `14e-turn-flow` `nextTurn()` + surprises ·
-  `14f-love-wings-moments` · `14g-intention-finale` intentions, closing circle · `15-card-library` · `16-rules` · `17-nav` · `18-onboarding` guided first journey (`learning()`, `learnTick()`, `learnHide()`)
+  `14f-love-wings-moments` · `14g-intention-finale` intentions, closing circle · `14h-way-back` the way back out of the labyrinth (pearls, birds, sharing, caring, the fairy and a new beginning) before `finale()` · `15-card-library` · `16-rules` · `17-nav` · `18-onboarding` guided first journey (`learning()`, `learnTick()`, `learnHide()`)
 - `src/data.js` – card decks; `src/data2.js`, `src/data3.js` – Barbara's own texts (gates, questions, wings, signs, chests, songs …)
 - `src/board.js` – labyrinth geometry (exports `LB` incl. `pathPts`, the dense path samples)
 - `src/fonts.css` – embedded fonts (no external requests); licences in `src/OFL-*.txt`
