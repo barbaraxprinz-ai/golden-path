@@ -4352,14 +4352,95 @@ html:not(.light) .td-who b {
 html:not(.light) .learnSw {
   background: rgba(255, 248, 228, 0.12) !important;
 }
-.h2onway{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:#a0700a;text-align:center;margin:2px 0 6px}
-html:not(.light) .h2onway{color:#f2d58a}
-.sb-batt{display:inline-flex;align-items:center;gap:3px}.sb-batt .batt{vertical-align:-1px}
+.h2onway {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #a0700a;
+  text-align: center;
+  margin: 2px 0 6px;
+}
+html:not(.light) .h2onway {
+  color: #f2d58a;
+}
+.sb-batt {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.sb-batt .batt {
+  vertical-align: -1px;
+}
 /* The way back */
-.wb-list{margin:8px 0;text-align:left;font-size:1rem;line-height:1.5}
-.wb-gift{padding:6px 8px;border-radius:10px;background:rgba(242,201,76,.12);margin:5px 0}
-.harvest{text-align:left;margin:4px 0}
-.hv-row{display:grid;grid-template-columns:8.5em 1fr;gap:8px;padding:7px 0;border-bottom:1px solid rgba(201,149,46,.25);font-size:.98rem;line-height:1.45}
-.hv-row b{font-family:var(--serif);color:var(--ac,#a0700a);font-weight:600}
-@media (max-width:420px){.hv-row{grid-template-columns:1fr;gap:2px}}
-.decide{margin:8px auto;max-width:22em;text-align:left;font-family:var(--serif);font-size:1.1rem;line-height:1.7}.decide div{padding:2px 0;border-bottom:1px dashed rgba(201,149,46,.3)}
+.wb-list {
+  margin: 8px 0;
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.wb-gift {
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(242, 201, 76, 0.12);
+  margin: 5px 0;
+}
+.harvest {
+  text-align: left;
+  margin: 4px 0;
+}
+.hv-row {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(201, 149, 46, 0.25);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.hv-row b {
+  font-family: var(--serif);
+  color: var(--ac, #a0700a);
+  font-weight: 600;
+}
+@media (max-width: 420px) {
+  .hv-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+.decide {
+  margin: 8px auto;
+  max-width: 22em;
+  text-align: left;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+.decide div {
+  padding: 2px 0;
+  border-bottom: 1px dashed rgba(201, 149, 46, 0.3);
+}
+
+/* Golden sentence in a soft grey field – glowing, but clearly readable */
+.goldglow {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  text-align: center;
+  margin: 14px 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(246, 215, 126, 0.35);
+  color: #f6d77e;
+  text-shadow: 0 0 10px rgba(246, 215, 126, 0.55);
+}
+html.light .goldglow {
+  background: #ecebe8;
+  border-color: #d9c48a;
+  color: #9a6a10;
+  font-weight: 600;
+  text-shadow:
+    0 0 8px rgba(255, 214, 102, 0.9),
+    0 0 2px rgba(255, 236, 170, 1);
+}
