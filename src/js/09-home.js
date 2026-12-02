@@ -13,7 +13,7 @@ function renderHome() {
   }
   if (SONG2 && $("#welcomeText") && !$("#welcomeText").textContent) {
     $("#welcomeText").textContent = SONG2.intro.replace(/^Welcome, traveler\.\n\n/, "");
-    $("#welcomeSpeak").onclick = () => speak(SONG2.intro);
+    $("#welcomeSpeak").onclick = () => welcomeVoice();
   }
   if (!SONG2 && $("#welcomePanel")) $("#welcomePanel").style.display = "none";
   if (D2.intro && !$("#intro2")) {
@@ -242,7 +242,7 @@ $("#startBtn").onclick = () => {
           ]
         : []
       )
-        .concat(SONG2 ? [["🔊 Listen to the welcome", () => speak(SONG2.intro), "ghost"]] : [])
+        .concat(SONG2 ? [["🔊 Listen to the welcome", () => welcomeVoice(), "ghost"]] : [])
         .concat(
           D3.initiation
             ? [
@@ -251,6 +251,7 @@ $("#startBtn").onclick = () => {
                   () => {
                     try {
                       speechSynthesis.cancel();
+                      stopWelcome();
                     } catch (e) {}
                     closeCard();
                     openCard({
@@ -282,6 +283,7 @@ $("#startBtn").onclick = () => {
             () => {
               try {
                 speechSynthesis.cancel();
+                stopWelcome();
               } catch (e) {}
               closeCard();
               setTimeout(() => askIntention(0), 250);

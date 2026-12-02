@@ -36,6 +36,41 @@ function softVoice() {
   }
   return all.find((v) => /en-GB|en_GB/.test(v.lang)) || all[0] || null;
 }
+// The welcome is read by Barbara herself (music/welcome.mp3); the device voice is only a fallback.
+const WelcomeVoice = { audio: null, playing: false };
+function stopWelcome() {
+  const w = WelcomeVoice;
+  if (w.audio) w.audio.pause();
+  w.playing = false;
+}
+function welcomeVoice() {
+  try {
+    speechSynthesis.cancel();
+  } catch (e) {}
+  const w = WelcomeVoice;
+  if (w.playing && w.audio) {
+    w.audio.pause();
+    w.playing = false;
+    return true;
+  }
+  if (!w.audio) {
+    w.audio = new Audio("music/welcome.mp3");
+    w.audio.preload = "none";
+    w.audio.onended = () => (w.playing = false);
+  }
+  try {
+    if (Music.audio && !Music.audio.paused) Music.audio.pause();
+  } catch (e) {}
+  w.audio.currentTime = 0;
+  w.playing = true;
+  const p = w.audio.play();
+  if (p && p.catch)
+    p.catch(() => {
+      w.playing = false;
+      speak(SONG2.intro);
+    });
+  return true;
+}
 function speak(text) {
   try {
     const go = () => {
@@ -54,6 +89,7 @@ function speak(text) {
       u.pitch = 0.88;
       u.volume = 0.9;
       speechSynthesis.cancel();
+      stopWelcome();
       speechSynthesis.speak(u);
     };
     // Phones load their voices a moment later – wait for them, otherwise a harsh default voice speaks.
@@ -88,7 +124,7 @@ function welcomeCard(after) {
       [
         "🔊 Listen to the welcome",
         () => {
-          speak(SONG2.intro);
+          welcomeVoice();
         },
         "ghost",
       ],
@@ -97,6 +133,7 @@ function welcomeCard(after) {
         () => {
           try {
             speechSynthesis.cancel();
+            stopWelcome();
           } catch (e) {}
           closeCard();
           after && after();
