@@ -221,7 +221,7 @@ $("#startBtn").onclick = () => {
       title: "Welcome, traveler",
       emb: emblem("heart"),
       html:
-        `<div class="lyrics" style="font-size:1.15rem">This game was never meant to be won.<br>It was meant to be lived.<br><br>The treasure was always within you.</div>` +
+        `<div class="lyrics" style="font-size:1.15rem">Nobody wins this game.<br>We walk it – and we all arrive together.<br><br>The treasure is within you.</div>` +
         (SONG
           ? `<div class="songline" style="margin-top:12px">♪ ${esc(SONG.chorus).replace(/\n/g, "<br>")}</div>`
           : ""),
