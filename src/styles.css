@@ -4421,26 +4421,68 @@ html:not(.light) .h2onway {
   border-bottom: 1px dashed rgba(201, 149, 46, 0.3);
 }
 
-/* Golden sentence in a soft grey field – glowing, but clearly readable */
+/* Golden sentence in a soft grey field – clear letters, glowing frame, a few sparkles */
 .goldglow {
+  position: relative;
   font-family: var(--serif);
-  font-size: 1.15rem;
+  font-size: 1.3rem;
+  font-weight: 600;
   line-height: 1.5;
   text-align: center;
-  margin: 14px 0;
-  padding: 14px 16px;
-  border-radius: 14px;
+  margin: 22px 4px;
+  padding: 18px 18px;
+  border-radius: 16px;
   background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(246, 215, 126, 0.35);
+  border: 1.5px solid rgba(246, 215, 126, 0.75);
+  box-shadow:
+    0 0 14px rgba(246, 215, 126, 0.55),
+    inset 0 0 10px rgba(246, 215, 126, 0.18);
   color: #f6d77e;
-  text-shadow: 0 0 10px rgba(246, 215, 126, 0.55);
+}
+.goldglow::before,
+.goldglow::after {
+  content: "✦";
+  position: absolute;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #f2c94c;
+  text-shadow: 0 0 8px rgba(255, 214, 102, 0.95);
+  animation: ggTwinkle 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.goldglow::before {
+  top: -11px;
+  left: 14px;
+}
+.goldglow::after {
+  content: "✧ ✦";
+  bottom: -11px;
+  right: 14px;
+  animation-delay: 1.4s;
+}
+@keyframes ggTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .goldglow::before,
+  .goldglow::after {
+    animation: none;
+  }
 }
 html.light .goldglow {
   background: #ecebe8;
-  border-color: #d9c48a;
-  color: #9a6a10;
-  font-weight: 600;
-  text-shadow:
-    0 0 8px rgba(255, 214, 102, 0.9),
-    0 0 2px rgba(255, 236, 170, 1);
+  border-color: #e0b84a;
+  box-shadow:
+    0 0 16px rgba(240, 190, 60, 0.75),
+    0 0 4px rgba(240, 190, 60, 0.9),
+    inset 0 0 10px rgba(255, 214, 102, 0.25);
+  color: #8a5e0c;
 }
