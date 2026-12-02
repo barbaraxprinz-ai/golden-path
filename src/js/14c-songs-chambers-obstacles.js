@@ -13,20 +13,60 @@ function songLine(k) {
   if (SONG3 && SONG3.moments[k]) pool.push(...SONG3.moments[k]);
   return pool.length ? `<div class="songline">♪ ${esc(pool[(Math.random() * pool.length) | 0])}</div>` : "";
 }
+// Soft, calm reading voice: the nicest female English voice the device has, a little slower and lower.
+const VOICE_PREF = [
+  /Serena.*(Premium|Enhanced)/i,
+  /Kate.*(Premium|Enhanced)/i,
+  /Stephanie|Martha.*(Premium|Enhanced)/i,
+  /Ava.*(Premium|Enhanced)/i,
+  /Zoe.*(Premium|Enhanced)/i,
+  /Samantha.*(Premium|Enhanced)/i,
+  /Sonia.*Natural|Libby.*Natural|Maisie.*Natural|Aria.*Natural|Jenny.*Natural|Natural.*(Sonia|Libby|Aria|Jenny)/i,
+  /Google UK English Female/i,
+  /Serena|Kate|Martha|Stephanie/i,
+  /Moira|Karen|Tessa|Fiona/i,
+  /Samantha|Ava|Allison|Susan|Zoe/i,
+  /female/i,
+];
+function softVoice() {
+  const all = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
+  for (const re of VOICE_PREF) {
+    const v = all.find((x) => re.test(x.name));
+    if (v) return v;
+  }
+  return all.find((v) => /en-GB|en_GB/.test(v.lang)) || all[0] || null;
+}
 function speak(text) {
   try {
-    const u = new SpeechSynthesisUtterance(text.replace(/…/g, "... "));
-    u.lang = "en-GB";
-    u.rate = 0.82;
-    u.pitch = 1;
-    const v =
-      speechSynthesis
-        .getVoices()
-        .find((v) => /en-GB|en_GB/.test(v.lang) && /female|Serena|Kate|Martha|Libby|Sonia/i.test(v.name)) ||
-      speechSynthesis.getVoices().find((v) => /^en/.test(v.lang));
-    if (v) u.voice = v;
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
+    const go = () => {
+      const u = new SpeechSynthesisUtterance(
+        text
+          .replace(/…/g, "... ")
+          .replace(/\n\s*\n/g, ". ... ")
+          .replace(/\n/g, " "),
+      );
+      const v = softVoice();
+      if (v) {
+        u.voice = v;
+        u.lang = v.lang;
+      } else u.lang = "en-GB";
+      u.rate = 0.78;
+      u.pitch = 0.88;
+      u.volume = 0.9;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    };
+    // Phones load their voices a moment later – wait for them, otherwise a harsh default voice speaks.
+    if (!speechSynthesis.getVoices().length) {
+      let done = false;
+      const once = () => {
+        if (done) return;
+        done = true;
+        go();
+      };
+      speechSynthesis.addEventListener("voiceschanged", once, { once: true });
+      setTimeout(once, 700);
+    } else go();
     return true;
   } catch (e) {
     toast("Your browser cannot read aloud here.");
