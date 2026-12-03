@@ -4499,3 +4499,30 @@ html.light .goldglow {
 html:not(.light) .ongold {
   color: #f6d77e;
 }
+
+/* Welcome song on the start page: button, lyrics below */
+.h2song {
+  margin: 14px auto 4px;
+  max-width: 34rem;
+  text-align: center;
+}
+.h2lyrics {
+  margin-top: 10px;
+}
+.h2lyrics summary {
+  cursor: pointer;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1rem;
+  opacity: 0.9;
+  list-style: none;
+}
+.h2lyrics summary::-webkit-details-marker {
+  display: none;
+}
+.h2lyrics .lyrics {
+  white-space: pre-line;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 10px 0 4px;
+}

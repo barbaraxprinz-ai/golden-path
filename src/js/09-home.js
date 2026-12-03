@@ -11,18 +11,18 @@ function renderHome() {
   if (SONG3 && $("#hymn") && !$("#hymn").textContent) {
     $("#hymn").textContent = SONG3.chorus;
   }
-  if (SONG2 && $("#welcomeText") && !$("#welcomeText").textContent) {
-    $("#welcomeText").textContent = SONG2.intro.replace(/^Welcome, traveler\.\n\n/, "");
-    $("#welcomeSpeak").onclick = () => welcomeSong();
+  if (SONG2 && $("#heroLyrics") && !$("#heroLyrics").textContent) {
+    $("#heroLyrics").textContent = SONG2.intro;
+    $("#heroSong").onclick = () => welcomeSong();
   }
-  if (!SONG2 && $("#welcomePanel")) $("#welcomePanel").style.display = "none";
+  if (!SONG2 && $(".h2song")) $(".h2song").style.display = "none";
   if (D2.intro && !$("#intro2")) {
     const pEl = document.createElement("p");
     pEl.id = "intro2";
     pEl.className = "lyrics";
     pEl.style.fontSize = "1.05rem";
     pEl.textContent = D2.intro;
-    $("#welcomeText").parentNode.after(pEl);
+    $("#welcomePanel .h2onway").parentNode.after(pEl);
   }
   $("#thumb").setAttribute("viewBox", LB.viewBox);
   const keep = S,
