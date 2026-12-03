@@ -4548,3 +4548,31 @@ html:not(.light) .ongold {
   padding: 3px 9px;
   font-size: 0.72rem;
 }
+
+/* Growth card: whose card it is, and the new stage – very clear */
+.growwho {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sans, inherit);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #2b2416;
+  background: #fff7dd;
+  border: 1px solid #e3c46e;
+  border-radius: 999px;
+  padding: 4px 14px;
+  margin: 4px 0 6px;
+}
+.growwho .sb-dot {
+  width: 14px;
+  height: 14px;
+}
+.growstage {
+  display: block;
+  font-size: 1.05rem;
+}
+html:not(.light) .growwho {
+  background: rgba(255, 247, 221, 0.95);
+}

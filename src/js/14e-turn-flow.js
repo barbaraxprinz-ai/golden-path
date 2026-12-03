@@ -236,7 +236,7 @@ function upLevel(q) {
     th: "gold",
     deck: "Magic from Within · you grow",
     title: esc(card.title),
-    sub: esc(q.name) + " · now: " + esc(STAGES[stage(q)]),
+    sub: `<span class="growwho"><span class="sb-dot" style="background:${q.color}"></span>${esc(q.name)} – you have grown!</span><span class="growstage">New stage: <b>${esc(STAGES[stage(q)])}</b></span>`,
     emb: emblem("heart"),
     text: `<span style="font-family:var(--serif);font-size:1.3rem;font-style:italic">${esc(card.text)}</span>`,
     prompt: "Put your hand on your heart and let these words settle.",
