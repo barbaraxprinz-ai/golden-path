@@ -50,6 +50,9 @@ if (D3.helping) DK.helping = { name: "Helping Hands & Open Doors", color: "#8fd0
 if (D3.held) DK.held = { name: "Held & Guided · Words of Light", color: "#f6e3a8", cards: D3.held };
 if (D3.communication) DK.comm = { name: "Clear Communication", color: "#7fc8f0", cards: D3.communication };
 if (D3.radiate) DK.radiate = { name: "Radiate Your Light", color: "#fff1b0", cards: D3.radiate };
+// Sacred numbers: one deck per number, each with as many cards as its number.
+const SACRED = D3.sacredNumbers || [];
+SACRED.forEach((s) => (DK["num" + s.n] = { name: s.name, color: s.color, cards: s.cards, n: s.n }));
 if (D3.numbers2) DK.numwis = { name: "Number Wisdom", color: "#e6c463", cards: D3.numbers2 };
 if (D3.switch)
   DK.switch = {

@@ -44,6 +44,8 @@ function drawDeck(deck) {
     Math.random() < (window.FLOWER_P || 0.25)
   )
     deck = "flowers";
+  if (S && deck === "numwis" && SACRED.length && Math.random() < (window.SACRED_P || 0.5))
+    deck = "num" + SACRED[Math.floor(Math.random() * SACRED.length)].n;
   const p = cur();
   let swapped = false;
   const show = (idx) => {
@@ -1052,6 +1054,29 @@ function drawDeck(deck) {
                   (card.quality || card.title.replace(/\n/g, " · ")) +
                   " – everyone receives light.",
               );
+            }),
+          ],
+        ].concat(swap),
+      });
+      return;
+    }
+    if (/^num\d+$/.test(deck)) {
+      const n = DK[deck].n;
+      openCard({
+        ...base,
+        th: { gem: DK[deck].color },
+        sub: "The number " + n,
+        emb: emblem("sym", String(n)),
+        text: `<span class="lyrics" style="font-size:1.25rem;line-height:1.45">${esc(card.text)}</span>`,
+        prompt: esc(card.prompt),
+        reward: "+1 energy · ◯ a pearl may come",
+        acts: [
+          [
+            "✦ I feel the " + n,
+            done(() => {
+              maybePearl(p);
+              energy(p, 1);
+              log(p.name + " receives the light of the number " + n + ": " + card.title + ".");
             }),
           ],
         ].concat(swap),

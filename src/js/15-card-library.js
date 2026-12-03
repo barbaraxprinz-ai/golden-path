@@ -14,6 +14,7 @@ function mini(k, title, t, p, emb, th, cn) {
 }
 function renderCards() {
   const chips = [
+    ...SACRED.map((s) => ["num" + s.n]),
     ["onwords"],
     ["living"],
     ["rise"],
@@ -392,6 +393,8 @@ function renderCards() {
           return mini(d.name, esc(c.title), esc(c.text), esc(c.prompt), emblem("sym", "☀"), { gem: "#f0b020" });
         if (libSel === "walk")
           return mini(d.name, esc(c.title), esc(c.text), esc(c.prompt), emblem("sym", "👣"), { gem: "#c89040" });
+        if (/^num\d+$/.test(libSel))
+          return mini(d.name, esc(c.title), esc(c.text), esc(c.prompt), emblem("sym", String(d.n)), { gem: d.color });
         if (libSel === "emotions")
           return (D3.emotions || [])
             .map((e) =>
