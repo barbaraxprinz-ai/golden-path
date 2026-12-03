@@ -40,6 +40,7 @@ Barbara is **not technical**. She does not really know what a "repo", "GitHub", 
 ## Barbara's writing rules for game texts
 
 - **Highest energetic words**: every text should empower and uplift – players should *feel* their energy rise (love, light, joy, trust, courage, freedom, gratitude …). Avoid heavy or negative wording.
+- **Hard feelings stay**: cards on grief, loss, anger, sadness are important. High energy means: accept, acknowledge, feel – then switch ON the light within and transform. Never hide or remove these feelings.
 - **Short**: only the significant words, no repetitions.
 - No Bible references and no "God" on game cards (use Source/Universe); "rush" is a positive word for her – never use it negatively.
 
