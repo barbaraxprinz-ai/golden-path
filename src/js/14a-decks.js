@@ -550,7 +550,7 @@ function drawDeck(deck) {
         title: "Alchemy of Feelings",
         sub: "Transform every emotion",
         emb: emblem("sym", "❂"),
-        text: "Which feeling is here right now? Name it – every emotion carries a gift.",
+        text: `<span class="lyrics" style="font-size:1.12rem">Every feeling is welcome. <b>Accept it, acknowledge it, feel it</b> – then step forward and <b>switch ON the light within</b>.</span><br><br>Transforming energy is your own power – a gift we all carry, connecting us to the Universe.<br><br>Which feeling is here right now?`,
         acts: E.map((e) => [
           esc(e.feel),
           () => {
@@ -561,7 +561,8 @@ function drawDeck(deck) {
               title: esc(e.feel) + " → " + esc(e.gift),
               emb: emblem("sym", "❂"),
               text: esc(e.text),
-              prompt: "Breathe in the feeling, breathe out the gift.",
+              prompt:
+                "Accept · acknowledge · feel – breathe in the feeling, breathe out the gift, and switch ON your light.",
               timer: 10,
               reward: "+1 energy · ◯ a pearl may come",
               acts: [
