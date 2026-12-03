@@ -4486,3 +4486,16 @@ html.light .goldglow {
     inset 0 0 10px rgba(255, 214, 102, 0.25);
   color: #8a5e0c;
 }
+
+/* "Keep it simple" line – clear gold in day and night */
+.ongold {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-align: center;
+  color: #b07c0c;
+}
+html:not(.light) .ongold {
+  color: #f6d77e;
+}
