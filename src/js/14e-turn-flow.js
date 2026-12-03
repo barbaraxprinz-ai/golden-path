@@ -189,12 +189,9 @@ function nextTurn() {
     setTimeout(() => fromAbove(nx), 350);
     return;
   }
-  if (!nx.done)
-    toast(
-      nx.energy != null && nx.energy <= 1
-        ? "💛 " + nx.name + ", your battery is low – a pause, a breath or a song will help."
-        : "✦ " + encourage(nx),
-    );
+  // Only the helpful note stays: a low battery. (Little encouragement texts were removed – nobody read them.)
+  if (!nx.done && nx.energy != null && nx.energy <= 1)
+    toast("💛 " + nx.name + ", your battery is low – a pause, a breath or a song will help.");
 }
 function fromAbove(q) {
   chime("gate");
@@ -223,7 +220,6 @@ function fromAbove(q) {
           q.pearls++;
           log(q.name + " looks at the path from high above (+1 pearl).");
           refresh();
-          toast("✦ " + encourage(q));
         },
       ],
     ],
@@ -251,7 +247,6 @@ function upLevel(q) {
           addVal(q, "Evolution");
           log(q.name + " grows: " + STAGES[stage(q)] + " – “" + card.title + "”.");
           refresh();
-          toast("✦ " + encourage(q));
         },
       ],
     ],
