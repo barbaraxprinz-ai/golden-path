@@ -408,6 +408,13 @@ function musicPill() {
   $("#musicPill").classList.toggle("on", on);
   document.body.classList.toggle("music-on", on);
   if (on) $("#musicPill .mp-name").textContent = "♪ " + (Music.songs[Music.idx]?.name || "Music");
+  // On the board the stop button sits small in the top-right corner of the labyrinth panel.
+  const pill = $("#musicPill"),
+    bw = $("#v-play.on .boardwrap");
+  if (bw && pill.parentNode !== bw) bw.appendChild(pill);
+  else if (!bw && pill.parentNode !== document.body) document.body.appendChild(pill);
+  pill.classList.toggle("inboard", !!bw);
+  document.body.classList.toggle("music-on", on && !bw);
 }
 ["play", "playing", "pause", "ended", "emptied"].forEach((ev) => Music.audio.addEventListener(ev, musicPill));
 $("#musicPillStop").onclick = () => {

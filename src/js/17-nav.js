@@ -6,6 +6,7 @@ function go(v) {
   if (v === "play") renderPlay();
   if (v === "cards") renderCards();
   if (v === "rules") renderRules();
+  if (typeof musicPill === "function") musicPill();
   window.scrollTo({ top: 0 });
 }
 document.querySelectorAll("nav.tabs button").forEach(
