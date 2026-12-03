@@ -4576,3 +4576,13 @@ html:not(.light) .ongold {
 html:not(.light) .growwho {
   background: rgba(255, 247, 221, 0.95);
 }
+
+/* Little messages appear at the top, so they never cover the turn bar and its buttons */
+.toast {
+  bottom: auto;
+  top: calc(10px + env(safe-area-inset-top));
+  transform: translateX(-50%) translateY(-160px);
+}
+.toast.on {
+  transform: translateX(-50%);
+}

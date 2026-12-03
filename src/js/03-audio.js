@@ -20,7 +20,7 @@ const ENCOURAGE = [
 ];
 if (D3.vibes) ENCOURAGE.push(...D3.vibes);
 if (D3.dreams) ENCOURAGE.push(...D3.dreams);
-ENCOURAGE.push("God is with you – you never walk alone.");
+ENCOURAGE.push("Source is with you – you never walk alone.");
 function encourage(next) {
   const others = S.players.filter((q) => q !== next);
   const pool = ENCOURAGE.concat(D3.quotes || []);
