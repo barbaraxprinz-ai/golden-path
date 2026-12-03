@@ -37,6 +37,12 @@ Barbara is **not technical**. She does not really know what a "repo", "GitHub", 
 | "Lieder", "Musik", "Suno" | The Music tab (`src/js/03-audio.js`, songs list in `src/data3.js`). Songs are added by her in the app; direct .mp3 links on her server also work. |
 | "Rückgängig", "Wie vorher" | Revert to the previous version in Git and put it online again if it was online. |
 
+## Barbara's writing rules for game texts
+
+- **Highest energetic words**: every text should empower and uplift – players should *feel* their energy rise (love, light, joy, trust, courage, freedom, gratitude …). Avoid heavy or negative wording.
+- **Short**: only the significant words, no repetitions.
+- No Bible references and no "God" on game cards (use Source/Universe); "rush" is a positive word for her – never use it negatively.
+
 ## The project
 
 A spiritual, non-competitive board game as a web app, in English.
