@@ -4689,3 +4689,10 @@ html:not(.light) .gcircle text[fill="#9a6a10"] {
   margin: 6px auto 10px;
   color: inherit;
 }
+
+.paved {
+  margin: 6px 0 10px;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.5;
+}

@@ -569,9 +569,11 @@ function walk(v) {
         }
         if (S.baby && !p.half && p.pos < N) {
           p.half = true;
+          (S.paved = S.paved || {})["b" + p.pos] = 1; // Paved with Love: a little heart on the baby step
         } else {
           p.half = false;
           p.pos++;
+          if (p.pos > 0 && p.pos <= N) (S.paved = S.paved || {})["f" + p.pos] = 1; // …and on every field
         }
         left--;
         S.trail.to = p.pos;

@@ -67,7 +67,11 @@ function finale() {
     `<div style="margin:6px 0 2px;font-family:var(--caps);letter-spacing:.14em;font-size:.75rem;color:var(--ac)">Your heart in the sky</div>` +
     heartSky(HEARTPTS.length, true) +
     `<div style="margin:6px 0 2px;font-family:var(--caps);letter-spacing:.14em;font-size:.75rem;color:var(--ac)">Your sky of light</div><svg viewBox="${LB.viewBox}" style="width:100%;max-width:300px;display:block;margin:4px auto;border-radius:50%;background:#070c22">${(drawBoard(), $("#board").innerHTML)}</svg><div style="font-size:.9rem;font-style:italic;margin-bottom:6px">Every lit field is a star you walked together – the path became a constellation.</div>`;
+  const paved = pavedCount();
   const html =
+    (paved
+      ? `<div class="paved"><span aria-hidden="true">💛</span> Together you paved ${paved} steps with love.<br><i>When Barbara was twelve, she asked her father why we are here. His answer was one word: Love. It is the greatest gift we receive – and the greatest gift we can give.</i></div>`
+      : "") +
     sky +
     `<div style="margin:8px 0 4px;font-family:var(--caps);letter-spacing:.14em;font-size:.75rem;color:var(--ac)">Values reached together</div><div class="vals big">${ALLVALUES.map((v) => `<span class="${together.includes(v) ? "" : "off"}">${esc(v)}</span>`).join("")}</div>` +
     S.players

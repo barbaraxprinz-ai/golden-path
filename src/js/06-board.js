@@ -210,6 +210,26 @@ function boardTrail(X) {
 }
 /* Animated part of the trail – lives in the overlay SVG (#boardTop), so its animation
    does not force the big board SVG (filters, ~100 KB) to repaint every frame. */
+/* Paved with Love (inspired by Lorna Byrne): every field and baby step a traveller has walked on
+   keeps a small golden heart – together the travellers pave the whole path with love. Static, no animation. */
+function boardPaved() {
+  if (!S || !S.paved) return "";
+  const H = "M0 3.2C-6.5-1.8-3.4-7.4 0-3.6 3.4-7.4 6.5-1.8 0 3.2Z";
+  let h = "";
+  for (const k in S.paved) {
+    const n = +k.slice(1);
+    const P = k[0] === "f" ? LB.fields[n - 1] : S.baby ? babyPoints()[n] : null;
+    if (!P) continue;
+    const x = k[0] === "f" ? P.x - 18 : P.x,
+      y = k[0] === "f" ? P.y - 16 : P.y,
+      sc = k[0] === "f" ? 2 : 1.3;
+    h += `<path d="${H}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sc})" fill="#ff8fa8" stroke="#b03a5a" stroke-width=".6"/>`;
+  }
+  return h;
+}
+function pavedCount() {
+  return S && S.paved ? Object.keys(S.paved).length : 0;
+}
 function boardTrailFx(X) {
   if (!(S && S.trail && S.trail.to !== S.trail.from)) return "";
   const C = LB.center;
@@ -486,7 +506,7 @@ function drawBoard() {
     }
   };
   setH($("#Ltrail"), boardTrail("b"));
-  setH($("#LtrailFx"), boardTrailFx("b"));
+  setH($("#LtrailFx"), boardPaved() + boardTrailFx("b"));
   setH($("#Ltok"), boardTokens("b"));
   {
     const lit = new Set(Object.keys((S && S.lit) || {}).map(Number));
