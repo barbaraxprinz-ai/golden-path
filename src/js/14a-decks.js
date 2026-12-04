@@ -1444,6 +1444,7 @@ function drawDeck(deck) {
         emb: emblem("sym", card.icon || "👁"),
         text: esc(card.text),
         prompt: esc(card.prompt),
+        html: `<p class="hint" style="font-style:italic">✦ Trust the very first thing that comes into your mind – a word, a name, a person, a picture.</p>`,
         reward: "◯ a pearl may come",
         acts: [
           [
