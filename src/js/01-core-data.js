@@ -107,6 +107,7 @@ if (D3.funny) DK.funny = { name: "Funny Moments & Happy Coincidences", color: "#
 if (D3.obstacles) DK.obstacles = { name: "Obstacles & Closed Doors", color: "#8a7a6a", cards: D3.obstacles };
 if (D3.chambers) DK.chambers = { name: "Hidden Chambers", color: "#b89a5a", cards: D3.chambers };
 if (D3.quietFeathers) DK.quietFeathers = { name: "The Quiet Feather", color: "#cbb98a", cards: D3.quietFeathers };
+if (D3.carOfLife) DK.carOfLife = { name: "The Car of Life", color: "#e0a83a", cards: D3.carOfLife };
 if (D3.empathy) DK.empathy = { name: "Heart to Heart", color: "#e88aa8", cards: D3.empathy };
 if (D3.journeys) DK.journeys = { name: "Journeys & Portals", color: "#b07ae0", cards: D3.journeys };
 if (D3.chests) DK.chests = { name: "Treasure Chests", color: "#e6a83a", cards: D3.chests };
@@ -323,6 +324,7 @@ const T = {
   m: { deck: "rooms", name: "Rooms of Imagination", sym: "🎨" },
   "^": { deck: "elevator", name: "Elevator · Lift Me Up", sym: "⇧" },
   p: { deck: "empathy", name: "Heart to Heart", sym: "❣" },
+  f: { deck: "carOfLife", name: "The Car of Life", sym: "🚗" },
 };
 Object.keys(T).forEach((k) => {
   if (T[k].deck && !DK[T[k].deck]) T[k].deck = "pearls";
@@ -378,6 +380,7 @@ const DESC = {
   U: "A moment of life – up or down. Learn how to transform it, and see the support that appears.",
   Q: "A treasure chest with a little riddle from real life: find the little happiness!",
   Z: "A treasure of the path: discover, reflect and move on.",
+  f: "The Car of Life: your body is the car, your soul is the driver – check up, refuel, switch your headlights ON",
   p: "Heart to Heart: feel with each other – guess what a fellow traveller feels right now. Everyone +1 pearl",
   W: "Flap of Wings: a one-minute action to create, change, open up or serve. +1 pearl",
 };
@@ -408,7 +411,7 @@ const MIX = {
   animals: "AA~F!CTPSSQ~U!EDD^OVXWMB",
   heart: "M!~BBRCTYSSQU~!ED^NOVXKP",
 };
-const CORE = "QQQSSE~!phsFneddm",
+const CORE = "QQQSSE~!pfhsFneddm",
   ROTATE = "cowkgtrlyyxvubzjaq";
 function buildMap(set, seedIn, level) {
   const m = [];

@@ -1,5 +1,10 @@
 /* ===================== CARD THEMES ===================== */
 const TH = {
+  carOfLife: {
+    bg: "radial-gradient(circle at 50% 22%,#2f5d8a 0,#1d3a5c 38%,#11223a 72%,#0a1424 100%)",
+    tx: "#f3f7ff",
+    ac: "#ffd27a",
+  },
   empathy: {
     bg: "radial-gradient(circle at 50% 22%,#8a3a5a 0,#4a1f4e 38%,#24102e 72%,#120818 100%)",
     tx: "#fff0f4",

@@ -74,6 +74,7 @@ function renderCards() {
     ["prayers"],
     ["together"],
     ["empathy"],
+    ["carOfLife"],
     ["quietFeathers"],
     ["steps"],
     ["loops"],

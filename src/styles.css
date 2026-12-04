@@ -4681,3 +4681,11 @@ html:not(.light) .gcircle text[fill="#9a6a10"] {
     opacity: 0.85;
   }
 }
+
+.carlife {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  margin: 6px auto 10px;
+  color: inherit;
+}

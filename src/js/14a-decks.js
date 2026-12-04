@@ -1413,6 +1413,26 @@ function drawDeck(deck) {
       });
       return;
     }
+    if (deck === "carOfLife") {
+      openCard({
+        ...base,
+        sub: "A driving school for the soul",
+        emb: emblem("sym", "🚗"),
+        text: esc(card.text),
+        prompt: esc(card.prompt),
+        reward: "+1 energy",
+        acts: [
+          [
+            "Drive ON ✓",
+            done(() => {
+              energy(p, 1);
+              log(p.name + " – The Car of Life: “" + card.title + "”.");
+            }),
+          ],
+        ].concat(swap),
+      });
+      return;
+    }
     if (deck === "empathy") {
       const solo = S.players.filter((q) => !q.done).length < 2;
       const txt = (solo ? card.solo : card.text).replace(/\{name\}/g, p.name);
