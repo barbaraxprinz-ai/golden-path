@@ -539,10 +539,6 @@ function walk(v) {
     showObstacle(v);
     return;
   }
-  if (typeof v === "number" && v > 0 && D3.numbers2) {
-    const nw = D3.numbers2.find((x) => x.n === v);
-    if (nw) toast("✦ " + v + " · " + nw.planet + " – " + nw.keywords);
-  }
   if (p.double && typeof v === "number" && v > 0) {
     p.double = false;
     v *= 2;
