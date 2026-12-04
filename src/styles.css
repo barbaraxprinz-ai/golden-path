@@ -4596,3 +4596,12 @@ html:not(.light) .growwho {
 html:not(.light) .gcircle text[fill="#9a6a10"] {
   fill: #f6d77e;
 }
+
+.songfold {
+  margin: 6px 0;
+}
+.songfold summary {
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 6px 0;
+}

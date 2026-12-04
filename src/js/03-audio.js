@@ -273,11 +273,12 @@ function isAudioUrl(u) {
 function renderLyrics() {
   const b = $("#lyricsBox");
   if (!b || !SONG) return;
+  // titles only – the words are folded away (Barbara: all lyrics at once is too much)
+  const fold = (title, credit, words) =>
+    `<details class="songfold"><summary>♪ ${esc(title)} <span class="hint">– read the words</span></summary><div class="hint">${esc(credit)}</div><div class="lyrics" style="font-size:1.05rem;margin-top:6px">${esc(words)}</div></details>`;
   b.innerHTML =
-    `<h3 style="font-size:1.3rem">♪ ${esc(SONG.title)}</h3><div class="hint">Words: ${esc(SONG.author)}</div><div class="lyrics" style="font-size:1.05rem;margin-top:6px">${esc(SONG.chorus)}</div>` +
-    (SONG3
-      ? `<h3 style="font-size:1.3rem;margin-top:14px">♪ ${esc(SONG3.title)}</h3><div class="hint">${esc(SONG3.credit)}</div><div class="lyrics" style="font-size:1.05rem;margin-top:6px">${esc(SONG3.chorus)}</div>`
-      : "");
+    fold(SONG.title, "Words: " + SONG.author, SONG.chorus) +
+    (SONG3 ? fold(SONG3.title, SONG3.credit, SONG3.chorus) : "");
 }
 function renderSongs() {
   try {
