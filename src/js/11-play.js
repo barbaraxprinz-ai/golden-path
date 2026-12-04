@@ -694,6 +694,17 @@ function land() {
   }
   if (
     !learning() &&
+    DK.quietFeathers &&
+    (S.qfShown || 0) < 2 &&
+    (S.turnNo || 0) > 3 &&
+    Math.random() < (window.QFEATHER_P || 0.03)
+  ) {
+    S.qfShown = (S.qfShown || 0) + 1;
+    quietFeather(() => resolve(p.pos));
+    return;
+  }
+  if (
+    !learning() &&
     (S.featherShown || 0) < 2 &&
     feathersGet().length &&
     (S.turnNo || 0) > 3 &&

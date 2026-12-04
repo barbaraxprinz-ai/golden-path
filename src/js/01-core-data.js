@@ -106,6 +106,7 @@ if (D3.canvas) DK.canvas = { name: "The Blank Canvas", color: "#e8c13a", cards: 
 if (D3.funny) DK.funny = { name: "Funny Moments & Happy Coincidences", color: "#ffb84a", cards: D3.funny };
 if (D3.obstacles) DK.obstacles = { name: "Obstacles & Closed Doors", color: "#8a7a6a", cards: D3.obstacles };
 if (D3.chambers) DK.chambers = { name: "Hidden Chambers", color: "#b89a5a", cards: D3.chambers };
+if (D3.quietFeathers) DK.quietFeathers = { name: "The Quiet Feather", color: "#cbb98a", cards: D3.quietFeathers };
 if (D3.empathy) DK.empathy = { name: "Heart to Heart", color: "#e88aa8", cards: D3.empathy };
 if (D3.journeys) DK.journeys = { name: "Journeys & Portals", color: "#b07ae0", cards: D3.journeys };
 if (D3.chests) DK.chests = { name: "Treasure Chests", color: "#e6a83a", cards: D3.chests };
@@ -458,6 +459,7 @@ SETS.forEach((s) => (s.map = buildMap(s)));
 /* ===== Stages of the journey (First Light · Deeper · Full Golden Path) ===== */
 // surprise events between and inside cards – fewer on the first journeys
 const LEVEL_KNOBS = {
+  QFEATHER_P: 0.03,
   TICKET_P: 0.003,
   PEACE_P: 0.03,
   FEATHER_P: 0.025,

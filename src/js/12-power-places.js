@@ -588,6 +588,48 @@ function goldenFeather(p) {
     ],
   });
 }
+/* The Quiet Feather: a pale feather (guidance feels far away) becomes bright again after a pause */
+function quietFeather(after) {
+  const p = cur();
+  const card = DK.quietFeathers.cards[draw("quietFeathers")];
+  sfx("sign");
+  openCard({
+    th: "gold",
+    deck: "The Quiet Feather",
+    title: esc(card.title),
+    emb: `<span class="qfeather pale" aria-hidden="true">${FEATHER_SVG}</span>`,
+    text: esc(card.text),
+    prompt: esc(card.prompt),
+    acts: [
+      [
+        "I listened ✓",
+        () => {
+          closeCard();
+          chime("heart");
+          openCard({
+            th: "gold",
+            deck: "The Quiet Feather",
+            title: "The Feather Shines Again",
+            emb: `<span class="qfeather bright" aria-hidden="true">${FEATHER_SVG}</span>`,
+            text: `<span class="lyrics" style="font-size:1.2rem">Your guidance is here.<br>It never left you.<br>Trust your next step.</span>`,
+            reward: "+1 energy",
+            acts: [
+              [
+                "Thank you ✦",
+                () => {
+                  energy(p, 1);
+                  log(p.name + " listened – the quiet feather shines again.");
+                  closeCard();
+                  after();
+                },
+              ],
+            ],
+          });
+        },
+      ],
+    ],
+  });
+}
 function featherCard(after) {
   const a = feathersGet();
   const c = a[(Math.random() * a.length) | 0];

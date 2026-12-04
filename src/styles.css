@@ -4605,3 +4605,35 @@ html:not(.light) .gcircle text[fill="#9a6a10"] {
   font-size: 1.1rem;
   padding: 6px 0;
 }
+
+.qfeather {
+  display: block;
+  width: 96px;
+  margin: 4px auto 8px;
+}
+.qfeather svg {
+  width: 100%;
+  height: auto;
+}
+.qfeather.pale {
+  opacity: 0.32;
+  filter: grayscale(1);
+}
+.qfeather.bright {
+  animation: qfShine 1.4s ease-out 1;
+}
+@keyframes qfShine {
+  from {
+    opacity: 0.32;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qfeather.bright {
+    animation: none;
+  }
+}
