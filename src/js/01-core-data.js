@@ -406,7 +406,7 @@ const MIX = {
 };
 const CORE = "QQQSSE~!hsFneddm",
   ROTATE = "cowkgtrlyyxvubzjaq";
-function buildMap(set, seedIn) {
+function buildMap(set, seedIn, level) {
   const m = [];
   for (let i = 1; i <= N; i++) m.push(GATE_POS.includes(i) ? "G" : "");
   TURN_FIELDS.forEach((f) => {
@@ -426,10 +426,13 @@ function buildMap(set, seedIn) {
     const j = (rnd() * (i + 1)) | 0;
     [rot[i], rot[j]] = [rot[j], rot[i]];
   }
-  let pool = (CORE + [...new Set(rot)].slice(0, 4).join(""))
+  // stages of the journey: 1 = First Light (only the gentle basics), 2 = Deeper (core decks), 3 = all doors open
+  const lv = level || 3;
+  const base = lv === 1 ? "QQQSSE~!" : lv === 2 ? CORE : CORE + [...new Set(rot)].slice(0, 4).join("");
+  let pool = base
     .split("")
     .filter((c) => T[c])
-    .concat(flav)
+    .concat(lv === 1 ? flav.filter((c) => "PICAMYHW".includes(c)) : flav)
     .slice(0, free.length);
   while (pool.length < free.length) pool.push("PICAHM"[pool.length % 6]);
   for (let t = 0; t < 200; t++) {
@@ -448,3 +451,45 @@ function buildMap(set, seedIn) {
   return m;
 }
 SETS.forEach((s) => (s.map = buildMap(s)));
+
+/* ===== Stages of the journey (First Light · Deeper · Full Golden Path) ===== */
+// surprise events between and inside cards – fewer on the first journeys
+const LEVEL_KNOBS = {
+  TICKET_P: 0.003,
+  PEACE_P: 0.03,
+  FEATHER_P: 0.025,
+  FCARD_P: 0.04,
+  OPP_P: 0.07,
+  BEAM_P: 0.03,
+  SECRET_P: 0.05,
+  FOG_P: 0.06,
+  MOON_P: 0.03,
+  STAR_P: 0.025,
+  WHEEL_P: 0.08,
+  TAL_P: 0.3,
+  ONE_P: 0.2,
+  BEYOND_P: 0.3,
+  BIRD_P: 0.3,
+  SWITCH_P: 0.2,
+  FAMILY_P: 0.22,
+  FLOWER_P: 0.25,
+  SACRED_P: 0.5,
+};
+function applyLevel(level) {
+  const f = level === 1 ? 0.2 : level === 2 ? 0.6 : 1;
+  Object.keys(LEVEL_KNOBS).forEach((k) => {
+    if (f === 1) delete window[k];
+    else window[k] = LEVEL_KNOBS[k] * f;
+  });
+}
+function journeysDone() {
+  try {
+    return +localStorage.getItem("gp-journeys") || 0;
+  } catch (e) {
+    return 0;
+  }
+}
+function suggestedLevel() {
+  const n = journeysDone();
+  return n === 0 ? 1 : n === 1 ? 2 : 3;
+}

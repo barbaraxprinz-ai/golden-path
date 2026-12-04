@@ -75,6 +75,7 @@ Core ideas: a classic 7-circuit labyrinth with 40 fields, 12 rays, 12 gemstone g
 |---|---|
 | Card texts | `src/data.js` (decks), `src/data3.js` (Barbara's texts by key) |
 | What happens when a figure lands on a field | `14-field-resolve.js` → `resolve()`; random field events in `11-play.js` → `land()` |
+| Stages of the journey (1 First Light · 2 Deeper · 3 all doors open) | `01-core-data.js` → `buildMap(set, seed, level)`, `applyLevel()` scales the surprise knobs; `S.level`; finished journeys counted in `localStorage gp-journeys` (`finale()`) |
 | How a deck picks/shows its card | `14a-decks.js` → `drawDeck()`; no repeats until the pile is empty: `draw()` |
 | Turn order, surprises between turns | `14e-turn-flow.js` → `nextTurn()` |
 | Board look | `06-board.js` (`boardBg`, `boardFields`, `boardTokens`, `drawBoard`) |

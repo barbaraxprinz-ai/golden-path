@@ -26,6 +26,8 @@ function normalize(st) {
   st.rolled = 0;
   if (!SETS.some((x) => x.id === st.setId)) st.setId = SETS[0].id;
   if (st.turn >= st.players.length) st.turn = 0;
+  st.level = st.level || 3;
+  applyLevel(st.level);
   st._obst = false;
   st._chamber = null;
   st.players.forEach((p) => {

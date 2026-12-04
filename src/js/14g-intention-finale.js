@@ -50,6 +50,12 @@ function askIntention(i) {
   });
 }
 function finale() {
+  if (!S.counted) {
+    S.counted = true;
+    try {
+      localStorage.setItem("gp-journeys", String(journeysDone() + 1));
+    } catch (e) {}
+  }
   setTimeout(gateMelody, 600);
   const L = light();
   chime("heart");

@@ -1,5 +1,5 @@
 """Plays one full automated game and prints the result + JS errors.
-Usage (repo root): python3 tools/play_test.py [classic|dark|baby|solo|set2|wisdom|six|magic|power ...]
+Usage (repo root): python3 tools/play_test.py [classic|full|dark|baby|solo|set2|wisdom|six|magic|power ...]
 A game takes several minutes. "errors: []" is what matters."""
 from playwright.sync_api import sync_playwright
 import time,sys,json,os
@@ -13,6 +13,7 @@ with sync_playwright() as p:
     if mode in('baby','wisdom'):
         if mode=='baby': pg.select_option('#pathSel','80')
         if mode=='wisdom': pg.select_option('#dieSel','wisdom')
+    if mode in('full','dark','six','seven'): pg.select_option('#levelSel','3')  # stage 3 = all doors open (fresh devices start with stage 1)
     if mode=='set2': pg.click('#setcards [data-s=heart]')
     [pg.click('#addP') for _ in range({'two':0,'six':4,'seven':5,'solo':0}.get(mode,2))]
     if mode=='solo': pg.evaluate('setup.players.splice(1,1);renderHome()')

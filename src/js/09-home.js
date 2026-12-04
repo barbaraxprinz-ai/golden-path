@@ -169,7 +169,9 @@ $("#startBtn").onclick = () => {
   };
   S.learn = { on: !!($("#learnChk") && $("#learnChk").checked), step: 0 };
   S.seed = 1 + ((Math.random() * 2147483000) | 0);
-  S.map = buildMap(setObj(), S.seed);
+  S.level = +(($("#levelSel") && $("#levelSel").value) || 3);
+  applyLevel(S.level);
+  S.map = buildMap(setObj(), S.seed, S.level);
   {
     const cand = [];
     for (let i = 4; i <= 38; i++) if (!GATE_POS.includes(i)) cand.push(i);
@@ -181,8 +183,13 @@ $("#startBtn").onclick = () => {
     });
   }
   placeChambers();
-  placeTunnels();
-  placeCross();
+  if (S.level > 1) {
+    placeTunnels();
+    placeCross();
+  } else {
+    S.tunnels = {};
+    S.cross = [];
+  }
   S.players.forEach((q) => giveMagic(q, true));
   document.body.classList.remove("moon");
   log("The journey begins: “" + setObj().name + "”.");
@@ -300,6 +307,8 @@ $("#resumeBtn").onclick = () => {
   go("play");
 };
 $("#heroCont").onclick = () => $("#resumeBtn").click();
+if ($("#heroRules")) $("#heroRules").onclick = () => go("rules");
+if ($("#levelSel")) $("#levelSel").value = String(suggestedLevel());
 document.querySelectorAll(".h2nav [data-go],#setupPanel [data-go],#setupPanel2 [data-go]").forEach(
   (b) =>
     (b.onclick = () => {
