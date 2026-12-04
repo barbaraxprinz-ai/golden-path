@@ -1413,6 +1413,28 @@ function drawDeck(deck) {
       });
       return;
     }
+    if (deck === "empathy") {
+      const solo = S.players.filter((q) => !q.done).length < 2;
+      const txt = (solo ? card.solo : card.text).replace(/\{name\}/g, p.name);
+      openCard({
+        ...base,
+        sub: solo ? "for you" : "feel with each other",
+        emb: emblem("sym", "❣"),
+        text: esc(txt),
+        reward: solo ? "+1 pearl" : "Everyone +1 pearl",
+        acts: [
+          [
+            solo ? "Felt ✓" : "Felt together ✓",
+            done(() => {
+              (solo ? [p] : S.players).forEach((q) => q.pearls++);
+              chime("pearl");
+              log(p.name + " – Heart to Heart: “" + card.title + "”.");
+            }),
+          ],
+        ].concat(swap),
+      });
+      return;
+    }
     if (deck === "together") {
       openCard({
         ...base,

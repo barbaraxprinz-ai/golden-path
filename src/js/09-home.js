@@ -109,6 +109,7 @@ function renderHome() {
   const sv = loadS();
   $("#resumeBtn").style.display = sv && sv.players && !sv.over ? "inline-block" : "none";
   if ($("#heroCont")) $("#heroCont").style.display = $("#resumeBtn").style.display;
+  if ($("#heroQuick")) $("#heroQuick").style.display = $("#resumeBtn").style.display === "none" ? "" : "none";
 }
 $("#addP").onclick = () => {
   const used = setup.players.map((p) => p.color);
@@ -308,6 +309,7 @@ $("#resumeBtn").onclick = () => {
 };
 $("#heroCont").onclick = () => $("#resumeBtn").click();
 if ($("#heroRules")) $("#heroRules").onclick = () => go("rules");
+if ($("#heroQuick")) $("#heroQuick").onclick = () => $("#startBtn").click();
 if ($("#levelSel")) $("#levelSel").value = String(suggestedLevel());
 document.querySelectorAll(".h2nav [data-go],#setupPanel [data-go],#setupPanel2 [data-go]").forEach(
   (b) =>

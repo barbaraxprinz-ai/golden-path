@@ -4586,3 +4586,13 @@ html:not(.light) .growwho {
 .toast.on {
   transform: translateX(-50%);
 }
+
+.gcircle {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  margin: 4px auto 6px;
+}
+html:not(.light) .gcircle text[fill="#9a6a10"] {
+  fill: #f6d77e;
+}

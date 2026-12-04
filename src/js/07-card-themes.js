@@ -1,5 +1,10 @@
 /* ===================== CARD THEMES ===================== */
 const TH = {
+  empathy: {
+    bg: "radial-gradient(circle at 50% 22%,#8a3a5a 0,#4a1f4e 38%,#24102e 72%,#120818 100%)",
+    tx: "#fff0f4",
+    ac: "#ffb3c8",
+  },
   choice: {
     bg: "radial-gradient(circle at 50% 22%,#6a5420 0,#16255a 38%,#0b1433 72%,#070c22 100%)",
     tx: "#fbf3dc",

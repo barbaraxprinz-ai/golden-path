@@ -73,6 +73,7 @@ function renderCards() {
     ["colors"],
     ["prayers"],
     ["together"],
+    ["empathy"],
     ["steps"],
     ["loops"],
   ];
@@ -534,8 +535,8 @@ function renderCards() {
         return mini(
           d.name,
           esc(c.place || c.title),
-          esc(c.text),
-          c.prompt ? esc(c.prompt) : "",
+          esc(libSel === "empathy" ? c.text.replace(/\{name\}/g, "the traveller") : c.text),
+          libSel === "empathy" ? "Alone: " + esc(c.solo) : c.prompt ? esc(c.prompt) : "",
           libSel === "pearls" ? emblem("pearl") : emblem("sym", sym),
           libSel,
           libSel === "animals" ? AEMOJI[c.title] || "🐾" : "",
