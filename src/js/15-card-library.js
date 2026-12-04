@@ -533,7 +533,7 @@ function renderCards() {
           );
         return mini(
           d.name,
-          esc(c.title),
+          esc(c.place || c.title),
           esc(c.text),
           c.prompt ? esc(c.prompt) : "",
           libSel === "pearls" ? emblem("pearl") : emblem("sym", sym),

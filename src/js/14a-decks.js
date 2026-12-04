@@ -235,7 +235,8 @@ function drawDeck(deck) {
     if (deck === "animals") {
       openCard({
         ...base,
-        sub: "Power Animal",
+        title: esc(card.place || card.title),
+        sub: "Power Animal · " + esc(card.title),
         corner2: AEMOJI[card.title] || "🐾",
         emb: animalEmb(card.title),
         text: esc(card.text),
