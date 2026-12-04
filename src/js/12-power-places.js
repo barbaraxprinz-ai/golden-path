@@ -670,3 +670,22 @@ function goldenBoxHTML() {
     `<div class="hint" style="margin:4px 0 10px">Between a wish and its fulfilment lies the whole path.</div>`
   );
 }
+
+/* ===== Lifted by Light – a ray lifts you inside: not faster, but higher =====
+   Inspired by Barbara's stone labyrinth in South England that seemed to rise above the grass.
+   The board gently rises (transform/opacity on the HTML wrapper only, finite, reduced-motion safe). */
+const RAY_SVG = `<svg class="emb" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#f2cf6b" stop-opacity="0"/></linearGradient></defs><path d="M48 6 h24 l20 104 h-64z" fill="url(#rayG)" opacity=".75"/><ellipse cx="60" cy="96" rx="34" ry="9" fill="none" stroke="#f2cf6b" stroke-width="2"/><ellipse cx="60" cy="96" rx="22" ry="5.5" fill="none" stroke="#f6d77e" stroke-width="1.5"/><ellipse cx="60" cy="96" rx="10" ry="2.6" fill="#f6d77e"/><path d="M51 70 l9-9 l9 9 M51 82 l9-9 l9 9" fill="none" stroke="#fff6d6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function liftedView(after) {
+  const w = $(".boardwrap");
+  if (!w || matchMedia("(prefers-reduced-motion: reduce)").matches) return after();
+  S.busy = true;
+  w.classList.remove("lifted");
+  void w.offsetWidth;
+  w.classList.add("lifted");
+  toast("✦ For a moment you see your path from above.");
+  setTimeout(() => {
+    w.classList.remove("lifted");
+    S.busy = false;
+    after();
+  }, 2600);
+}

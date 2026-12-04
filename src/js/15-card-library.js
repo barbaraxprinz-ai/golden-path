@@ -295,7 +295,7 @@ function renderCards() {
         }[libSel];
         if (libSel === "elevator")
           return mini(
-            "Elevator " + c.n + " of 10",
+            "Ray of Light " + c.n + " of 10",
             esc(c.title),
             esc(c.text),
             "“" + esc(c.affirmation) + "”",

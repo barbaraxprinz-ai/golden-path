@@ -4713,3 +4713,44 @@ html:not(.light) .gcircle text[fill="#9a6a10"] {
   outline: 3px solid #3a2600;
   outline-offset: 2px;
 }
+
+/* Lifted by Light: the board gently rises, like a labyrinth lifting out of the grass */
+.boardwrap.lifted {
+  animation: liftUp 2.6s ease-in-out 1;
+}
+.boardwrap.lifted::after {
+  content: "";
+  position: absolute;
+  inset: -6% 20% 30% 20%;
+  pointer-events: none;
+  background: linear-gradient(180deg, #fff6d6cc, #f2cf6b00);
+  border-radius: 40%;
+  opacity: 0;
+  animation: liftRay 2.6s ease-in-out 1;
+}
+@keyframes liftUp {
+  0%,
+  100% {
+    transform: none;
+  }
+  40%,
+  70% {
+    transform: translateY(-14px) scale(1.035);
+  }
+}
+@keyframes liftRay {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  40%,
+  70% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boardwrap.lifted,
+  .boardwrap.lifted::after {
+    animation: none;
+  }
+}

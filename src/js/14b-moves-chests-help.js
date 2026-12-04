@@ -25,6 +25,8 @@ function moveText(e) {
       lift5: "The elevator lifts you 5 fields up!",
       lift7: "The elevator lifts you 7 fields toward the light!",
       liftAll: "You rise 3 fields – and lift everyone else 1 field",
+      rise: "+1 energy · see your path from above",
+      riseAll: "+1 energy for everyone · see your path from above",
       mars3: "Walk 3 fields – then 1 step back is given",
       bridgeCard: "Cross the Bridge of Light: draw a Bridge card",
       swap: "Swap places with a companion if you both agree · +1 Knowledge Token each",
@@ -417,16 +419,41 @@ function askHelp() {
    Occasional "energy check" on landing: energy drainers (−1, with a recharge tip) when the battery is
    fairly full, the "Smart Energy" choice (+1) when it is low. Knob: window.ENERGY_P */
 const DRAINERS = [
-  ["☁️", "Worry Cloud", "You worried about tomorrow all day. Worry eats energy.", "Come back to now – take one slow breath."],
+  [
+    "☁️",
+    "Worry Cloud",
+    "You worried about tomorrow all day. Worry eats energy.",
+    "Come back to now – take one slow breath.",
+  ],
   ["🙊", "Yes, But No", "You said yes, but your heart said no.", "A kind “no” protects your light."],
   ["📱", "Screen Glow", "Hours on the screen – your eyes and your heart are tired.", "Look at the sky for one minute."],
-  ["🐢", "Hurry, Hurry", "You hurried from one thing to the next and forgot to breathe.", "Slow down. Keep it simple – just walk."],
-  ["🪨", "Heavy Words", "Someone said unkind words, and you carry them with you.", "Put them down – they are not yours to carry."],
+  [
+    "🐢",
+    "Hurry, Hurry",
+    "You hurried from one thing to the next and forgot to breathe.",
+    "Slow down. Keep it simple – just walk.",
+  ],
+  [
+    "🪨",
+    "Heavy Words",
+    "Someone said unkind words, and you carry them with you.",
+    "Put them down – they are not yours to carry.",
+  ],
   ["🌙", "No Rest", "You forgot to rest today.", "Even the sun sets every evening."],
 ];
-const CHARGERS = [["🌳", "Nature"], ["🎵", "A song"], ["🤗", "A hug"], ["😴", "Rest"], ["😂", "Laughing"], ["🙏", "A prayer"]];
+const CHARGERS = [
+  ["🌳", "Nature"],
+  ["🎵", "A song"],
+  ["🤗", "A hug"],
+  ["😴", "Rest"],
+  ["😂", "Laughing"],
+  ["🙏", "A prayer"],
+];
 function batterySVG(e, big) {
-  const w = big ? 120 : 24, h = big ? 54 : 11, pad = big ? 5 : 1.5, segW = (w - 6 - pad * 2) / EMAX;
+  const w = big ? 120 : 24,
+    h = big ? 54 : 11,
+    pad = big ? 5 : 1.5,
+    segW = (w - 6 - pad * 2) / EMAX;
   const col = e <= 1 ? "#e0604a" : e <= 2 ? "#e6b04a" : "#5cc07e";
   let segs = "";
   for (let i = 0; i < EMAX; i++)
@@ -447,7 +474,17 @@ function energyCheck(p, next) {
       text: d[2],
       prompt: "Recharge tip: " + d[3],
       reward: "−1 energy · you know now what drains you",
-      acts: [["I take care of my battery ✦", () => { closeCard(); refresh(); next && next(); }, "gold"]],
+      acts: [
+        [
+          "I take care of my battery ✦",
+          () => {
+            closeCard();
+            refresh();
+            next && next();
+          },
+          "gold",
+        ],
+      ],
     });
     return;
   }
@@ -458,13 +495,16 @@ function energyCheck(p, next) {
     emb: `<div style="text-align:center">${batterySVG(e, true)}</div>`,
     text: "What fills your battery? What drains it? Choose one thing today that gives you light.",
     prompt: "Do it for real today – even for one minute.",
-    acts: CHARGERS.map(([ic, t]) => [ic + " " + t, () => {
-      energy(p, 1);
-      log("🔋 " + p.name + " recharges: " + t + " (+1 energy).");
-      closeCard();
-      toast("🔋 +1 energy – " + t.toLowerCase() + " fills your battery");
-      refresh();
-      next && next();
-    }]),
+    acts: CHARGERS.map(([ic, t]) => [
+      ic + " " + t,
+      () => {
+        energy(p, 1);
+        log("🔋 " + p.name + " recharges: " + t + " (+1 energy).");
+        closeCard();
+        toast("🔋 +1 energy – " + t.toLowerCase() + " fills your battery");
+        refresh();
+        next && next();
+      },
+    ]),
   });
 }

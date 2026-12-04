@@ -329,20 +329,21 @@ function drawDeck(deck) {
         ...base,
         th: "elevator",
         title: esc(card.title),
-        sub: "Elevator " + card.n + " of 10 · Lift Me Up",
-        emb: `<svg class="emb" viewBox="0 0 120 120"><rect x="30" y="14" width="60" height="92" rx="6" fill="#f2cf6b22" stroke="#f2cf6b" stroke-width="2"/><line x1="60" y1="14" x2="60" y2="106" stroke="#f2cf6b" stroke-width="1.5"/><path d="M60 36 l-14 16 h9 v22 h10 v-22 h9z" fill="#f6d77e"/><text x="60" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#f6d77e" font-family="Georgia,serif">${card.n}</text></svg>`,
+        sub: "Ray of Light " + card.n + " of 10 · Not faster – higher",
+        emb: RAY_SVG,
         text: esc(card.text),
         prompt: "“" + esc(card.affirmation) + "”",
         reward: moveText(card.effect),
         acts: [
           [
-            "Lift me up ⇧",
+            "Lift me up ✦",
             () => {
               closeCard();
-              sfx("fly");
-              energy(p, 1);
-              log(p.name + " takes the elevator: " + card.title + ".");
-              applyMove(card.effect);
+              chime("heart");
+              if (card.effect === "riseAll") S.players.forEach((q) => !q.done && energy(q, 1));
+              else energy(p, 1);
+              log(p.name + " is lifted by light: " + card.title + ".");
+              liftedView(() => nextTurn());
             },
           ],
         ].concat(swap),

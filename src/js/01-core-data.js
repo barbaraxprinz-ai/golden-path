@@ -44,7 +44,7 @@ const D3 = window.GAME_DATA3 || {};
 if (D3.prayers && DK.prayers) DK.prayers.cards = DK.prayers.cards.concat(D3.prayers);
 if (D3.bridge) DK.bridge = { name: "Bridge of Light · Here & There", color: "#8fa8ff", cards: D3.bridge };
 if (D3.treasures) DK.treasures = { name: "Treasures of the Path", color: "#f2cf6b", cards: D3.treasures };
-if (D3.elevator) DK.elevator = { name: "Elevator · Lift Me Up", color: "#f6d77e", cards: D3.elevator };
+if (D3.elevator) DK.elevator = { name: "Lifted by Light", color: "#f6d77e", cards: D3.elevator };
 if (D3.film) DK.film = { name: "Director's Chair · The Film of Your Life", color: "#d98a5a", cards: D3.film };
 if (D3.helping) DK.helping = { name: "Helping Hands & Open Doors", color: "#8fd0a8", cards: D3.helping };
 if (D3.held) DK.held = { name: "Held & Guided · Words of Light", color: "#f6e3a8", cards: D3.held };
@@ -324,7 +324,7 @@ const T = {
   q: { deck: "lightenergy", name: "Light & Energy", sym: "⚡" },
   d: { deck: "riddles", name: "Riddle Door", sym: "🔐" },
   m: { deck: "rooms", name: "Rooms of Imagination", sym: "🎨" },
-  "^": { deck: "elevator", name: "Elevator · Lift Me Up", sym: "⇧" },
+  "^": { deck: "elevator", name: "Lifted by Light", sym: "⇧" },
   p: { deck: "empathy", name: "Heart to Heart", sym: "❣" },
   f: { deck: "carOfLife", name: "The Car of Life", sym: "🚗" },
   i: { deck: "extraSenses", name: "Your Extra Senses", sym: "👁" },
@@ -372,7 +372,7 @@ const DESC = {
   c: "The Blank Canvas: your life is not a finished story. Choose a colour and paint your next step.",
   "!": "A funny moment or a happy coincidence – laugh together and enjoy the little gift of life.",
   "~": "A portal opens: choose a journey – a forest path, a crystal cave, the stars … – and live three magical steps there. You return with a gift.",
-  "^": "Elevator · Lift Me Up: empowerment! You are lifted several fields forward – unique and special.",
+  "^": "Lifted by Light: a ray of light lifts you – not faster, but higher. Your energy rises, and for a moment you see your path from above.",
   T: "Director's Chair: you are producer, director, author and actor of the film of your life. Who do you want to be?",
   D: "Stepping stones in the water: the sunshine hides the next step. Pause, change your angle – and a new path appears. Everything is possible.",
   X: "Helping Hands & Open Doors: a mentor, a kind word, a song, a symbol, a door that opens – help is always near.",
