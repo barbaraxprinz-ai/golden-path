@@ -4696,3 +4696,20 @@ html:not(.light) .gcircle text[fill="#9a6a10"] {
   font-size: 1.12rem;
   line-height: 1.5;
 }
+
+.tp-heart {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  font: 600 1.05rem var(--serif);
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #d9a93c;
+  background: #fffaf0;
+  color: #5a3e00;
+  cursor: pointer;
+}
+.tp-heart:focus-visible {
+  outline: 3px solid #3a2600;
+  outline-offset: 2px;
+}

@@ -122,6 +122,7 @@ function renderPlay() {
     });
   } else {
     add(S.rolled ? "Walking…" : "Roll the dice", roll, "gold", !!S.rolled);
+    if (!S.rolled && !S.busy && !learning() && p.pos < N) add("💛 A heart step", heartStep, "ghost", false);
     if (!S.rolled && !S.busy) {
       const ex = document.createElement("div");
       ex.className = "extras";
@@ -384,7 +385,7 @@ function turnBanner(p) {
     o.style.setProperty("--pc", p.color || "#c9952e");
     o.innerHTML = `<div class="tp-card"><div class="tp-tok" style="background:${p.color || "#c9952e"}">${esc((p.name || "?").trim()[0] || "✦").toUpperCase()}</div>
       <div class="tp-name">${esc(p.name)}</div><div class="tp-msg">✦ it’s your step! ✦</div>
-      <button class="tp-roll" type="button">🎲 Roll the dice</button><button class="tp-later" type="button">Not yet</button></div>`;
+      <button class="tp-roll" type="button">🎲 Roll the dice</button>${!learning() && p.pos < N ? `<button class="tp-heart" type="button">💛 A heart step</button>` : ""}<button class="tp-later" type="button">Not yet</button></div>`;
     o.querySelector(".tp-roll").onclick = () => {
       closeTurnPop();
       setTimeout(() => {
@@ -393,6 +394,7 @@ function turnBanner(p) {
         else roll();
       }, 120);
     };
+    if (o.querySelector(".tp-heart")) o.querySelector(".tp-heart").onclick = () => heartStep();
     o.querySelector(".tp-later").onclick = closeTurnPop;
     o.classList.add("on");
     if (typeof tone === "function")
@@ -421,6 +423,19 @@ function refresh() {
   renderDock();
 }
 const WFACES = ["X", -1, 1, 2, 3, 4];
+/* Free will: instead of rolling, a traveller may choose one slow, conscious step ("a heart step").
+   The field they reach still opens its card – slower, but with full presence. */
+function heartStep() {
+  if (!S || S.busy || S.rolled) return;
+  closeTurnPop();
+  const p = cur();
+  S.rolled = 1;
+  S.busy = true;
+  log(p.name + " chooses a heart step – one slow, conscious step.");
+  toast("💛 " + p.name + " chooses a heart step.");
+  walk(1);
+  renderPlay();
+}
 function roll() {
   if (!S || S.busy || S.rolled) return;
   closeTurnPop();
