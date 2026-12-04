@@ -47,7 +47,7 @@ Barbara is **not technical**. She does not really know what a "repo", "GitHub", 
 ## The project
 
 A spiritual, non-competitive board game as a web app, in English.
-Core ideas: a classic 7-circuit labyrinth with 40 fields, 12 rays, 12 gemstone gates plus the Golden Gate (13 gates), a Golden Heart in the center, golden steps (a conscious pause and a heart decision; a reward, not a speed-up), loops of reflection at the turning points, Pearls of Wisdom, Knowledge Tokens (earned by helping others), 7 Core Keys, archetypes (Seeker, Healer, Creator, Guide). Nobody wins; everyone arrives together. 1 traveller alone or 2–7 players on one device (age 9+; every group step needs a solo version); online play on separate devices is a planned next step. Optional path of 40 fields + 40 baby steps (80 steps).
+Core ideas: a classic 7-circuit labyrinth with 40 fields, 12 rays, 12 gemstone gates plus the Golden Gate (13 gates), a Golden Heart in the center, golden steps (a conscious pause and a heart decision; a reward, not a speed-up), loops of reflection at the turning points, Pearls of Wisdom, Knowledge Tokens (earned by helping others), 7 Core Keys, archetypes (Seeker, Healer, Creator, Guide). Nobody wins; everyone arrives together. 1 traveller alone or 2–7 players on one device (age 10+; every group step needs a solo version); online play on separate devices is a planned next step. Optional path of 40 fields + 40 baby steps (80 steps).
 
 ### Files
 
