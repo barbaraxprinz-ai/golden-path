@@ -74,6 +74,7 @@ if (D3.moments) DK.moments = { name: "Moments of Life · Ups & Downs", color: "#
 if (D3.breath) DK.breath = { name: "Ruach · Breath of Wind", color: "#a8d4e8", cards: D3.breath };
 if (D3.chalice) DK.chalice = { name: "The Chalice", color: "#4aa0c8", cards: D3.chalice };
 if (D3.guides) DK.guides = { name: "Your Guides", color: "#c8a8e8", cards: D3.guides };
+if (D3.teachersAround) DK.teachersAround = { name: "Teachers All Around", color: "#d8a050", cards: D3.teachersAround };
 if (D3.teacher) DK.teacher = { name: "Become the Teacher", color: "#d8a050", cards: D3.teacher };
 if (D3.again) DK.again = { name: "Walk It Again", color: "#8ab890", cards: D3.again };
 if (D3.colors40 && DK.colors) {

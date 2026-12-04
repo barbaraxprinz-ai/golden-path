@@ -1,4 +1,5 @@
 function drawDeck(deck) {
+  if (deck === "teacher" && DK.teachersAround && Math.random() < 0.6) deck = "teachersAround";
   if (
     S &&
     DK.talents &&
@@ -911,6 +912,28 @@ function drawDeck(deck) {
               log(p.name + " chooses love: " + card.title + ".");
               applyMove(card.effect);
             },
+          ],
+        ].concat(swap),
+      });
+      return;
+    }
+    if (deck === "teachersAround") {
+      openCard({
+        ...base,
+        th: { gem: "#c88a3a" },
+        sub: "Everyone can be your teacher",
+        emb: emblem("sym", card.icon || "✎"),
+        text: esc(card.text),
+        prompt: esc(card.prompt),
+        reward: "◯ a pearl may come",
+        acts: [
+          [
+            "Thank you, teacher ✎",
+            done(() => {
+              maybePearl(p);
+              chime("pearl");
+              log(p.name + " remembers a teacher: " + card.title + ".");
+            }),
           ],
         ].concat(swap),
       });
