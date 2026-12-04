@@ -148,7 +148,7 @@ function resolve(pos) {
       html:
         `<p style="font-size:.92rem;color:#e9d9ae">“${esc(g.affirmation)}”</p>` +
         (D3.gateWisdom && D3.gateWisdom[gi]
-          ? `<div class="gatedeep"><div class="gd-h">${esc(D3.gateWisdom[gi].angel)} · Gate of the ${esc(D3.gateWisdom[gi].dir)}</div>${esc(D3.gateWisdom[gi].deep)}<div class="gd-s">${esc((D3.gateBlessings || [])[gi] || "A gate of a single pearl – never shut.")}</div></div>`
+          ? `<div class="gatedeep"><div class="gd-h">${esc(D3.gateWisdom[gi].angel)} · Gate of the ${esc(D3.gateWisdom[gi].dir)}${D3.gateWisdom[gi].element ? " · " + esc(D3.gateWisdom[gi].element) : ""}</div>${esc(D3.gateWisdom[gi].deep)}<div class="gd-s">${esc((D3.gateBlessings || [])[gi] || "A gate that is never shut.")}</div></div>`
           : "") +
         (D3.pathLaws && D3.pathLaws[gi]
           ? `<p class="lawline">✦ Law of the Path · ${esc(D3.pathLaws[gi][0])}<br><i>${esc(D3.pathLaws[gi][1])}</i></p>`
