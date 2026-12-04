@@ -315,7 +315,7 @@ function meTime(p) {
     deck: "Me-time",
     title: "Time just for you",
     emb: emblem("sym", "🕊"),
-    text: "Taking time for yourself is part of the path. Breathe, stretch, have a sip of tea – the others wait with love.",
+    text: "A pause is not laziness. It is the moment the light can work in you. Breathe, stretch, have a sip of tea – the others wait with love.",
     prompt: D3.upliftVibes ? esc(D3.upliftVibes[(Math.random() * D3.upliftVibes.length) | 0]) : "",
     timer: 60,
     reward: "+1 energy",
