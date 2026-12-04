@@ -75,6 +75,7 @@ function renderCards() {
     ["together"],
     ["empathy"],
     ["carOfLife"],
+    ["extraSenses"],
     ["teachersAround"],
     ["quietFeathers"],
     ["steps"],

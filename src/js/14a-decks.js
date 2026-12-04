@@ -1436,6 +1436,28 @@ function drawDeck(deck) {
       });
       return;
     }
+    if (deck === "extraSenses") {
+      openCard({
+        ...base,
+        th: { gem: "#9f7fd8" },
+        sub: "We are more than five senses",
+        emb: emblem("sym", card.icon || "👁"),
+        text: esc(card.text),
+        prompt: esc(card.prompt),
+        reward: "◯ a pearl may come",
+        acts: [
+          [
+            "I noticed ✓",
+            done(() => {
+              maybePearl(p);
+              chime("pearl");
+              log(p.name + " explores an extra sense: " + card.title + ".");
+            }),
+          ],
+        ].concat(swap),
+      });
+      return;
+    }
     if (deck === "carOfLife") {
       openCard({
         ...base,
