@@ -54,8 +54,12 @@ function welcomeSong() {
     w.audio.preload = "none";
     w.audio.onended = () => (w.playing = false);
   }
+  // Only ever one song at a time: stop any music-tab song first.
   try {
-    if (Music.audio && !Music.audio.paused) Music.audio.pause();
+    if (Music.audio && !Music.audio.paused) {
+      Music.audio.pause();
+      if ($("#nowPlaying")) $("#nowPlaying").textContent = "Paused";
+    }
   } catch (e) {}
   w.audio.currentTime = 0;
   w.playing = true;

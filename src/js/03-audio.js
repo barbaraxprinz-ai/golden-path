@@ -418,6 +418,11 @@ function musicPill() {
   document.body.classList.toggle("music-on", on && !bw);
 }
 ["play", "playing", "pause", "ended", "emptied"].forEach((ev) => Music.audio.addEventListener(ev, musicPill));
+// Only ever one song at a time: when a music-tab song starts, the welcome song stops.
+// (welcomeSong() in 14c pauses Music.audio the other way round.)
+Music.audio.addEventListener("play", () => {
+  if (typeof stopWelcome === "function" && WelcomeSong.playing) stopWelcome();
+});
 $("#musicPillStop").onclick = () => {
   Music.audio.pause();
   $("#nowPlaying").textContent = "Paused";
