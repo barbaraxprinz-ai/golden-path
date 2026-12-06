@@ -38,9 +38,9 @@ function softVoice() {
 }
 // The welcome song "Welcome, Traveler" (Barbara's own Suno song) – one button, tap again to stop.
 const WelcomeSong = { audio: null, playing: false };
-function stopWelcome() {
+function stopWelcome(gently) {
   const w = WelcomeSong;
-  if (w.audio) w.audio.pause();
+  if (w.audio) gently ? fadeOut(w.audio) : w.audio.pause();
   w.playing = false;
 }
 function welcomeSong() {
@@ -57,10 +57,11 @@ function welcomeSong() {
   // Only ever one song at a time: stop any music-tab song first.
   try {
     if (Music.audio && !Music.audio.paused) {
-      Music.audio.pause();
+      fadeOut(Music.audio);
       if ($("#nowPlaying")) $("#nowPlaying").textContent = "Paused";
     }
   } catch (e) {}
+  stopFade(w.audio);
   w.audio.currentTime = 0;
   w.playing = true;
   const p = w.audio.play();

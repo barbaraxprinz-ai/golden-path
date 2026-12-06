@@ -222,6 +222,89 @@ function playRole(r) {
   return true;
 }
 const Music = { songs: BUILTIN.slice(), idx: -1, audio: new Audio(), db: null };
+/* ---------- One song at a time, fading into stillness ----------
+   Barbara: "Let the song fade into stillness when another song is going to start."
+   Volume fade where the browser allows it; on iPhone (volume is fixed) a Web Audio gain is used
+   for our own song files only – external links would go silent through Web Audio, so those just stop. */
+function canSetVolume(a) {
+  try {
+    const v = a.volume;
+    a.volume = v > 0.5 ? v - 0.01 : v + 0.01;
+    const ok = Math.abs(a.volume - v) > 0.001;
+    a.volume = v;
+    return ok;
+  } catch (e) {
+    return false;
+  }
+}
+function ownFile(src) {
+  return (
+    /^(blob:|data:)/.test(src) || (src && new URL(src, location.href).origin === location.origin) || /^file:/.test(src)
+  );
+}
+function gainFor(a) {
+  if (a._gain) return a._gain;
+  const c = ac();
+  if (!c || !ownFile(a.currentSrc || a.src)) return null;
+  if (a === Music.audio && Music.songs.some((x) => x.url && !ownFile(x.src))) return null;
+  try {
+    const n = c.createMediaElementSource(a);
+    a._gain = c.createGain();
+    n.connect(a._gain).connect(c.destination);
+    return a._gain;
+  } catch (e) {
+    return null;
+  }
+}
+function fadeOut(a, done, ms = 1600) {
+  const fin = () => done && done();
+  if (!a || a.paused) return fin();
+  clearInterval(a._fadeT);
+  const steps = 20,
+    dt = ms / steps;
+  let k = 0;
+  if (canSetVolume(a)) {
+    const v0 = a._vol != null ? a._vol : a.volume;
+    a._vol = v0;
+    a._fadeT = setInterval(() => {
+      k++;
+      a.volume = Math.max(0, v0 * (1 - k / steps));
+      if (k >= steps) {
+        clearInterval(a._fadeT);
+        a.pause();
+        a.volume = v0;
+        a._vol = null;
+        fin();
+      }
+    }, dt);
+    return;
+  }
+  const g = gainFor(a);
+  if (!g) {
+    a.pause();
+    return fin();
+  }
+  const c = ac();
+  g.gain.cancelScheduledValues(c.currentTime);
+  g.gain.setValueAtTime(g.gain.value || 1, c.currentTime);
+  g.gain.linearRampToValueAtTime(0, c.currentTime + ms / 1000);
+  a._fadeT = setTimeout(() => {
+    a.pause();
+    g.gain.setValueAtTime(1, ac().currentTime);
+    fin();
+  }, ms);
+}
+function stopFade(a) {
+  if (!a) return;
+  clearInterval(a._fadeT);
+  clearTimeout(a._fadeT);
+  if (a._vol != null) {
+    a.volume = a._vol;
+    a._vol = null;
+  }
+  if (a._gain) a._gain.gain.setValueAtTime(1, ac().currentTime);
+}
+
 Music.audio.preload = "none";
 Music.audio.volume = 0.6;
 Music.audio.onended = () => musicNext();
@@ -337,6 +420,18 @@ function musicPlay(i) {
     return;
   }
   if (i == null || Music.songs[i]?.link) i = P[0];
+  if (typeof WelcomeSong !== "undefined" && WelcomeSong.playing) stopWelcome(true);
+  if (!Music.audio.paused && !Music.audio._fading) {
+    // the song that is playing fades into stillness first
+    Music.audio._fading = true;
+    $("#nowPlaying").textContent = "♪ …";
+    fadeOut(Music.audio, () => {
+      Music.audio._fading = false;
+      musicPlay(i);
+    });
+    return;
+  }
+  stopFade(Music.audio);
   Music.idx = i;
   Music.audio.src = Music.songs[i].src;
   $("#nowPlaying").textContent = "♪ loading " + Music.songs[i].name + " …";
@@ -421,7 +516,7 @@ function musicPill() {
 // Only ever one song at a time: when a music-tab song starts, the welcome song stops.
 // (welcomeSong() in 14c pauses Music.audio the other way round.)
 Music.audio.addEventListener("play", () => {
-  if (typeof stopWelcome === "function" && WelcomeSong.playing) stopWelcome();
+  if (typeof stopWelcome === "function" && WelcomeSong.playing) stopWelcome(true);
 });
 $("#musicPillStop").onclick = () => {
   Music.audio.pause();
