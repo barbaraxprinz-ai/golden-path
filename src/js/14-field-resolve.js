@@ -177,7 +177,7 @@ function resolve(pos) {
       th: "pearls",
       deck: "Stillness Round",
       title: "Listen to the silence",
-      emb: "", // no emblem: timer, word and button stay together on one page
+      emb: newNote("still", "the Stillness Round"), // no emblem: timer, word and button stay on one page
       text: "Close your eyes. Breathe slowly. For 30 seconds simply listen – inside you and around you.",
       prompt: solo
         ? "Then write down <b>one word</b> that came to you – an image, a feeling, a colour, a name."

@@ -1572,7 +1572,7 @@ function drawDeck(deck) {
       title: "Two cards wait for you",
       sub: "Which one calls you?",
       corner: deckSym(deck),
-      emb: emblem("sym", "⇄"),
+      emb: newNote("choose", "two cards to choose from") || emblem("sym", "⇄"),
       text: "Take one breath. Then choose the card that speaks to your heart.",
       acts: [
         ["✦ " + esc(DK[deck].cards[i1].title), pickOne(i1, i2), "opt"],

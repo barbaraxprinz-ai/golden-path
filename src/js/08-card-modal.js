@@ -291,6 +291,14 @@ function openCard(o) {
     };
     A.appendChild(h);
   }
+  // introduced once on this device (in the guided first journey the lessons explain them)
+  if (S && !S.over && A.querySelector(".packbtn") && typeof learning === "function" && !learning()) {
+    const hasGift = [...A.querySelectorAll(".packbtn")].some((x) => /Gift/.test(x.innerText));
+    if (hasGift && firstSeen("gift"))
+      setTimeout(() => toast("🎁 New: give a card to the traveller it is meant for."), 600);
+    else if (o.prompt && firstSeen("heart"))
+      setTimeout(() => toast("🤍 New: you never have to answer aloud – keep it in your heart."), 600);
+  }
   {
     const sm = [...A.querySelectorAll(".packbtn")];
     A.querySelectorAll(".btn").forEach((x) => {

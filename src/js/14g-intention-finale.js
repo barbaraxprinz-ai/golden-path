@@ -218,6 +218,7 @@ function signsOpening() {
           log("Signs on the way are shared – everyone +1 energy.");
           closeCard();
           refresh();
+          stageWelcome();
         },
       ],
       [
@@ -225,6 +226,7 @@ function signsOpening() {
         () => {
           closeCard();
           refresh();
+          stageWelcome();
         },
         "ghost",
       ],
@@ -247,4 +249,64 @@ function rememberCarry() {
       JSON.stringify({ items: S.players.map((q, i) => ({ name: q.name, text: carryFor(q, i) })) }),
     );
   } catch (e) {}
+}
+
+/* ===== Step by step: new things open journey by journey, and are introduced once ===== */
+function firstSeen(key) {
+  // true the first time a key is asked for on this device, then false
+  try {
+    const o = JSON.parse(localStorage.getItem("gp-seen") || "{}");
+    if (o[key]) return false;
+    o[key] = 1;
+    localStorage.setItem("gp-seen", JSON.stringify(o));
+  } catch (e) {}
+  return true;
+}
+function newNote(key, text) {
+  return firstSeen(key) ? `<div class="newnote">✦ New on your path: ${text}</div>` : "";
+}
+const STAGE_NEWS = {
+  2: {
+    deck: "Stage 2 · Deeper",
+    title: "New doors are open",
+    items: [
+      ["⇄", "Two cards", "– choose the one that calls you"],
+      ["🪄", "Magic cards", "– little gifts in your hand"],
+      ["✨", "Beam-ON", "– recharge at a place of power"],
+      ["🛡", "The Guardian", "– he stands beside you"],
+      ["🪽", "Big Flap of Wings", "– your angels keep you moving"],
+      ["✧", "Step out", "– a pit stop among the stars"],
+    ],
+  },
+  3: {
+    deck: "Stage 3 · The whole Golden Path",
+    title: "All doors are open",
+    items: [
+      ["✦", "More cards", "– new decks on the board"],
+      ["🌟", "More surprises", "– gifts, signs and wonders"],
+      ["♡", "Everything you know", "stays with you"],
+    ],
+  },
+};
+function stageWelcome() {
+  const lv = S && S.level;
+  const n = STAGE_NEWS[lv];
+  if (!n || S.over || !firstSeen("stage" + lv)) return;
+  openCard({
+    th: "gold",
+    deck: n.deck,
+    title: n.title,
+    emb: "",
+    html: `<div class="stagenews">${n.items.map(([i, b, t]) => `<div><span>${i}</span><p><b>${b}</b> ${t}</p></div>`).join("")}</div>`,
+    sub: "Each one shows itself when its moment comes.",
+    acts: [
+      [
+        "Let's walk ✦",
+        () => {
+          closeCard();
+          refresh();
+        },
+      ],
+    ],
+  });
 }
