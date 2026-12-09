@@ -178,12 +178,12 @@ function resolve(pos) {
       deck: "Stillness Round",
       title: "Listen to the silence",
       emb: newNote("still", "the Stillness Round"), // no emblem: timer, word and button stay on one page
-      text: "Close your eyes. Breathe slowly. For 30 seconds simply listen – inside you and around you.",
+      text: "Close your eyes. Breathe slowly. For 20 seconds simply listen – inside you and around you.",
       prompt: solo
         ? "Then write down <b>one word</b> that came to you – an image, a feeling, a colour, a name."
         : "Then each of you says <b>one word</b> that came – an image, a feeling, a colour, a name. No explaining. Simply receive each word.",
-      timer: 30,
-      timerLabel: "Start 30 seconds of stillness",
+      timer: 20,
+      timerLabel: "Start 20 seconds of stillness",
       input: solo ? "My word …" : "The words that came (optional) …",
       reward: "Everyone +1 pearl · +1 energy",
       acts: [

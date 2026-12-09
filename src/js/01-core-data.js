@@ -344,7 +344,7 @@ const DESC = {
   M: "A Togetherness task for the whole circle.",
   S: "A conscious pause and a decision from the heart. Reward: +1 pearl and a Core Key",
   L: "A crossing: take the Loop of Reflection (pause one turn, Loop card, +1 pearl) or continue.",
-  R: "Stillness round: everyone closes their eyes for 30 seconds – then each says one word that came. Everyone +1 pearl",
+  R: "Stillness round: everyone closes their eyes for 20 seconds – then each says one word that came. Everyone +1 pearl",
   G: "A gemstone gate of higher consciousness: answer its question and take the crystal.",
   H: "High Vibration: read the word, share a gratitude, create an affirmation. Everyone +1 pearl",
   Y: "A moment of gratitude: share when you felt it. +1 pearl",
