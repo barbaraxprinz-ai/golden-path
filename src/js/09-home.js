@@ -98,8 +98,12 @@ function renderHome() {
   $("#shufChk").onchange = (e) => (setup.shufDots = e.target.checked);
   $("#beyondChk").checked = !!setup.beyond;
   $("#beyondChk").onchange = (e) => (setup.beyond = e.target.checked);
-  $("#pathSel").value = setup.baby ? "80" : "40";
-  $("#pathSel").onchange = (e) => (setup.baby = e.target.value === "80");
+  if (setup.short == null) setup.short = journeysDone() === 0; // first journey on this device: short and gentle
+  $("#pathSel").value = setup.baby ? "80" : setup.short ? "20" : "40";
+  $("#pathSel").onchange = (e) => {
+    setup.baby = e.target.value === "80";
+    setup.short = e.target.value === "20";
+  };
   $("#archLib").innerHTML = D.archetypes
     .map(
       (a) =>
@@ -126,6 +130,7 @@ $("#startBtn").onclick = () => {
     setId: setup.setId,
     die: setup.die,
     baby: !!setup.baby,
+    short: !!setup.short && !setup.baby,
     beyond: !!setup.beyond,
     dotOrder: setup.shufDots && D2.dots ? shuffle(D2.dots.map((d, i) => i + 1)) : null,
     turn: 0,
@@ -191,7 +196,7 @@ $("#startBtn").onclick = () => {
     S.tunnels = {};
     S.cross = [];
   }
-  S.players.forEach((q) => giveMagic(q, true));
+  if (S.level > 1) S.players.forEach((q) => giveMagic(q, true));
   document.body.classList.remove("moon");
   log("The journey begins: “" + setObj().name + "”.");
   if (S.players.length === 1)

@@ -172,24 +172,32 @@ function resolve(pos) {
   }
   if (c === "R") {
     momentMusic();
+    const solo = S.players.length === 1;
     openCard({
       th: "pearls",
-      deck: "Stillness",
-      title: "Field of Stillness",
-      emb: emblem("pearl"),
-      text: "In stillness the path becomes visible. Everyone closes their eyes and breathes together.",
+      deck: "Stillness Round",
+      title: "Listen to the silence",
+      emb: "", // no emblem: timer, word and button stay together on one page
+      text: "Close your eyes. Breathe slowly. For 30 seconds simply listen – inside you and around you.",
+      prompt: solo
+        ? "Then write down <b>one word</b> that came to you – an image, a feeling, a colour, a name."
+        : "Then each of you says <b>one word</b> that came – an image, a feeling, a colour, a name. No explaining. Simply receive each word.",
       timer: 30,
-      reward: "Everyone +1 pearl",
+      timerLabel: "Start 30 seconds of stillness",
+      input: solo ? "My word …" : "The words that came (optional) …",
+      reward: "Everyone +1 pearl · +1 energy",
       acts: [
         [
-          "We kept the silence",
+          solo ? "I listened ✦" : "We listened ✦",
           done(() => {
+            const w = (($("#cardInput") || {}).value || "").trim().slice(0, 120);
+            if (w) (S.stillWords = S.stillWords || []).push(w);
             S.players.forEach((q) => {
               q.pearls++;
               energy(q, 1);
             });
             chime("pearl");
-            log("Shared stillness – everyone +1 pearl · +1 energy.");
+            log("Stillness round – everyone +1 pearl · +1 energy" + (w ? " · words: " + w : "") + ".");
           }),
         ],
       ],

@@ -1205,11 +1205,12 @@ details.more summary {
 }
 .subacts {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   justify-content: center;
 }
 .subacts .btn {
-  flex: 1;
+  flex: 1 1 40%;
   min-height: 44px;
   font-size: 0.95rem;
   padding: 8px 10px;
@@ -4753,4 +4754,80 @@ html:not(.light) .gcircle text[fill="#9a6a10"] {
   .boardwrap.lifted::after {
     animation: none;
   }
+}
+
+/* Gift a card · words of stillness · signs to carry into everyday life */
+.giftrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px dashed #d9b85f88;
+  border-radius: 12px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.giftrow > span {
+  flex-basis: 100%;
+  text-align: center;
+  font-style: italic;
+}
+.giftrow .giftto {
+  min-height: 44px;
+}
+.giftrow .giftto i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: -1px;
+}
+.carry {
+  margin: 6px 0 2px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.carrylast {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border-left: 3px solid #d9b85f;
+  border-radius: 8px;
+  background: rgba(217, 184, 95, 0.12);
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.carrylast b,
+.carrylast i {
+  display: block;
+}
+.stillwords {
+  margin: 8px 0 10px;
+  text-align: center;
+}
+.stillwords .sw-h {
+  font-family: var(--caps);
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  color: var(--ac);
+  margin-bottom: 6px;
+}
+.stillwords span {
+  display: inline-block;
+  margin: 3px 5px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+}
+.shortinvite {
+  margin: 8px 0 10px;
+  padding: 10px 12px;
+  border: 1px solid #d9b85f88;
+  border-radius: 12px;
+  font-size: 1rem;
+  line-height: 1.5;
 }

@@ -238,6 +238,58 @@ function openCard(o) {
       renderStatus();
     };
     A.appendChild(b);
+    // Gift: a card that seems meant for someone else goes into their backpack (+1 Knowledge Token for the giver)
+    const others = S.players.filter((r) => r !== q);
+    if (others.length && !(S.helpedThisTurn || {}).gift) {
+      const g = document.createElement("button");
+      g.className = "btn ghost small packbtn";
+      g.innerHTML = "🎁 Gift";
+      g.title = "Give this card to another traveller";
+      g.onclick = () => {
+        if (A.querySelector(".giftrow")) return;
+        const row = document.createElement("div");
+        row.className = "giftrow";
+        row.innerHTML = `<span>Who is this card meant for?</span>`;
+        others.forEach((r) => {
+          const gb = document.createElement("button");
+          gb.className = "btn ghost small giftto";
+          gb.innerHTML = `<i style="background:${r.color}"></i>${esc(r.name)}`;
+          gb.onclick = () => {
+            r.pack = r.pack || [];
+            if (r.pack.length >= PACKMAX) {
+              toast(r.name + "’s backpack is full – give it with words instead.");
+              return;
+            }
+            r.pack.push({ deck: c.deck, title: c.title, text: c.text, prompt: c.prompt, dkc: c.dkc, from: q.name });
+            q.tokens++;
+            (S.helpedThisTurn = S.helpedThisTurn || {}).gift = 1;
+            row.innerHTML = `<span>🎁 A gift for <b>${esc(r.name)}</b>. Tell them why this card is meant for them. <small>+1 Knowledge Token</small></span>`;
+            g.remove();
+            chime("pearl");
+            log(q.name + " gives the card “" + String(c.title).replace(/<[^>]*>/g, "") + "” to " + r.name + ".");
+            save();
+            renderStatus();
+          };
+          row.appendChild(gb);
+        });
+        A.appendChild(row);
+      };
+      A.appendChild(g);
+    }
+  }
+  // Every question may stay private: "I keep it in my heart"
+  if (S && !S.over && o.dk && o.prompt && !o.noLast && cur()) {
+    const h = document.createElement("button");
+    h.className = "btn ghost small packbtn";
+    h.innerHTML = "🤍 Keep in my heart";
+    h.title = "You do not have to answer aloud";
+    h.onclick = () => {
+      const pr = t.querySelector(".prompt");
+      if (pr) pr.innerHTML = "🤍 <i>Kept in the heart. That is welcome – simply go on.</i>";
+      h.remove();
+      log(cur().name + " keeps the answer in the heart.");
+    };
+    A.appendChild(h);
   }
   {
     const sm = [...A.querySelectorAll(".packbtn")];
@@ -810,7 +862,7 @@ function showPack() {
     ? pk
         .map(
           (x, i) =>
-            `<div class="packitem" style="--pc:${x.dkc || "#d9b85f"}"><div><span class="pk-deck">${esc(String(x.deck || "").replace(/<[^>]*>/g, ""))}</span><b>${String(x.title).replace(/<[^>]*>/g, "")}</b><span class="pk-text">${String(x.text).replace(/<(?!\/?(i|b|br)\b)[^>]*>/g, "")}</span></div><button class="btn ghost small" onclick="unpack(${i})" aria-label="Take it out of the backpack">Take out</button></div>`,
+            `<div class="packitem" style="--pc:${x.dkc || "#d9b85f"}"><div><span class="pk-deck">${esc(String(x.deck || "").replace(/<[^>]*>/g, ""))}${x.from ? ` · 🎁 from ${esc(x.from)}` : ""}</span><b>${String(x.title).replace(/<[^>]*>/g, "")}</b><span class="pk-text">${String(x.text).replace(/<(?!\/?(i|b|br)\b)[^>]*>/g, "")}</span></div><button class="btn ghost small" onclick="unpack(${i})" aria-label="Take it out of the backpack">Take out</button></div>`,
         )
         .join("")
     : `<p style="font-style:italic">Your backpack is still empty. When a card touches your heart, tap “🎒 Put it in my backpack”.</p>`;

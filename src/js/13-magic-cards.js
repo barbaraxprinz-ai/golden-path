@@ -1,7 +1,7 @@
 /* ===== Magic Recharge Cards: collect up to 3, play them when needed ===== */
 function giveMagic(q, silent) {
   const M = D3.magicCards || [];
-  if (!M.length) return false;
+  if (!M.length || (S && S.level === 1)) return false; // First Light: magic cards open on the next journey
   q.magic = q.magic || [];
   if (q.magic.length >= 3) return false;
   const i = (Math.random() * M.length) | 0;

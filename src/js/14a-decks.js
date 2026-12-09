@@ -1336,7 +1336,7 @@ function drawDeck(deck) {
         emb: HSUN.replace('class="hsun"', 'class="emb hsunbig"'),
         text: esc(card.text),
         prompt: "How do I charge my own battery in this moment? What do I need to re-charge or re-balance?",
-        reward: "+2 energy · ✨ a magic card",
+        reward: S.level === 1 ? "+2 energy" : "+2 energy · ✨ a magic card",
         acts: [
           [
             "Recharged " + HSUN,
@@ -1549,5 +1549,37 @@ function drawDeck(deck) {
       ].concat(swap),
     });
   };
-  show(draw(deck));
+  // Free choice (from the second stage on): two cards wait – the traveller chooses the one that calls.
+  const i1 = draw(deck);
+  const pile = S.piles[deck] || [];
+  if (
+    (S.level || 3) > 1 &&
+    !learning() &&
+    pile.length &&
+    DK[deck].cards.length >= 3 &&
+    !["choice", "chests", "journeys", "wheel", "wings2", "balance", "rise", "emotions"].includes(deck)
+  ) {
+    const i2 = pile.pop();
+    const pickOne = (a, b) => () => {
+      closeCard();
+      pile.unshift(b); // the other card waits at the bottom of the pile
+      show(a);
+    };
+    openCard({
+      th: deck === "colors" ? { col: DK[deck].cards[i1].hex } : deck,
+      dkc: DK[deck].color,
+      deck: DK[deck].name,
+      title: "Two cards wait for you",
+      sub: "Which one calls you?",
+      corner: deckSym(deck),
+      emb: emblem("sym", "⇄"),
+      text: "Take one breath. Then choose the card that speaks to your heart.",
+      acts: [
+        ["✦ " + esc(DK[deck].cards[i1].title), pickOne(i1, i2), "opt"],
+        ["✦ " + esc(DK[deck].cards[i2].title), pickOne(i2, i1), "opt"],
+      ],
+    });
+    return;
+  }
+  show(i1);
 }

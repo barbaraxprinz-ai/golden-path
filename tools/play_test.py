@@ -32,7 +32,7 @@ with sync_playwright() as p:
     t0=time.time();n=0;seen=set()
     while time.time()-t0<700:
         st=pg.evaluate("""(()=>{const m=document.querySelector('#modal.on');if(m){const d=document.querySelector('#tin .deck').innerText;const ta=document.querySelector('#cardInput');if(ta)ta.value='Joy';
-            const b=[...document.querySelectorAll('#tin .acts button')].filter(x=>!/Cancel|Not now|Listen|Play my|new journey|start fresh/i.test(x.innerText));if(b.length)b[Math.floor(Math.random()*b.length)].click();return 'M:'+d}
+            const b=[...document.querySelectorAll('#tin .acts button')].filter(x=>!/Cancel|Not now|Listen to|Play my|new journey|start fresh/i.test(x.innerText));if(b.length)b[Math.floor(Math.random()*b.length)].click();return 'M:'+d}
           if(!S||S.over)return 'OVER';const b=[...document.querySelectorAll('#actions button')].find(x=>/Roll|Complete|Send|Rest/.test(x.innerText));if(b&&!b.disabled){b.click();return 'R'}return 'W'})()""")
         if st=='OVER':break
         if st.startswith('M:'):seen.add(st[2:].split('·')[0].strip()[:24])

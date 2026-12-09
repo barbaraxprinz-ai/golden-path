@@ -138,12 +138,13 @@ function renderPlay() {
       };
       if (!S.helpedThisTurn.ask && (p.heartRest || 0) <= 0) addX("♡ Heart", askHelp);
       if (S.fog && !S.helpedThisTurn.fog && (p.energy || 0) > 0) addX("☀ Light into the fog", () => fogLight(p));
-      if ((p.magic || []).length) addX("🪄 Magic cards (" + p.magic.length + ")", () => magicHand(p));
-      if (!p.beamUsed) addX("✨ Beam-ON", () => powerMap(p));
-      if (!p.guardianUsed) addX("🛡 Guardian", () => guardianCard(p));
-      if (D3.bigWings && S.wingsTurn !== (S.turnNo || 0)) addX("🪽 Big Flap of Wings", () => bigWings(p));
+      const first = S.level === 1; // First Light: only Heart, Love, Together and Silence – powers open on the next journey
+      if (!first && (p.magic || []).length) addX("🪄 Magic cards (" + p.magic.length + ")", () => magicHand(p));
+      if (!first && !p.beamUsed) addX("✨ Beam-ON", () => powerMap(p));
+      if (!first && !p.guardianUsed) addX("🛡 Guardian", () => guardianCard(p));
+      if (!first && D3.bigWings && S.wingsTurn !== (S.turnNo || 0)) addX("🪽 Big Flap of Wings", () => bigWings(p));
       if (travellers.length && !S.helpedThisTurn.love) addX("❤ Love", () => loveMenu(travellers));
-      if (!p.steppedOut && p.pos > 0) addX("✧ Step out", stepOut);
+      if (!first && !p.steppedOut && p.pos > 0) addX("✧ Step out", stepOut);
       if (travellers.length && !S.helpedThisTurn.join)
         addX("🤝 Together", () =>
           pick("With whom do you walk this turn? Your roll moves you both.", travellers, (i) => {
@@ -267,7 +268,10 @@ function renderPlay() {
     }
   }
   $("#log").innerHTML = S.log.map((t) => `<div>${esc(t)}</div>`).join("");
+  // Field guide: only the kinds of fields that are on this journey's board
+  const onBoard = new Set(curMap());
   $("#legend").innerHTML = Object.entries(T)
+    .filter(([k]) => onBoard.has(k))
     .map(
       ([k, t]) =>
         `<span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="${k === "G" ? "#7d4fb3" : k === "S" ? "#d9b85f" : k === "Q" ? "#c98a2e" : k === "E" ? "#6ad08a" : k === "N" ? "#e6c463" : k === "O" ? "#fff1b0" : k === "V" ? "#7fc8f0" : k === "X" ? "#8fd0a8" : k === "D" ? "#1f4a8a" : k === "T" ? "#d98a5a" : k === "^" ? "#f6d77e" : k === "~" ? "#9a6ae0" : k === "!" ? "#ffb84a" : k === "c" ? "#e8c13a" : k === "h" ? "#7ab8d8" : k === "o" ? "#f2c83a" : k === "w" ? "#a8d4e8" : k === "k" ? "#4aa0c8" : k === "g" ? "#c8a8e8" : k === "t" ? "#d8a050" : k === "r" ? "#8ab890" : k === "l" ? "#e88aa8" : k === "n" ? "#d9a520" : k === "b" ? "#b89ae0" : k === "e" ? "#d0a040" : k === "a" ? "#e0a020" : k === "j" ? "#8a7a5a" : k === "z" ? "#2ac0d8" : k === "u" ? "#e02aa0" : k === "v" ? "#9ad0e8" : k === "s" ? "#ffc83a" : k === "y" ? "#e0b070" : k === "x" ? "#b880d0" : "#15120e"}" stroke="${k === "P" || k === "G" || k === "S" ? "none" : ringCol(k)}" stroke-width="2.6"/></svg>${t.name}</span>`,
@@ -504,6 +508,11 @@ function roll() {
         });
         return;
       }
+      const mv = S.short ? v * 2 : v; // short journey: every roll counts double
+      if (S.short && !S.shortTold) {
+        S.shortTold = true;
+        toast("⚡ A short journey: every roll counts double – you walk " + mv + " fields.");
+      }
       if (p.arch === "creator" && p.rerolls > 0) {
         S.busy = false;
         openCard({
@@ -514,11 +523,11 @@ function roll() {
             "As a Creator you may shape your path: " + p.rerolls + " re-roll" + (p.rerolls > 1 ? "s" : "") + " left.",
           acts: [
             [
-              "Walk " + v + " fields",
+              "Walk " + mv + " fields",
               () => {
                 closeCard();
                 S.busy = true;
-                walk(v);
+                walk(mv);
               },
             ],
             [
@@ -533,7 +542,7 @@ function roll() {
             ],
           ],
         });
-      } else walk(v);
+      } else walk(mv);
     }
   }, 65);
   renderPlay();

@@ -344,7 +344,7 @@ const DESC = {
   M: "A Togetherness task for the whole circle.",
   S: "A conscious pause and a decision from the heart. Reward: +1 pearl and a Core Key",
   L: "A crossing: take the Loop of Reflection (pause one turn, Loop card, +1 pearl) or continue.",
-  R: "Everyone keeps 30 seconds of silence. Everyone +1 pearl",
+  R: "Stillness round: everyone closes their eyes for 30 seconds – then each says one word that came. Everyone +1 pearl",
   G: "A gemstone gate of higher consciousness: answer its question and take the crystal.",
   H: "High Vibration: read the word, share a gratitude, create an affirmation. Everyone +1 pearl",
   Y: "A moment of gratitude: share when you felt it. +1 pearl",
@@ -426,7 +426,7 @@ function buildMap(set, seedIn, level) {
   const free = m.map((c, i) => (c ? null : i)).filter((x) => x !== null);
   let seed = (seedIn || [...set.id].reduce((a, c) => a * 31 + c.charCodeAt(0), 7)) % 2147483647 || 1;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  // every journey: 3 treasure chests, 2 golden steps, a recharge station, a portal, a funny moment and a blank canvas – the rest is drawn from the set's flavour
+  // every journey: 3 treasure chests, 2 golden steps, one field of stillness, a recharge station, a portal, a funny moment and a blank canvas – the rest is drawn from the set's flavour
   const flav = (MIX[set.id] || "PICAHM").split("").filter((c) => !"QS".includes(c));
   for (let i = flav.length - 1; i > 0; i--) {
     const j = (rnd() * (i + 1)) | 0;
@@ -439,7 +439,7 @@ function buildMap(set, seedIn, level) {
   }
   // stages of the journey: 1 = First Light (only the gentle basics), 2 = Deeper (core decks), 3 = all doors open
   const lv = level || 3;
-  const base = lv === 1 ? "QQQSSE~!p" : lv === 2 ? CORE : CORE + [...new Set(rot)].slice(0, 4).join("");
+  const base = lv === 1 ? "QQQSSRE~!p" : lv === 2 ? "R" + CORE : "R" + CORE + [...new Set(rot)].slice(0, 4).join("");
   let pool = base
     .split("")
     .filter((c) => T[c])

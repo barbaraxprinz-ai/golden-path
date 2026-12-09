@@ -1,5 +1,9 @@
 function askIntention(i) {
-  if (!S || i >= S.players.length) return;
+  if (!S) return;
+  if (i >= S.players.length) {
+    signsOpening();
+    return;
+  }
   const q = S.players[i];
   const IN = D3.intentions || [];
   openCard({
@@ -67,12 +71,20 @@ function finale() {
     `<div style="margin:6px 0 2px;font-family:var(--caps);letter-spacing:.14em;font-size:.75rem;color:var(--ac)">Your heart in the sky</div>` +
     heartSky(HEARTPTS.length, true) +
     `<div style="margin:6px 0 2px;font-family:var(--caps);letter-spacing:.14em;font-size:.75rem;color:var(--ac)">Your sky of light</div><svg viewBox="${LB.viewBox}" style="width:100%;max-width:300px;display:block;margin:4px auto;border-radius:50%;background:#070c22">${(drawBoard(), $("#board").innerHTML)}</svg><div style="font-size:.9rem;font-style:italic;margin-bottom:6px">Every lit field is a star you walked together – the path became a constellation.</div>`;
+  rememberCarry();
+  save();
   const paved = pavedCount();
   const html =
     (paved
       ? `<div class="paved"><span aria-hidden="true">💛</span> Together you paved ${paved} steps with love.<br><i>When Barbara was twelve, she asked her father why we are here. His answer was one word: Love. It is the greatest gift we receive – and the greatest gift we can give.</i></div>`
       : "") +
     sky +
+    ((S.stillWords || []).length
+      ? `<div class="stillwords"><div class="sw-h">Words from the stillness</div>${S.stillWords.map((w) => `<span>${esc(w)}</span>`).join("")}</div>`
+      : "") +
+    (S.short
+      ? `<div class="shortinvite">⚡ This was a short journey. The whole Golden Path waits for you – every gate, every turning point, and more time to listen.</div>`
+      : "") +
     `<div style="margin:8px 0 4px;font-family:var(--caps);letter-spacing:.14em;font-size:.75rem;color:var(--ac)">Values reached together</div><div class="vals big">${ALLVALUES.map((v) => `<span class="${together.includes(v) ? "" : "off"}">${esc(v)}</span>`).join("")}</div>` +
     S.players
       .map(
@@ -83,7 +95,7 @@ function finale() {
       .join(
         "",
       )}</div>${(q.journeys || []).length ? `<div style="font-size:.82rem;color:#cdbb92">Journeys: ${q.journeys.map(esc).join(", ")}</div>` : ""}${(q.crystals || []).length ? `<div style="font-size:.82rem">Crystals: ${q.crystals.map(esc).join(", ")}</div>` : ""}${q.animals.length ? `<div style="font-size:.82rem;color:#cdbb92">Companions: ${q.animals.map(esc).join(", ")}</div>` : ""}
-    ${q.insight ? `<div style="font-family:var(--serif);font-style:italic;font-size:1.1rem;margin-top:4px">“${esc(q.insight)}”</div>` : ""}${coinRow(q)}${(q.pack || []).length ? `<div class="fin-pack"><div style="font-family:var(--caps);letter-spacing:.12em;font-size:.72rem;color:var(--ac)">🎒 From ${esc(q.name)}’s backpack – share one pearl</div>${q.pack.map((x) => `<div>✦ <b>${String(x.title).replace(/<[^>]*>/g, "")}</b></div>`).join("")}</div>` : ""}</div>`,
+    <div class="carry">🔭 <b>Take with you:</b> notice today ${esc(carryFor(q, S.players.indexOf(q)))}.</div>${q.insight ? `<div style="font-family:var(--serif);font-style:italic;font-size:1.1rem;margin-top:4px">“${esc(q.insight)}”</div>` : ""}${coinRow(q)}${(q.pack || []).length ? `<div class="fin-pack"><div style="font-family:var(--caps);letter-spacing:.12em;font-size:.72rem;color:var(--ac)">🎒 From ${esc(q.name)}’s backpack – share one pearl</div>${q.pack.map((x) => `<div>✦ <b>${String(x.title).replace(/<[^>]*>/g, "")}</b>${x.from ? ` <i>· 🎁 from ${esc(x.from)}</i>` : ""}</div>`).join("")}</div>` : ""}</div>`,
       )
       .join("") +
     (S.players.some((q) => (q.pack || []).length)
@@ -150,4 +162,89 @@ function finale() {
       ],
     ]),
   });
+}
+
+/* ===== Signs in everyday life =====
+   Opening: everyone may share a sign that life sent since the last journey.
+   Closing: each traveller takes one "Notice today …" into everyday life; it is remembered on this device
+   and greeted at the opening of the next journey. */
+const CARRY = [
+  "a bird that crosses your way",
+  "a number that appears again and again",
+  "a song that comes at just the right moment",
+  "a word that catches your eye – on a sign, a car or a shirt",
+  "a feather on your path",
+  "a heart shape in nature",
+  "a happy coincidence that makes you smile",
+  "the colour that keeps finding you",
+  "the quiet feeling inside that says: yes, this way",
+  "the light – in the sky, in a window, in someone's eyes",
+  "a person who helps you without being asked",
+  "a kind word you can give away",
+];
+function lastCarry() {
+  try {
+    const c = JSON.parse(localStorage.getItem("gp-carry") || "null");
+    return c && Array.isArray(c.items) && c.items.length ? c : null;
+  } catch (e) {
+    return null;
+  }
+}
+function signsOpening() {
+  if (!S || S.signsAsked || S.over) return;
+  S.signsAsked = true;
+  save();
+  const solo = S.players.length === 1,
+    last = lastCarry();
+  openCard({
+    th: "gold",
+    deck: "Before you begin · Signs on the way",
+    title: "Has life sent you a sign?",
+    text: "Since your last journey – did something catch your eye? A number, a bird, a feather, a word, a song at just the right moment …",
+    emb: last
+      ? `<div class="carrylast"><b>Last time you took with you:</b>${last.items
+          .map((x) => `<div>✧ ${esc(x.name)} · notice ${esc(x.text)}</div>`)
+          .join("")}<i>Did life answer?</i></div>`
+      : "",
+    prompt: solo
+      ? "Write it down – or simply say: <i>I am open for signs.</i>"
+      : "Whoever wishes shares one sign in one or two sentences. If nothing comes, simply say: <i>I am open for signs.</i>",
+    reward: "Everyone +1 energy",
+    acts: [
+      [
+        solo ? "I am open for signs ✦" : "Our signs are shared ✦",
+        () => {
+          S.players.forEach((q) => energy(q, 1));
+          log("Signs on the way are shared – everyone +1 energy.");
+          closeCard();
+          refresh();
+        },
+      ],
+      [
+        "Walk on",
+        () => {
+          closeCard();
+          refresh();
+        },
+        "ghost",
+      ],
+    ],
+  });
+}
+function carryFor(q, i) {
+  S.carry = S.carry || {};
+  if (S.carry[i] == null) {
+    const used = Object.values(S.carry);
+    const free = CARRY.map((_, k) => k).filter((k) => !used.includes(k));
+    S.carry[i] = free.length ? free[(Math.random() * free.length) | 0] : (Math.random() * CARRY.length) | 0;
+  }
+  return CARRY[S.carry[i]];
+}
+function rememberCarry() {
+  try {
+    localStorage.setItem(
+      "gp-carry",
+      JSON.stringify({ items: S.players.map((q, i) => ({ name: q.name, text: carryFor(q, i) })) }),
+    );
+  } catch (e) {}
 }
