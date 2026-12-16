@@ -137,6 +137,16 @@ function renderPlay() {
         ex.appendChild(b);
       };
       if (!S.helpedThisTurn.ask && (p.heartRest || 0) <= 0) addX("♡ Heart", askHelp);
+      // a low battery is never a dead end: the Golden Stream carries you on
+      if ((p.energy == null ? 3 : p.energy) <= 1 && !S.helpedThisTurn.flow && !p.done)
+        addX("≈ Seek the flow", () => {
+          S.helpedThisTurn.flow = 1;
+          seekFlow(p, () => refresh(), {
+            text: "Your battery is low – and that is all right. Breathe. Let go of what feels heavy. The Golden Stream fills you up again.",
+            reward: "+2 energy",
+            energy: 2,
+          });
+        });
       if (S.fog && !S.helpedThisTurn.fog && (p.energy || 0) > 0) addX("☀ Light into the fog", () => fogLight(p));
       const first = S.level === 1; // First Light: only Heart, Love, Together and Silence – powers open on the next journey
       if (!first && (p.magic || []).length) addX("🪄 Magic cards (" + p.magic.length + ")", () => magicHand(p));

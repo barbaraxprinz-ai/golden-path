@@ -41,7 +41,7 @@ function learning() {
   return !!(S && S.learn && S.learn.on && S.learn.step < LESSONS.length);
 }
 function learnHide(label) {
-  if (!learning()) return false;
+  if (!learning() || /Seek the flow/.test(label)) return false; // never hidden: nobody stays stuck
   const basic = /Heart|Love|Together|Silence|fog/.test(label);
   return S.learn.step < (basic ? 4 : 5);
 }

@@ -285,7 +285,7 @@ function openCard(o) {
     h.title = "You do not have to answer aloud";
     h.onclick = () => {
       const pr = t.querySelector(".prompt");
-      if (pr) pr.innerHTML = "🤍 <i>Kept in the heart. That is welcome – simply go on.</i>";
+      if (pr) pr.innerHTML = "🤍 <i>Kept in the heart. That is welcome – let the stream carry you on.</i>";
       h.remove();
       log(cur().name + " keeps the answer in the heart.");
     };

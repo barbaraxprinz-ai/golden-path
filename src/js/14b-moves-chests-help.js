@@ -508,3 +508,35 @@ function energyCheck(p, next) {
     ]),
   });
 }
+
+/* ===== Seek the flow =====
+   When a traveller does not feel able to go on – an obstacle, a hard moment, a low battery – they never stay stuck:
+   like water around a stone, the Golden Stream carries them on. */
+function seekFlow(p, after, opts) {
+  opts = opts || {};
+  openCard({
+    sfx: "none",
+    th: { gem: "#d9a532" },
+    deck: "≈ The Golden Stream",
+    title: "Seek the flow",
+    sub: "You don't have to push",
+    emb: emblem("sym", "≈"),
+    text:
+      opts.text ||
+      "When the way feels hard, breathe. Soften your shoulders. Like water around a stone, let the Golden Stream carry you on.",
+    prompt: "Nothing to solve right now. Simply flow on – the answer may come later.",
+    reward: opts.reward || "+1 energy · the stream carries you on",
+    acts: [
+      [
+        "I let the stream carry me ✦",
+        () => {
+          energy(p, opts.energy || 1);
+          chime("pearl");
+          log(p.name + " seeks the flow and moves on.");
+          closeCard();
+          after && after();
+        },
+      ],
+    ],
+  });
+}

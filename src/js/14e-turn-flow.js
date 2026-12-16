@@ -191,7 +191,7 @@ function nextTurn() {
   }
   // Only the helpful note stays: a low battery. (Little encouragement texts were removed – nobody read them.)
   if (!nx.done && nx.energy != null && nx.energy <= 1)
-    toast("💛 " + nx.name + ", your battery is low – a pause, a breath or a song will help.");
+    toast("💛 " + nx.name + ", your battery is low – a pause, a breath, a song – or ≈ seek the flow.");
 }
 function fromAbove(q) {
   chime("gate");

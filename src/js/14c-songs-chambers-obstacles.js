@@ -190,7 +190,7 @@ function steppingStones() {
     title: "The sunshine hides the next step",
     emb: stonesSVG(false),
     text: "You stand on a stone in the river. The water sparkles so brightly that you cannot see the next stone.",
-    prompt: "Do you rush on – or do you pause and look from another angle?",
+    prompt: "Do you hurry on – or do you pause and look from another angle?",
     acts: [
       [
         "Pause & look from another angle ✦",
@@ -544,6 +544,17 @@ function showObstacle(v) {
               : [],
           )
           .concat([
+            [
+              "≈ Seek the flow",
+              () => {
+                closeCard();
+                seekFlow(p, () => go(v, p.name + " flows around “" + o.title + "” like water around a stone."), {
+                  text: "You don't have to fight this obstacle. Breathe. Soften. Like water around a stone, let the Golden Stream carry you on.",
+                  reward: "+1 energy · walk " + v + " fields",
+                });
+              },
+              "opt",
+            ],
             [
               "↺ Take another way",
               () => go(Math.ceil(v / 2), p.name + " takes another way around “" + o.title + "”.") || (p.pearls += 2),
