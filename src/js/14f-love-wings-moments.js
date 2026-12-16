@@ -425,7 +425,7 @@ const MAGIC_OBJ = [
   "a feather – lightness returns",
   "a small mirror – see your own strength",
   "a star stone – your light is still there",
-  "a golden thread – you are connected",
+  "a drop from the golden stream – life flows through you",
   "a little map – the next step becomes clear",
   "a seed – something new can grow",
   "a tiny bell – wake up, you are guided",

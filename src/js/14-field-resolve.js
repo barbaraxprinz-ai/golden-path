@@ -69,7 +69,7 @@ function goldenTicket(p) {
     deck: "A rare treasure",
     title: "You found it!",
     emb: ticketHTML(p.name),
-    text: `<span class="lyrics" style="font-size:1.12rem;line-height:1.55">This is for you – for daring to walk, to grow, to share your pearls and to choose love, again and again.<br><br>A red thread runs through every life. But the golden thread is woven from what you learn, share and love along the way.<br><br>Life's little gold is everywhere. Today, it found you.<br><br><b>Shine on.</b><br><i>– Barbara</i></span>`,
+    text: `<span class="lyrics" style="font-size:1.12rem;line-height:1.55">This is for you – for daring to walk, to grow, to share your pearls and to choose love, again and again.<br><br>Through every life flows a golden stream – fed by what you learn, share and love along the way.<br><br>Life's little gold is everywhere. Today, it found you.<br><br><b>Shine on.</b><br><i>– Barbara</i></span>`,
     prompt: esc(p.name) + ", make one wish for the whole circle – something you would love to do together.",
     reward: "For everyone: +1 pearl · +1 energy",
     acts: [

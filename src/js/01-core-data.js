@@ -102,6 +102,7 @@ if (D3.emotions)
 if (D3.love) DK.love = { name: "The Web of Love", color: "#e88aa8", cards: D3.love };
 if (D3.magic) DK.magic = { name: "Magic from Within", color: "#f0c860", cards: D3.magic };
 if (D3.herenow) DK.herenow = { name: "Here & Now", color: "#7ab8d8", cards: D3.herenow };
+if (D3.stream) DK.stream = { name: "The Golden Stream", color: "#e0b040", cards: D3.stream };
 if (D3.possibilities) DK.possibilities = { name: "Field of Possibilities", color: "#f2c83a", cards: D3.possibilities };
 if (D3.canvas) DK.canvas = { name: "The Blank Canvas", color: "#e8c13a", cards: D3.canvas };
 if (D3.funny) DK.funny = { name: "Funny Moments & Happy Coincidences", color: "#ffb84a", cards: D3.funny };
@@ -180,6 +181,7 @@ const DECKVAL = {
   together: "Congregation",
   sun: "Illumination",
   herenow: "Observation",
+  stream: "Animation",
   possibilities: "Expansion",
   canvas: "Manifestation",
   breath: "Revelation",
@@ -303,6 +305,7 @@ const T = {
   "!": { deck: "funny", name: "Funny Moment", sym: "☺" },
   c: { deck: "canvas", name: "Blank Canvas", sym: "🎨" },
   h: { deck: "herenow", name: "Here & Now", sym: "◉" },
+  "≈": { deck: "stream", name: "The Golden Stream", sym: "≈" },
   o: { deck: "possibilities", name: "Field of Possibilities", sym: "✺" },
   w: { deck: "breath", name: "Ruach · Breath of Wind", sym: "≋" },
   k: { deck: "chalice", name: "The Chalice", sym: "🜄" },
@@ -368,6 +371,7 @@ const DESC = {
   l: "The Web of Love: love yourself first, forgive, choose a clear yes – every thread of love lights up the web.",
   r: "Walk It Again: you may stop, go back, or begin again – until you understand the lesson.",
   h: "Here & Now: stay in this moment. Walk this one step consciously and observe.",
+  "≈": "The Golden Stream: life force flows through every step. Go with the guiding flow – discover the light in every motion.",
   o: "Field of Possibilities: look at a situation through fear – and then with an open heart. Choose openness.",
   c: "The Blank Canvas: your life is not a finished story. Choose a colour and paint your next step.",
   "!": "A funny moment or a happy coincidence – laugh together and enjoy the little gift of life.",
@@ -426,7 +430,7 @@ function buildMap(set, seedIn, level) {
   const free = m.map((c, i) => (c ? null : i)).filter((x) => x !== null);
   let seed = (seedIn || [...set.id].reduce((a, c) => a * 31 + c.charCodeAt(0), 7)) % 2147483647 || 1;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  // every journey: 3 treasure chests, 2 golden steps, one field of stillness, a recharge station, a portal, a funny moment and a blank canvas – the rest is drawn from the set's flavour
+  // every journey: 3 treasure chests, 2 golden steps, one field of stillness, one Golden Stream field, a recharge station, a portal, a funny moment and a blank canvas – the rest is drawn from the set's flavour
   const flav = (MIX[set.id] || "PICAHM").split("").filter((c) => !"QS".includes(c));
   for (let i = flav.length - 1; i > 0; i--) {
     const j = (rnd() * (i + 1)) | 0;
@@ -439,7 +443,7 @@ function buildMap(set, seedIn, level) {
   }
   // stages of the journey: 1 = First Light (only the gentle basics), 2 = Deeper (core decks), 3 = all doors open
   const lv = level || 3;
-  const base = lv === 1 ? "QQQSSRE~!p" : lv === 2 ? "R" + CORE : "R" + CORE + [...new Set(rot)].slice(0, 4).join("");
+  const base = lv === 1 ? "QQQSSR≈E~!p" : lv === 2 ? "R≈" + CORE : "R≈" + CORE + [...new Set(rot)].slice(0, 4).join("");
   let pool = base
     .split("")
     .filter((c) => T[c])

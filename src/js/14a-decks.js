@@ -1003,6 +1003,29 @@ function drawDeck(deck) {
       });
       return;
     }
+    if (deck === "stream") {
+      openCard({
+        ...base,
+        th: { gem: "#d9a532" },
+        sub: "Go with the guiding flow",
+        emb: emblem("sym", "≈"),
+        text: esc(card.text),
+        prompt: esc(card.prompt),
+        reward: "≈ +1 energy · " + moveText(card.effect),
+        acts: [
+          [
+            "I flow on ✦",
+            () => {
+              closeCard();
+              energy(p, 1);
+              log(p.name + " flows with the Golden Stream: " + card.title + ".");
+              applyMove(card.effect);
+            },
+          ],
+        ].concat(swap),
+      });
+      return;
+    }
     if (deck === "herenow") {
       openCard({
         ...base,

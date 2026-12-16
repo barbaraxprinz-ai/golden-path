@@ -29,6 +29,7 @@ function renderCards() {
     ["emotions"],
     ["love"],
     ["herenow"],
+    ["stream"],
     ["possibilities"],
     ["canvas"],
     ["breath"],
@@ -96,6 +97,7 @@ function renderCards() {
         "walk",
         "emotions",
         "herenow",
+        "stream",
         "possibilities",
         "canvas",
         "breath",
@@ -474,6 +476,8 @@ function renderCards() {
           );
         if (libSel === "lightenergy")
           return mini(d.name, c.icon + " " + esc(c.title), esc(c.text), "", emblem("sym", "⚡"), { gem: "#e0a82e" });
+        if (libSel === "stream")
+          return mini(d.name, esc(c.title), esc(c.text), esc(c.prompt), emblem("sym", "≈"), { gem: "#d9a532" });
         if (libSel === "herenow")
           return mini(d.name, esc(c.title), esc(c.text), esc(c.prompt), emblem("sym", "◉"), { gem: "#5a9ac8" });
         if (libSel === "possibilities")
