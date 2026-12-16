@@ -208,7 +208,7 @@ function boardTrail(X) {
   }
   return h;
 }
-/* Animated part of the trail – lives in the overlay SVG (#boardTop), so its animation
+/* Animated part of the trail ("the Golden Stream") – lives in the overlay SVG (#boardTop), so its animation
    does not force the big board SVG (filters, ~100 KB) to repaint every frame. */
 /* Paved with Love (inspired by Lorna Byrne): every field and baby step a traveller has walked on
    keeps a small golden heart – together the travellers pave the whole path with love. Static, no animation. */
@@ -238,7 +238,8 @@ function boardTrailFx(X) {
   const d = pathBetween(S.trail.from, Math.min(S.trail.to, N + 1))
     .map((p, i) => (i ? "L" : "M") + p.x.toFixed(1) + " " + p.y.toFixed(1))
     .join("");
-  h += `<path d="${d}" fill="none" stroke="${S.trail.color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9" opacity=".9"><animate attributeName="stroke-dashoffset" from="22" to="0" dur="1s" repeatCount="4"/></path>`;
+  // The Golden Stream: life force flowing through the steps just walked (golden, whoever walks)
+  h += `<path d="${d}" fill="none" stroke="${LIGHT ? "#c8901c" : "#ffe28a"}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9" opacity=".95"><title>The Golden Stream</title><animate attributeName="stroke-dashoffset" from="22" to="0" dur="1s" repeatCount="4"/></path>`;
   const tp = pt(Math.min(S.trail.to, N + 1));
   h += `<circle cx="${tp.x}" cy="${tp.y}" r="27" fill="none" stroke="${S.trail.color}" stroke-width="3" opacity=".8"><animate attributeName="r" values="24;31;24" dur="1.4s" repeatCount="4"/></circle>`;
   return h;

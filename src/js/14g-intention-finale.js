@@ -76,7 +76,7 @@ function finale() {
   const paved = pavedCount();
   const html =
     (paved
-      ? `<div class="paved"><span aria-hidden="true">💛</span> Together you paved ${paved} steps with love.<br><i>When Barbara was twelve, she asked her father why we are here. His answer was one word: Love. It is the greatest gift we receive – and the greatest gift we can give.</i></div>`
+      ? `<div class="paved"><span aria-hidden="true">💛</span> Together you paved ${paved} steps with love – and the Golden Stream flowed through every one of them.<br><i>When Barbara was twelve, she asked her father why we are here. His answer was one word: Love. It is the greatest gift we receive – and the greatest gift we can give.</i></div>`
       : "") +
     sky +
     ((S.stillWords || []).length

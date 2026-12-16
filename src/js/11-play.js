@@ -582,6 +582,7 @@ function walk(v) {
           clearInterval(t);
           landingFx(p);
           renderDock();
+          if (firstSeen("stream")) toast("✦ The Golden Stream flows through your steps – life moving through you.");
           setTimeout(
             () => {
               S.busy = false;
