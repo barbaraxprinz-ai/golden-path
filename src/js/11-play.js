@@ -721,6 +721,10 @@ function land() {
     goldenTicket(p);
     return;
   }
+  if (!learning() && D3.bottle && !S.bottle && (S.turnNo || 0) > 5 && Math.random() < (window.BOTTLE_P || 0.07)) {
+    bottleMessage(p);
+    return;
+  }
   if (!learning() && !S.peace && (S.turnNo || 0) > 6 && Math.random() < (window.PEACE_P || 0.03)) {
     peaceEvent(p);
     return;

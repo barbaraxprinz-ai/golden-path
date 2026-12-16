@@ -79,6 +79,9 @@ function finale() {
       ? `<div class="paved"><span aria-hidden="true">💛</span> Together you paved ${paved} steps with love – and the Golden Stream flowed through every one of them.<br><i>When Barbara was twelve, she asked her father why we are here. His answer was one word: Love. It is the greatest gift we receive – and the greatest gift we can give.</i></div>`
       : "") +
     sky +
+    (S.bottle && D3.bottle
+      ? `<div class="stillwords"><div class="sw-h">The message on the Golden Stream</div><span>${esc(D3.bottle[S.bottle.k])}</span></div>`
+      : "") +
     ((S.stillWords || []).length
       ? `<div class="stillwords"><div class="sw-h">Words from the stillness</div>${S.stillWords.map((w) => `<span>${esc(w)}</span>`).join("")}</div>`
       : "") +

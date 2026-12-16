@@ -469,3 +469,53 @@ function goldenGateCard(i) {
     ],
   });
 }
+
+/* ===== A Message on the Golden Stream =====
+   A rare surprise (once per journey): a bottle drifts by on the Golden Stream with one line of Barbara's poem
+   "The Golden Stream of Life". On one device the seven messages are found one after another. */
+const BOTTLE_SVG = `<svg class="emb" viewBox="0 0 100 100" style="width:110px;height:110px" aria-hidden="true"><path d="M8 78c10-5 20 5 30 0s20-5 30 0 20 5 24 0" fill="none" stroke="#e0b040" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M14 88c10-5 20 5 30 0s20-5 30 0 14 4 18 1" fill="none" stroke="#e0b040" stroke-width="2" stroke-linecap="round" opacity=".45"/><g transform="rotate(-28 50 50)"><rect x="44" y="14" width="12" height="9" rx="2" fill="#b9854a"/><path d="M45 23h10v8c8 4 11 10 11 18v20c0 5-4 8-9 8H43c-5 0-9-3-9-8V49c0-8 3-14 11-18z" fill="#fff8e1" fill-opacity=".35" stroke="#e0b040" stroke-width="2.5"/><rect x="40" y="46" width="20" height="22" rx="3" fill="#f6e7c1" stroke="#c8901c" stroke-width="1.5"/><path d="M44 52h12M44 57h12M44 62h8" stroke="#c8901c" stroke-width="1.3" stroke-linecap="round"/></g></svg>`;
+function bottleMessage(p) {
+  const all = D3.bottle;
+  let found = [];
+  try {
+    found = JSON.parse(localStorage.getItem("gp-bottles") || "[]");
+  } catch (e) {}
+  let free = all.map((_, i) => i).filter((i) => !found.includes(i));
+  if (!free.length) {
+    found = [];
+    free = all.map((_, i) => i);
+  }
+  const k = free[(Math.random() * free.length) | 0];
+  found.push(k);
+  try {
+    localStorage.setItem("gp-bottles", JSON.stringify(found));
+  } catch (e) {}
+  S.bottle = { k, by: p.name };
+  save();
+  const solo = S.players.length === 1;
+  chime("pearl");
+  openCard({
+    sfx: "none",
+    th: { gem: "#d9a532" },
+    deck: "A surprise · Message " + (k + 1) + " of " + all.length,
+    title: "A message on the Golden Stream",
+    sub: "A little bottle drifts towards " + esc(p.name),
+    emb: BOTTLE_SVG,
+    text: `<span class="lyrics" style="font-size:1.2rem">${esc(all[k])}</span>`,
+    prompt: solo
+      ? "Read it aloud – slowly. What touches you?"
+      : "One of you reads it aloud – slowly. Then share in one word what touches you.",
+    reward: "Pearls are born in water: everyone +1 pearl",
+    acts: [
+      [
+        solo ? "I received it ✦" : "We received it ✦",
+        () => {
+          S.players.forEach((q) => q.pearls++);
+          log(p.name + " finds a message on the Golden Stream: “" + all[k] + "”");
+          closeCard();
+          resolve(p.pos); // then the field itself
+        },
+      ],
+    ],
+  });
+}
