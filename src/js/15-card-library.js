@@ -276,7 +276,10 @@ function renderCards() {
           return mini(
             d.name,
             esc(c.title),
-            "<i style='font-family:var(--serif);font-size:.95rem'>" + esc(c.text) + "</i>",
+            (c.intro ? esc(c.intro) + "<br><br>" : "") +
+              "<i style='font-family:var(--serif);font-size:.95rem'>" +
+              esc(c.text) +
+              "</i>",
             esc(c.how),
             emblem("heart"),
             "prayers",

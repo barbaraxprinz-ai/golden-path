@@ -260,6 +260,7 @@ function drawDeck(deck) {
       momentMusic();
       openCard({
         ...base,
+        sub: card.intro ? esc(card.intro) : base.sub, // a few words before the prayer
         emb: emblem("heart"),
         html: songLine("prayer"),
         text: `<span style="font-family:var(--serif);font-size:1.3rem;font-style:italic">${esc(card.text)}</span>`,
