@@ -4905,3 +4905,7 @@ html.light .firstnote {
   outline: 2px solid var(--gold, #c9952e);
   border-radius: 4px;
 }
+
+.gatedeep.gdopen summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:1rem;color:var(--ac,#a8782a);padding:2px 0}
+.gatedeep.gdopen summary::-webkit-details-marker{display:none}
+.gatedeep.gdopen[open] summary{margin-bottom:6px}

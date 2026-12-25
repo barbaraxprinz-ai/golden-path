@@ -144,12 +144,12 @@ function resolve(pos) {
       sub: g.quality,
       emb: emblem("gate", g.color),
       noDot: true,
-      /* page 1: the gem and its affirmation · page 2: the question and the candle (angel) – kept short (Barbara, 25 Dec 2026) */
+      /* page 1: the gem and its affirmation · page 2: the question; the angel's message opens on tap – kept short (Barbara, 25 Dec 2026) */
       text: g.line + `<br><br><i>“${esc(g.affirmation)}”</i>`,
       prompt: g.question,
       html:
         D3.gateWisdom && D3.gateWisdom[gi]
-          ? `<div class="gatedeep"><div class="gd-h">${esc(D3.gateWisdom[gi].angel)}</div>${esc(D3.gateWisdom[gi].deep)}<div class="gd-s">${esc((D3.gateBlessings || [])[gi] || "A gate that is never shut.")}</div></div>`
+          ? `<details class="gatedeep gdopen"><summary>🕯️ ${esc(D3.gateWisdom[gi].angel)} – tap for a message</summary>${esc(D3.gateWisdom[gi].deep)}<div class="gd-s">${esc((D3.gateBlessings || [])[gi] || "A gate that is never shut.")}</div></details>`
           : "",
       reward: has
         ? "You already carry " + g.quality + ": +1 pearl"
