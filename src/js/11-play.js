@@ -698,10 +698,15 @@ function land() {
   if (D3.traffic && Math.random() < 0.3) {
     const tl = D3.traffic[(Math.random() * 3) | 0];
     if (tl[0] === "#e8c13a") addVal(p, "Satisfaction");
-    setTimeout(
-      () => toast({ "#3fae5a": "🟢", "#e8c13a": "🟡", "#d9453a": "🔴" }[tl[0]] + " " + tl[1] + " – " + tl[2]),
-      900,
-    );
+    /* the traffic light is shown on the next card (calmly readable); only if no card opens, as a message */
+    const msg = { "#3fae5a": "🟢", "#e8c13a": "🟡", "#d9453a": "🔴" }[tl[0]] + " " + tl[1] + " – " + tl[2];
+    S.pendingSign = msg;
+    setTimeout(() => {
+      if (S && S.pendingSign === msg) {
+        S.pendingSign = null;
+        toast(msg);
+      }
+    }, 2500);
   }
   {
     const met = S.players.filter((q) => q !== p && !q.done && !q.half && q.pos === p.pos && p.pos > 0);

@@ -4919,3 +4919,5 @@ html.light .firstnote {
 .gatedeep.gdopen summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:1rem;color:var(--ac,#a8782a);padding:2px 0}
 .gatedeep.gdopen summary::-webkit-details-marker{display:none}
 .gatedeep.gdopen[open] summary{margin-bottom:6px}
+
+.signline{margin:10px 0 2px;padding:8px 10px;border-radius:10px;border:1px solid rgba(201,149,46,.45);font-family:var(--serif);font-style:italic;font-size:.98rem;line-height:1.45}

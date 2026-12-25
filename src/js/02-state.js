@@ -71,6 +71,6 @@ function toast(t) {
   e.textContent = t;
   e.classList.add("on");
   clearTimeout(e._t);
-  e._t = setTimeout(() => e.classList.remove("on"), 5200);
+  e._t = setTimeout(() => e.classList.remove("on"), Math.min(11000, 4000 + String(t).length * 50)); // longer text stays longer
   e.onclick = () => e.classList.remove("on");
 }

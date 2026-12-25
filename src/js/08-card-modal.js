@@ -172,6 +172,11 @@ function openCard(o) {
   if (o.sfx !== "none") sfx(o.sfx || "card");
   if (S && (S.moonLeft || 0) > 0 && o.prompt && !/Full moon/.test(o.prompt))
     o = { ...o, prompt: o.prompt + "<br>🌕 <i>Full moon: what is your dream telling you?</i>" };
+  let signBlock = "";
+  if (S && S.pendingSign && !o.noSign) {
+    signBlock = `<div class="signline">${esc(S.pendingSign)}</div>`;
+    S.pendingSign = null;
+  }
   let dotBlock = "";
   if (DOTCTX && !o.noDot) {
     dotBlock = dotHTML(DOTCTX);
@@ -206,7 +211,7 @@ function openCard(o) {
    ${o.emb || ""}${o.text ? `<p>${o.text}</p>` : ""}${o.prompt ? `<div class="prompt">${o.prompt}</div>` : ""}${o.html || ""}
    ${o.timer ? `<div style="margin-top:10px"><button class="btn ghost small" id="tbtn">${o.timerLabel || "Start " + o.timer + "s of stillness"}</button></div>` : ""}
    ${o.input ? `<textarea id="cardInput" placeholder="${esc(o.input)}" style="margin-top:10px"></textarea>` : ""}
-   ${dotBlock}${o.reward ? `<div class="reward">${o.reward}</div>` : ""}<div class="acts"></div>`;
+   ${signBlock}${dotBlock}${o.reward ? `<div class="reward">${o.reward}</div>` : ""}<div class="acts"></div>`;
   const A = t.querySelector(".acts");
   (o.acts || []).forEach(([lab, fn, cls]) => {
     const b = document.createElement("button");
