@@ -534,10 +534,15 @@ function roll() {
           title: "You rolled " + v,
           emb: emblem("sym", String(v)),
           text:
-            "As a Creator you may shape your path: " + p.rerolls + " re-roll" + (p.rerolls > 1 ? "s" : "") + " left.",
+            (S.short ? "⚡ Short journey: every roll counts double – " + v + " × 2 = " + mv + " fields.<br><br>" : "") +
+            "As a Creator you may roll again: " +
+            p.rerolls +
+            " time" +
+            (p.rerolls > 1 ? "s" : "") +
+            " left.",
           acts: [
             [
-              "Walk " + mv + " fields",
+              "Walk " + mv + " fields" + (S.short ? " (" + v + " × 2)" : ""),
               () => {
                 closeCard();
                 S.busy = true;

@@ -143,17 +143,14 @@ function resolve(pos) {
       title: g.gem + " Gate",
       sub: g.quality,
       emb: emblem("gate", g.color),
-      text: g.line,
+      noDot: true,
+      /* page 1: the gem and its affirmation · page 2: the question and the candle (angel) – kept short (Barbara, 25 Dec 2026) */
+      text: g.line + `<br><br><i>“${esc(g.affirmation)}”</i>`,
       prompt: g.question,
       html:
-        `<p style="font-size:.92rem;color:#e9d9ae">“${esc(g.affirmation)}”</p>` +
-        (D3.gateWisdom && D3.gateWisdom[gi]
-          ? `<div class="gatedeep"><div class="gd-h">${esc(D3.gateWisdom[gi].angel)} · Gate of the ${esc(D3.gateWisdom[gi].dir)}${D3.gateWisdom[gi].element ? " · " + esc(D3.gateWisdom[gi].element) : ""}</div>${esc(D3.gateWisdom[gi].deep)}<div class="gd-s">${esc((D3.gateBlessings || [])[gi] || "A gate that is never shut.")}</div></div>`
-          : "") +
-        (D3.pathLaws && D3.pathLaws[gi]
-          ? `<p class="lawline">✦ Law of the Path · ${esc(D3.pathLaws[gi][0])}<br><i>${esc(D3.pathLaws[gi][1])}</i></p>`
-          : "") +
-        songLine("gate"),
+        D3.gateWisdom && D3.gateWisdom[gi]
+          ? `<div class="gatedeep"><div class="gd-h">${esc(D3.gateWisdom[gi].angel)}</div>${esc(D3.gateWisdom[gi].deep)}<div class="gd-s">${esc((D3.gateBlessings || [])[gi] || "A gate that is never shut.")}</div></div>`
+          : "",
       reward: has
         ? "You already carry " + g.quality + ": +1 pearl"
         : "You reach the value of " + g.quality + " · " + g.gem,
@@ -164,6 +161,8 @@ function resolve(pos) {
             if (has) p.pearls++;
             else p.gems.push(gi);
             log(p.name + " reaches " + g.quality + " at the " + g.gem + " Gate.");
+            if (D3.pathLaws && D3.pathLaws[gi])
+              toast("✦ Law of the Path · " + D3.pathLaws[gi][0] + ": " + D3.pathLaws[gi][1]);
           }),
         ],
       ],
