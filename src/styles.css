@@ -881,7 +881,17 @@ label.l {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start; /* centred by auto margins below – a long page never loses its first line */
+}
+.cpage > :first-child {
+  margin-top: auto;
+}
+.cpage > :last-child {
+  margin-bottom: auto;
+}
+/* the round corner badge must never cover the first line of page 2 */
+.tin:has(.corner) .cpage + .cpage {
+  padding-top: 46px;
 }
 .cdots {
   display: flex;
