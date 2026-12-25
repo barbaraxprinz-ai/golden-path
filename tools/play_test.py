@@ -7,6 +7,7 @@ mode=sys.argv[1]
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':390,'height':844}); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('file://'+os.path.abspath('index.html')); time.sleep(.6)
+    pg.evaluate("localStorage.setItem('gp-showall','1')"); pg.reload(); time.sleep(.6)  # all options visible for the test
     if mode=='dark':
         pg.evaluate("localStorage.setItem('gp-theme','dark')"); pg.reload(); time.sleep(.8)
     pg.evaluate("document.querySelector('details.opts').open=true")

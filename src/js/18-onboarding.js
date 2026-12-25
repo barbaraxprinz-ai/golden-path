@@ -10,31 +10,31 @@ const LESSONS = [
   {
     icon: "🎲",
     title: "How a turn works",
-    html: `<p><b>1.</b> When it is your turn, tap <b>Roll</b> at the bottom.</p><p><b>2.</b> Your figure walks along the golden path – watch the board.</p><p><b>3.</b> Where you land, a <b>card</b> opens. Read it aloud and answer from your heart. There is no right or wrong.</p><p>🤍 You never have to answer aloud. Tap <b>Keep in my heart</b> – that is always welcome.</p><p class="hint">Nobody wins – everyone arrives together in the Golden Heart.</p>`,
+    html: `<p>Tap <b>Roll</b>. Your figure walks along the golden path.</p><p>Where you land, a <b>card</b> opens. Read it aloud and answer from your heart. There is no right or wrong.</p><p class="hint">🤍 You may always tap <b>Keep in my heart</b> instead.</p>`,
   },
   {
     icon: "🃏",
     title: "Fields and cards",
-    html: `<p>Every field on the board has a colour and a symbol – it tells you which kind of card waits there:</p><p>✦ <b>Insight</b> – a question for your heart<br>⇄ <b>Choice</b> – you decide which way to go<br>◯ <b>Pearls of Wisdom</b> – a gift to keep<br>◆ <b>Gemstone gates</b> – a pause and a blessing</p><p class="hint">Tap “✦ Field guide” under the board to see all symbols.</p>`,
+    html: `<p>The symbol on a field shows which card waits there:</p><p>✦ <b>Insight</b> – a question for your heart<br>⇄ <b>Choice</b> – you choose the way<br>◯ <b>Pearl</b> – a gift of wisdom<br>◆ <b>Gate</b> – a pause and a blessing</p><p class="hint">All symbols: “✦ Field guide” under the board.</p>`,
   },
   {
     icon: "☀",
-    title: "Your energy and the shared light",
-    html: `<p>Look at the bar at the top of the board:</p><p><b>🔋 Energy</b> is your battery. Worry, hurrying or the fog can drain it. Baby steps, power places, a hug or a song recharge it – and you can give energy away to help.</p><p><b>◯ Pearls</b> are the wisdom you collect.</p><p><b>✦ The light bar</b> belongs to everyone: every kind act makes it grow – together you fill it.</p><p class="hint">🎒 Your backpack keeps up to 5 cards to share at the end.</p>`,
+    title: "Energy and light",
+    html: `<p><b>🔋 Energy</b> – your battery. Rest, songs and hugs fill it up.</p><p><b>◯ Pearls</b> – the wisdom you collect.</p><p><b>✦ Light</b> – one light for everyone. Every kind act makes it grow.</p>`,
   },
   {
     icon: "♡",
-    title: "Your character and helping",
-    html: `<p>You chose an <b>archetype</b> – Seeker, Healer, Creator or Guide. Each has its own gift.</p><p>New buttons appear now under the dice:</p><p><b>♡ Heart</b> – ask the others for help<br><b>❤ Love</b> – send light to another traveller<br><b>🤝 Together</b> – walk a step together</p><p>🎁 Does a card feel meant for someone else? Tap <b>Gift</b> – it goes into their backpack.</p><p class="hint">Helping others earns Knowledge Tokens.</p>`,
+    title: "Helping each other",
+    html: `<p>New buttons appear under the dice:</p><p><b>♡ Heart</b> – ask for help<br><b>❤ Love</b> – send light to someone<br><b>🤝 Together</b> – walk a step together</p><p class="hint">🎁 A card feels meant for someone else? Tap <b>Gift</b>.</p>`,
   },
   {
     icon: "✨",
     first: {
       title: "Now walk on freely",
-      html: `<p>On this First Light journey everything stays simple: <b>♡ Heart</b>, <b>❤ Love</b>, <b>🤝 Together</b> and <b>☾ Silence</b>.</p><p>On your next journey new doors open: Beam-ON, the Guardian, magic cards, the Big Flap of Wings – and you may choose between two cards.</p><p>From now on little surprises may appear – gently.</p><p class="hint">Enjoy the journey ✦</p>`,
+      html: `<p>You know everything you need. Little surprises may come now – gently.</p><p class="hint">On your next journey new doors open. Enjoy ✦</p>`,
     },
-    title: "Special powers – now the full journey begins",
-    html: `<p>From now on you also have:</p><p><b>✨ Beam-ON</b> – once, travel to a place of power to recharge<br><b>🛡 Guardian</b> – once, protection on a hard field<br><b>🪄 Magic cards</b> – keep them for the right moment<br><b>🪽 Big Flap of Wings</b> – a great leap</p><p>And now the path opens fully: surprises, signs and little wonders may appear at any time.</p><p class="hint">Enjoy the journey ✦</p>`,
+    title: "Now the full journey begins",
+    html: `<p>New powers: <b>✨ Beam-ON</b> · <b>🛡 Guardian</b> · <b>🪄 Magic cards</b> · <b>🪽 Big Flap of Wings</b>.</p><p>Surprises and little wonders may appear at any time now.</p><p class="hint">Enjoy the journey ✦</p>`,
   },
 ];
 function learning() {

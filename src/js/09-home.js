@@ -60,8 +60,8 @@ function renderHome() {
     r.className = "prow";
     r.innerHTML = `<div class="pawn" style="background:${p.color}"></div><input placeholder="Traveller ${i + 1}" value="${esc(p.name)}">
      <select>${D.archetypes.map((a) => `<option value="${a.id}" ${a.id === p.arch ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select>
-     <select class="sgsel" style="grid-column:2/4"><option value="">✧ Star sign (optional)</option>${SIGNS.map((x) => `<option value="${x[0]}" ${x[0] === p.sign ? "selected" : ""}>${x[2]} ${x[1]} · ${ELICON[x[3]]} ${x[3][0].toUpperCase() + x[3].slice(1)}</option>`).join("")}</select>
-     <select class="elsel" style="grid-column:2/4">${ELEMENTS.map((e) => `<option value="${e.id}" ${e.id === p.el ? "selected" : ""}>${ELICON[e.id] || ""} Home element: ${esc(e.name)} – ${esc(e.gift)}</option>`).join("")}</select>
+     <select class="sgsel fx" data-open="1" style="grid-column:2/4"><option value="">✧ Star sign (optional)</option>${SIGNS.map((x) => `<option value="${x[0]}" ${x[0] === p.sign ? "selected" : ""}>${x[2]} ${x[1]} · ${ELICON[x[3]]} ${x[3][0].toUpperCase() + x[3].slice(1)}</option>`).join("")}</select>
+     <select class="elsel fx" data-open="1" style="grid-column:2/4">${ELEMENTS.map((e) => `<option value="${e.id}" ${e.id === p.el ? "selected" : ""}>${ELICON[e.id] || ""} Home element: ${esc(e.name)} – ${esc(e.gift)}</option>`).join("")}</select>
      <button class="btn ghost small" ${setup.players.length <= 1 ? "disabled" : ""} aria-label="Remove">✕</button>
      <div class="swatches" style="grid-column:2/4">${PCOLS.map((c) => `<button class="sw ${c === p.color ? "on" : ""}" style="background:${c}" data-c="${c}" aria-label="color"></button>`).join("")}</div>`;
     r.querySelector("input").oninput = (e) => (p.name = e.target.value);
@@ -114,6 +114,7 @@ function renderHome() {
   $("#resumeBtn").style.display = sv && sv.players && !sv.over ? "inline-block" : "none";
   if ($("#heroCont")) $("#heroCont").style.display = $("#resumeBtn").style.display;
   if ($("#heroQuick")) $("#heroQuick").style.display = $("#resumeBtn").style.display === "none" ? "" : "none";
+  applyOpen();
 }
 $("#addP").onclick = () => {
   const used = setup.players.map((p) => p.color);
@@ -174,6 +175,7 @@ $("#startBtn").onclick = () => {
     })),
   };
   S.learn = { on: !!($("#learnChk") && $("#learnChk").checked), step: 0 };
+  $("#v-home").classList.remove("first");
   S.seed = 1 + ((Math.random() * 2147483000) | 0);
   S.level = +(($("#levelSel") && $("#levelSel").value) || 3);
   applyLevel(S.level);
@@ -208,9 +210,12 @@ $("#startBtn").onclick = () => {
           title: "🚶 A solo journey",
           emb: emblem("heart"),
           text: `<span class="lyrics" style="font-size:1.15rem;line-height:1.5">A quiet evening, a free weekend – just you and the Golden Path. Explore, learn and enjoy.</span>`,
-          html: `<p style="margin:6px 0 0;font-size:1rem;line-height:1.6"><b>Your daily routine</b><br>Breathe · Ground yourself · Rise into higher awareness<br>Explore · Understand · Write it down<br>Rest · Start anew 🌱</p>`,
-          prompt:
-            "Whenever a card speaks of the circle, think of someone you love – or write your answer in a little journal.",
+          html: S.learn.on
+            ? ""
+            : `<p style="margin:6px 0 0;font-size:1rem;line-height:1.6"><b>Your daily routine</b><br>Breathe · Ground yourself · Rise into higher awareness<br>Explore · Understand · Write it down<br>Rest · Start anew 🌱</p>`,
+          prompt: S.learn.on
+            ? "When a card speaks of the circle, think of someone you love."
+            : "Whenever a card speaks of the circle, think of someone you love – or write your answer in a little journal.",
           acts: [
             [
               "Let the journey begin ✦",
@@ -235,14 +240,14 @@ $("#startBtn").onclick = () => {
       emb: emblem("heart"),
       html:
         `<div class="lyrics" style="font-size:1.15rem">Nobody wins this game.<br>We walk it – and we all arrive together.<br><br>The treasure is within you.</div>` +
-        (SONG
+        (SONG && !S.learn.on
           ? `<div class="songline" style="margin-top:12px">♪ ${esc(SONG.chorus).replace(/\n/g, "<br>")}</div>`
           : ""),
       text:
         "<i>The journey begins… with one step, and then another step.</i><br><br>Take one breath together. Then " +
         first +
         " holds the dice first.",
-      acts: (themeSong() >= 0
+      acts: (themeSong() >= 0 && !S.learn.on
         ? [
             [
               "♪ Play my song &amp; begin",
@@ -255,9 +260,9 @@ $("#startBtn").onclick = () => {
           ]
         : []
       )
-        .concat(SONG2 ? [["🎵 Listen to the welcome song", () => welcomeSong(), "ghost"]] : [])
+        .concat(SONG2 && !S.learn.on ? [["🎵 Listen to the welcome song", () => welcomeSong(), "ghost"]] : [])
         .concat(
-          D3.initiation
+          D3.initiation && !S.learn.on
             ? [
                 [
                   "✦ Read the Initiation",
@@ -329,7 +334,56 @@ document.querySelectorAll(".h2nav [data-go],#setupPanel [data-go],#setupPanel2 [
       });
     }),
 );
-$("#heroStart").onclick = () => hGo(1);
+$("#heroStart").onclick = () => {
+  if ($("#v-home").classList.contains("first")) {
+    $("#v-home").classList.remove("first");
+    if ($("#learnChk")) $("#learnChk").checked = learnDefault();
+    if ($("#levelSel")) $("#levelSel").value = String(suggestedLevel());
+  }
+  applyOpen();
+  hGo(1);
+};
+/* ---- Step by step: new players see little; options open with every finished journey ---- */
+let SHOW_ALL = false;
+try {
+  SHOW_ALL = localStorage.getItem("gp-showall") === "1";
+} catch (e) {}
+function applyOpen() {
+  const n = journeysDone(),
+    home = $("#v-home");
+  let hid = 0;
+  home.querySelectorAll("[data-open]").forEach((el) => {
+    const c = !SHOW_ALL && +el.dataset.open > n;
+    el.classList.toggle("closed", c);
+    if (c && el.closest("#setupPanel2")) hid++;
+  });
+  const b = $("#showAll");
+  if (b) b.parentNode.style.display = hid ? "" : "none";
+}
+function learnDefault() {
+  let seen = false;
+  try {
+    seen = localStorage.getItem("gp-learned") === "1";
+  } catch (e) {}
+  return !seen;
+}
+$("#heroFirst").onclick = () => {
+  $("#v-home").classList.add("first");
+  setup.short = true;
+  setup.baby = false;
+  if ($("#learnChk")) $("#learnChk").checked = true;
+  if ($("#levelSel")) $("#levelSel").value = "1";
+  renderHome();
+  hGo(2);
+};
+$("#showAll").onclick = () => {
+  SHOW_ALL = true;
+  try {
+    localStorage.setItem("gp-showall", "1");
+  } catch (e) {}
+  applyOpen();
+};
+
 hInit();
 {
   const sky = $("#h2sky");

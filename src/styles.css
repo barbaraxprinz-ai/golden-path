@@ -4861,3 +4861,34 @@ html:not(.light) .gcircle text[fill="#9a6a10"] {
   font-size: 1rem;
   line-height: 1.45;
 }
+
+/* step-by-step start: options open with every finished journey (data-open = journeys needed) */
+#v-home [data-open].closed {
+  display: none !important;
+}
+#v-home.first .fx,
+#v-home.first .showall {
+  display: none !important;
+}
+.firstnote {
+  display: none;
+  margin: 6px 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 149, 46, 0.55);
+  background: rgba(255, 248, 228, 0.12);
+  line-height: 1.5;
+}
+#v-home.first .firstnote {
+  display: block;
+}
+html.light .firstnote {
+  background: rgba(255, 248, 228, 0.8);
+}
+.showall {
+  text-align: center;
+  margin: 12px 0 0;
+}
+.showall small {
+  opacity: 0.75;
+}
