@@ -245,12 +245,16 @@ function renderPlay() {
         "ghost small",
       );
   }
+  $("#plist").onclick = (e) => {
+    const b = e.target.closest("[data-elp]");
+    if (b) showElement(+b.dataset.elp);
+  };
   $("#plist").innerHTML =
     `<h3 style="font-size:1.3rem;margin-bottom:4px">Travellers</h3>` +
     S.players
       .map(
         (q, i) => `<div class="pl ${i === S.turn && !S.over ? "cur" : ""}">
-    <div style="position:relative;flex:none"><div style="width:46px;height:46px;border-radius:50%;background:#0b1433;border:2px solid ${q.color};overflow:hidden">${archSVG(q.arch, 46)}</div></div><div style="flex:1;min-width:0"><b>${esc(q.name)}</b> <span class="meta">· ${ELICON[q.el] || ""}${signOf(q) ? " " + signOf(q)[2] : ""} ${esc(arch(q).name)}</span>
+    <div style="position:relative;flex:none"><div style="width:46px;height:46px;border-radius:50%;background:#0b1433;border:2px solid ${q.color};overflow:hidden">${archSVG(q.arch, 46)}</div></div><div style="flex:1;min-width:0"><b>${esc(q.name)}</b> <span class="meta">· <button type="button" class="elchip" data-elp="${i}" aria-label="Element – read more">${ELICON[q.el] || ""}</button>${signOf(q) ? " " + signOf(q)[2] : ""} ${esc(arch(q).name)}</span>
     <div class="meta" style="font-style:italic">${esc(STAGES[stage(q)])}${q.intention ? " · intention: “" + esc(q.intention) + "”" : ""}</div><div class="meta">${q.done ? "★ ♥ in the Golden Heart" : q.pos ? "field " + q.pos : "entrance"}${(q.journeys || []).length ? " · " + q.journeys.map((x) => x.split(" ")[0]).join("") : ""}${q.animals.length ? " · " + q.animals.map(esc).join(", ") : ""}</div>
     <div class="vals">${values(q)
       .map((v) => `<span>${esc(v)}</span>`)

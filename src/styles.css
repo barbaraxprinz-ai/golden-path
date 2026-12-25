@@ -4892,3 +4892,16 @@ html.light .firstnote {
 .showall small {
   opacity: 0.75;
 }
+
+.elchip {
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  font: inherit;
+  cursor: pointer;
+  line-height: 1;
+}
+.elchip:focus-visible {
+  outline: 2px solid var(--gold, #c9952e);
+  border-radius: 4px;
+}

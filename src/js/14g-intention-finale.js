@@ -11,23 +11,9 @@ function askIntention(i) {
     deck: "Before you begin · " + esc(q.name),
     title: "Set your intention",
     emb: emblem("heart"),
-    text: "Start your path consciously and with mindfulness. What goal are you heading for? What do you want to experience on this journey?<br><br>📦 <i>Your intention goes into the Golden Box – it opens when everyone has arrived in the Golden Heart.</i>",
+    text: "What do you want to experience on this journey?<br><br>📦 <i>Your intention goes into the Golden Box. It opens when everyone has arrived.</i>",
     html: `<select id="intSel" class="elsel" style="width:100%;margin:8px 0;font-size:1.05rem;padding:10px">${IN.map((x) => `<option>${esc(x)}</option>`).join("")}<option value="">✎ My own words …</option></select><input id="intTxt" placeholder="…or write your own intention" style="width:100%;font-size:1.05rem;padding:10px;border-radius:10px;border:1px solid #c9952e88">`,
-    prompt:
-      (() => {
-        const x = signOf(q),
-          e = ELNATURE[q.el];
-        return (
-          (x ? `<b>${x[2]} ${x[1]}</b> · ` : "") +
-          (e
-            ? `${ELICON[q.el]} Element ${q.el[0].toUpperCase() + q.el.slice(1)}: ${e[0]}. Your stones: ${e[1]}.<br><br>`
-            : "")
-        );
-      })() +
-      "You are the master of your life – and there is also a plan you may fulfil." +
-      (q.lessons
-        ? "<br><br>◯ Three golden pearls – lessons meant only for you – wait on fields " + q.lessons.join(", ") + "."
-        : ""),
+    prompt: q.lessons ? "◯ Three golden pearls just for you wait on fields " + q.lessons.join(", ") + "." : "",
     acts: [
       [
         "This is my intention ✦",
@@ -311,5 +297,22 @@ function stageWelcome() {
         },
       ],
     ],
+  });
+}
+
+/* Element of a traveller: shown as a small icon in the travellers list – tap it to read more (not on the intention card) */
+function showElement(i) {
+  const q = S && S.players[i],
+    e = q && ELNATURE[q.el];
+  if (!e) return;
+  const nm = q.el[0].toUpperCase() + q.el.slice(1);
+  openCard({
+    th: "gold",
+    deck: esc(q.name),
+    title: ELICON[q.el] + " " + nm,
+    emb: "",
+    text: `${esc(e[0][0].toUpperCase() + e[0].slice(1))}.`,
+    prompt: `Your stones: ${esc(e[1])}.`,
+    acts: [["✦", closeCard, "gold"]],
   });
 }
