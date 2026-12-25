@@ -5,7 +5,8 @@ function dotHTML(n) {
   const m = (S && S.dotOrder && S.dotOrder[n - 1]) || n,
     d = (D2.dots || [])[m - 1];
   if (!d) return "";
-  return `<div class="dot"><div class="dt">✦ Step ${n} · ${esc(d.title)}</div><div class="dq">${esc(d.question)}</div></div>`;
+  /* the path question stays on the card, but closed: the player chooses to open it (Barbara, 25 Dec 2026) */
+  return `<details class="dot"><summary class="dt">✦ Step ${n} · ${esc(d.title)} · tap for a question</summary><div class="dq">${esc(d.question)}</div></details>`;
 }
 const HSUN = `<svg class="hsun" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#e0a82e" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="3.6"/><line x1="12" y1="20.4" x2="12" y2="23"/><line x1="1" y1="12" x2="3.6" y2="12"/><line x1="20.4" y1="12" x2="23" y2="12"/><line x1="4.2" y1="4.2" x2="6" y2="6"/><line x1="18" y1="18" x2="19.8" y2="19.8"/><line x1="19.8" y1="4.2" x2="18" y2="6"/><line x1="6" y1="18" x2="4.2" y2="19.8"/></g><path d="M12 18.2c-3.6-2.6-6-4.7-6-7.3a3.1 3.1 0 0 1 6-1.2a3.1 3.1 0 0 1 6 1.2c0 2.6-2.4 4.7-6 7.3z" fill="#f2c14e" stroke="#c9952e" stroke-width=".8"/></svg>`;
 const PGLYPH = {

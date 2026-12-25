@@ -4921,3 +4921,7 @@ html.light .firstnote {
 .gatedeep.gdopen[open] summary{margin-bottom:6px}
 
 .signline{margin:10px 0 2px;padding:8px 10px;border-radius:10px;border:1px solid rgba(201,149,46,.45);font-family:var(--serif);font-style:italic;font-size:.98rem;line-height:1.45}
+
+details.dot summary{cursor:pointer;list-style:none}
+details.dot summary::-webkit-details-marker{display:none}
+details.dot[open] summary{margin-bottom:4px}
